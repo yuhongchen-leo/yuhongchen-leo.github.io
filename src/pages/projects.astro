@@ -5,31 +5,30 @@ import { PROJECTS, SITE } from '../data/profile';
 ---
 
 <BaseLayout title={`Projects — ${SITE.name}`} active="projects">
-  <section class="hero" style="padding-bottom: 24px;">
+  <section class="hero" style="padding-bottom: 20px;">
     <div class="container">
-      <span class="section-kicker">Portfolio Archive</span>
-      <h1>Research &amp; Open-Source Projects</h1>
+      <span class="section-kicker">Complete Archive ({PROJECTS.length} Projects)</span>
+      <h1>Research, Systems &amp; Demos</h1>
       <p class="hero-lead" style="margin-bottom: 0;">
-        Spanning cross-embodiment dexterous manipulation, VLA &amp; world-model integration,
-        on-device robotic perception, few-shot OOD detection, and embedded hardware systems.
+        Click any card to open its full workstream breakdown, demo videos, and technical visualizations.
       </p>
     </div>
   </section>
 
-  <section class="section" style="border-top: none; padding-top: 16px;">
+  <section class="section" style="border-top: none; padding-top: 12px;">
     <div class="container">
       <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
         <button class="filter-btn active" data-filter="all" type="button">
           All ({PROJECTS.length})
         </button>
         <button class="filter-btn" data-filter="manipulation" type="button">
-          Manipulation &amp; VLA
+          Manipulation, VLA &amp; Data
         </button>
         <button class="filter-btn" data-filter="perception" type="button">
-          Perception &amp; OOD
+          Edge &amp; Perception
         </button>
         <button class="filter-btn" data-filter="systems" type="button">
-          Systems &amp; Hardware
+          Hardware &amp; Systems
         </button>
       </div>
 
