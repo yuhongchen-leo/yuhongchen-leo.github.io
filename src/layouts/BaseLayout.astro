@@ -5,12 +5,12 @@ import { SITE } from '../data/profile';
 interface Props {
   title?: string;
   description?: string;
-  active?: 'home' | 'projects' | 'cv';
+  active?: 'home' | 'projects';
 }
 
 const {
   title = SITE.title,
-  description = 'Yuhong Chen (ForthgoerGa) — B.Eng. EEE & Data Analytics Undergraduate at NTU Singapore (UIUC Exchange). Building cross-embodiment dexterous manipulation, VLA, and large-scale robotics simulation systems.',
+  description = 'Yuhong Chen (ForthgoerGa) — Embodied AI & Robotics builder (NTU Undergraduate, UIUC ECE, RoboScience). Building 280-GPU simulation flywheels, cross-embodiment dexterous manipulation policies, and VLA systems.',
   active = 'home',
 } = Astro.props;
 
@@ -25,7 +25,7 @@ const personJsonLd = {
   url: SITE.url,
   image: ogImage,
   email: `mailto:${SITE.email}`,
-  jobTitle: 'AI & Robotics Researcher and Engineer',
+  jobTitle: 'Embodied AI & Robotics Researcher and Engineer',
   affiliation: [
     { '@type': 'CollegeOrUniversity', name: 'Nanyang Technological University' },
     { '@type': 'Organization', name: 'RoboScience' },
@@ -57,7 +57,7 @@ const personJsonLd = {
     <meta name="author" content="Yuhong Chen (ForthgoerGa)" />
     <meta
       name="keywords"
-      content="Yuhong Chen, Chen Yuhong, ForthgoerGa, NTU Singapore, Robotics, Embodied AI, Dexterous Manipulation, VLA, RoboScience, UIUC"
+      content="Yuhong Chen, Chen Yuhong, ForthgoerGa, NTU, UIUC ECE, Robotics, Embodied AI, Dexterous Manipulation, VLA, RoboScience"
     />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -101,7 +101,6 @@ const personJsonLd = {
         <nav class="nav-links" aria-label="Main navigation">
           <a href="/" class:list={['nav-link', { active: active === 'home' }]}>Home</a>
           <a href="/projects" class:list={['nav-link', { active: active === 'projects' }]}>Projects</a>
-          <a href="/cv" class:list={['nav-link', { active: active === 'cv' }]}>CV</a>
           <span class="nav-divider" aria-hidden="true"></span>
           <a
             href={SITE.github}

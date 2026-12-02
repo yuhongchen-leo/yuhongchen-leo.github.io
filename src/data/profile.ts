@@ -25,10 +25,17 @@ export const SITE = {
   location: 'Singapore',
 };
 
+export const BACKGROUND_TAGS = [
+  { label: 'NTU Undergraduate', accent: true },
+  { label: 'UIUC ECE', accent: false },
+  { label: 'RoboScience', accent: false },
+  { label: 'Embodied AI & Robotics', accent: false },
+];
+
 export const TRUST_HIGHLIGHTS = [
   {
     value: '280 GPUs · 250M+',
-    label: 'Distributed grasp synthesis flywheel across 35 nodes (A100/A800)',
+    label: 'Distributed grasp synthesis flywheel across 35 nodes',
   },
   {
     value: '12 Hands · 89%',
@@ -39,40 +46,32 @@ export const TRUST_HIGHLIGHTS = [
     label: 'PrismLingBot (LingBot VLA 2 + PrismWAM) on RoboTwin 2 (92.4% clean)',
   },
   {
-    value: '4.65 / 5.00 CGPA',
-    label: 'NTU EEE & Data Analytics · UIUC ECE Exchange · Delta–NTU Lab',
+    value: '~97% · On-Device',
+    label: 'ROS 2 + VLM inspection stack deployed on Jetson Orin (~70 field trials)',
   },
 ];
 
-export const BACKGROUND_TAGS = [
-  { label: 'NTU Singapore · B.Eng. EEE Undergraduate', accent: true },
-  { label: '2nd Major in Data Analytics', accent: false },
-  { label: 'UIUC ECE Exchange', accent: false },
-  { label: 'RoboScience · Algorithm Intern', accent: false },
-  { label: 'Embodied AI & Robotics', accent: false },
-];
-
-export const NARRATIVE_ARC = [
+export const EXPERIENCE = [
   {
-    step: '01 · PERCEIVE',
-    title: 'On-Device Robotic Perception',
-    desc: 'Open-vocabulary detection and local VLM-as-a-judge compliance pipelines running end-to-end on mobile patrol robots.',
-    meta: 'Delta–NTU Lab · ~97% det / ~83% approach',
-    core: false,
+    org: 'RoboScience',
+    role: 'Algorithm Intern · Manipulation Foundation Models',
+    period: 'May 2026 – Present',
+    summary:
+      'Owned closed-loop training of a unified 200M cross-embodiment dexterous grasp model (12 hands, 89% real-world success) and built the 35-node / 280-GPU distributed PPO & kinematic data flywheel (250M+ grasps, including 10.6M+ tiny-object grasps down to 1 cm³).',
   },
   {
-    step: '02 · GENERALIZE (CORE)',
-    title: 'One Model, Any Hand',
-    desc: 'Cross-embodiment dexterous grasp synthesis trained on a 280-GPU distributed RL & kinematic data flywheel.',
-    meta: 'RoboScience · 12 hands · 89% real-world',
-    core: true,
+    org: 'Delta–NTU Corporate Lab',
+    role: 'Robotics Intern · Perception & Mobile Autonomy',
+    period: 'Jun 2025 – Jan 2026',
+    summary:
+      'Shipped a fully on-device ROS 2 + VLM inspection stack (OWLv2, RGB-D localization, Nav2, Gemma 3 VLM-as-a-judge) on Jetson Orin aboard a Ranger Mini patrol robot across ~70 indoor/outdoor field trials.',
   },
   {
-    step: '03 · WORLD MODELS & VLA',
-    title: 'Multimodal Policies & Retrieval',
-    desc: 'Integrating Vision-Language-Action prefixes with multi-stream world models and multimodal retrieval backends.',
-    meta: 'PrismLingBot · ReCAP-Cosmos-Policy',
-    core: false,
+    org: 'NTU Singapore · UIUC ECE',
+    role: 'Undergraduate Researcher',
+    period: '2023 – Present',
+    summary:
+      'Led RoboTwin 2 VLA–world-model integration (Embodio-NTU), published few-shot OOD rainforest canopy detection research (NTU URECA), and built embedded hardware + agentic imaging systems.',
   },
 ];
 
@@ -80,22 +79,22 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'cross-embodiment-grasp',
     title: 'Unified Cross-Embodiment Dexterous Grasping & 280-GPU Data Flywheel',
-    org: 'RoboScience · Manipulation Foundation Models',
+    org: 'RoboScience',
     year: '2026',
     category: 'manipulation',
-    badge: 'Industry Research · Real Robot',
+    badge: 'Foundation Model · Real Robot',
     featured: true,
     image: '/images/roboscience-hero.png',
     summary:
-      'Trained a unified 200M-parameter Graph Transformer Diffusion Policy across 12 embodiments (11 dexterous hands + 1 gripper) reaching 89% mean real-world grasp success, backed by a 35-node / 280-GPU distributed PPO & kinematic grasp synthesis flywheel.',
-    metrics: ['12 Embodiments', '200M Unified Policy', '89% Real-World Success', '250M+ Grasp Samples'],
+      'Unified 200M-parameter Graph Transformer Diffusion Policy covering 12 embodiments (11 dexterous hands + 1 gripper) at 89% mean real-world grasp success, powered by a 35-node / 280-GPU distributed PPO and cuRobo/Isaac Sim data generation flywheel.',
+    metrics: ['12 Embodiments', '200M Unified Policy', '89% Real-World', '250M+ Grasps'],
     tags: ['Graph Diffusion', 'PPO', 'Isaac Sim', 'cuRobo', 'Distributed GPU'],
-    links: [{ label: 'Details in CV →', url: '/cv#experience' }],
+    links: [],
   },
   {
     id: 'prism-lingbot',
     title: 'PrismLingBot — LingBot VLA 2 + PrismWAM Integration',
-    org: 'Embodio-NTU · LingBot VLA 2 Challenge',
+    org: 'Embodio-NTU',
     year: '2026',
     category: 'manipulation',
     badge: 'Open Source · RoboTwin 2',
@@ -103,7 +102,7 @@ export const PROJECTS: ProjectItem[] = [
     image: '/images/lingbot-results.png',
     imageContain: true,
     summary:
-      'Integrated LingBot VLA 2 visual-language prefixes into PrismWAM-Star’s three-stream world model via a gated rank-8 fusion adapter for 50-task bimanual manipulation on RoboTwin 2, paired with V6/V7 visual augmentation and PiGDM real-time chunking.',
+      'Integrated LingBot VLA 2 visual-language prefixes into PrismWAM-Star’s three-stream world model via a gated rank-8 fusion adapter across 50 bimanual RoboTwin 2 tasks, with V6/V7 visual augmentation and PiGDM real-time chunking.',
     metrics: ['92.4% Clean (462/500)', '69.2% Randomized', '80.8% Overall · 50 Tasks'],
     tags: ['VLA', 'World Models', 'RoboTwin 2', 'FSDP2', 'PyTorch'],
     links: [
@@ -120,36 +119,33 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     image: '/images/delta-robot.jpg',
     summary:
-      'Independently built an end-to-end local inspection stack (OWLv2 detection → RGB-D pinhole localization → Nav2 fixed-stand-off approach → multi-view Gemma 3 VLM-as-a-judge compliance check) running entirely on NVIDIA Jetson Orin aboard a Ranger Mini patrol robot.',
-    metrics: ['~97% Detection', '~83% Approach', '~70 NTU Field Trials', '100% On-Device Orin'],
+      'End-to-end edge inspection stack (OWLv2 → RGB-D pinhole localization → Nav2 stand-off approach → multi-view Gemma 3 VLM-as-a-judge) running 100% locally on NVIDIA Jetson Orin aboard a Ranger Mini patrol robot.',
+    metrics: ['~97% Detection', '~83% Approach', '~70 Field Trials', 'Jetson Orin'],
     tags: ['ROS 2', 'Nav2', 'Jetson Orin', 'OWLv2', 'Gemma 3', 'Gazebo'],
-    links: [{ label: 'Details in CV →', url: '/cv#experience' }],
+    links: [],
   },
   {
     id: 'recap-cosmos',
     title: 'ReCAP-Cosmos-Policy: Multimodal Visual & Latent Retrieval',
-    org: 'Open-Source Extension · PushT Benchmark',
+    org: 'Open-Source Extension',
     year: '2026',
     category: 'manipulation',
-    badge: 'Open Source · Ablation Suite',
+    badge: 'Open Source · Retrieval Policy',
     featured: true,
     image: '/images/recap-architecture.png',
     imageContain: true,
     summary:
-      'Extended ReCAP on PushT with process-isolated Qwen3-VL-Embedding-2B/8B dense & two-stage reranking, visual + RBF-state late fusion, and frozen Wan 2.1 VAE image/video latent retrieval with agent-state sweeps and 8 automated test suites.',
+      'Extended ReCAP on PushT with process-isolated Qwen3-VL-Embedding-2B/8B dense & two-stage reranking, visual + RBF-state late fusion, and frozen Wan 2.1 VAE image/video latent retrieval with 30+ ablation configs and 8 automated test suites.',
     metrics: ['Qwen3-VL 2B/8B', 'Wan 2.1 VAE Latents', '30+ Ablation Configs'],
     tags: ['Retrieval Policy', 'Qwen3-VL', 'Wan VAE', 'Cosmos Policy', 'PyTorch'],
     links: [
-      {
-        label: 'GitHub Repository ↗',
-        url: 'https://github.com/ForthgoerGa/ReCAP-Cosmos-Policy',
-      },
+      { label: 'GitHub Repository ↗', url: 'https://github.com/ForthgoerGa/ReCAP-Cosmos-Policy' },
     ],
   },
   {
     id: 'ureca-ood',
     title: 'Few-Shot OOD Rainforest Species Detection (CLIP + ProtoNet)',
-    org: 'NTU URECA · Forest Recovery Digital Companion',
+    org: 'NTU URECA',
     year: '2024 – 2025',
     category: 'perception',
     badge: 'Open Source · Research Paper',
@@ -157,7 +153,7 @@ export const PROJECTS: ProjectItem[] = [
     image: '/images/ureca-pipeline.png',
     imageContain: true,
     summary:
-      'CLIP ViT-B/32 + Prototypical Network pipeline for few-shot canopy classification and out-of-distribution detection on 8-band multispectral UAV imagery across two Singapore rainforest sites, with multi-view sampled-mean and learned ensemble overlap reduction.',
+      'CLIP ViT-B/32 + Prototypical Network pipeline for few-shot canopy classification and OOD detection on 8-band multispectral UAV imagery across Singapore rainforest sites, with sampled-mean and learned ensemble overlap reduction.',
     metrics: ['84% OOD Accuracy (+20%)', 'ROC AUC 0.9271', '8-Band UAV Imagery'],
     tags: ['CLIP ViT', 'Prototypical Networks', 'Few-Shot', 'OOD Detection', 'PyTorch'],
     links: [
@@ -170,7 +166,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'portable-film-digitizer',
     title: 'Portable Multi-Format Film Digitization System',
-    org: 'UIUC ECE 445 · Hardware & Agentic CV',
+    org: 'UIUC ECE · Hardware & Agentic CV',
     year: '2026',
     category: 'systems',
     badge: 'Open Source · 5 Stars',
@@ -178,15 +174,15 @@ export const PROJECTS: ProjectItem[] = [
     image: '/images/film-digitizer-diagram.png',
     imageContain: true,
     summary:
-      'Battery-powered portable film digitizer supporting 35mm, 120 medium-format, and Instax prints. Captures raw frames via embedded firmware, streams over Wi-Fi, and runs an agentic cloud post-processing workflow for negative inversion and color restoration.',
-    metrics: ['35mm / 120 / Instax', 'Embedded C + Wi-Fi', 'Agentic Post-Processing'],
+      'Battery-powered portable film scanner (Raspberry Pi 4 + STM32 + Pi HQ Camera + NEMA 17 motion) supporting 35mm, 120, and Instax formats with Wi-Fi streaming and an agentic cloud post-processing workflow.',
+    metrics: ['35mm / 120 / Instax', 'STM32 + Pi 4', 'Agentic Post-Processing'],
     tags: ['Embedded C', 'Hardware/PCB', 'Computer Vision', 'Agentic Workflow'],
     links: [{ label: 'GitHub Repository ↗', url: 'https://github.com/ForthgoerGa/Portable-film-digitizer' }],
   },
   {
     id: 'coil20-sparse-view',
     title: 'Sparse-View Object Recognition on COIL-20',
-    org: 'NTU IE4476 · Pattern Recognition',
+    org: 'Computer Vision Study',
     year: '2026',
     category: 'perception',
     badge: 'Open Source · From Scratch',
@@ -194,7 +190,7 @@ export const PROJECTS: ProjectItem[] = [
     image: '/images/coil20-protocol.png',
     imageContain: true,
     summary:
-      'Controlled from-scratch NumPy/SciPy empirical study comparing PCA, PCA+LDA (Fisherface), and Eigenfeature Regularisation (ERE) as training-view counts vary from 2 to 18 angles per object.',
+      'From-scratch NumPy/SciPy empirical study comparing PCA, Fisherface (PCA+LDA), and Eigenfeature Regularisation (ERE) across sparse object viewpoints.',
     metrics: ['From-Scratch NumPy/SciPy', '20 Random Splits', 'CV Dim Selection'],
     tags: ['PCA', 'Fisherface', 'Eigenfeature Regularisation', 'NumPy', 'SciPy'],
     links: [
@@ -210,7 +206,7 @@ export const PUBLICATIONS = [
   {
     venue: 'NTU URECA Research Paper · 2025',
     title: 'Prototypical-Network-Based Out-of-Distribution Species Detection for Rainforest',
-    authors: 'Yuhong Chen · supervised by Dr. Ji-Jon Sit (NTU Singapore)',
+    authors: 'Yuhong Chen · supervised by Dr. Ji-Jon Sit',
     note: 'Few-shot OOD tree-species detection from 8-band multispectral UAV imagery using CLIP ViT-B/32, sampled-mean multi-view scoring, and learned ensemble overlap reduction (84% OOD accuracy, ROC AUC 0.9271).',
     code: 'https://github.com/ForthgoerGa/Prototypical-Network-Based-Out-of-Distribution-Species-Detection-for-Rainforest',
   },

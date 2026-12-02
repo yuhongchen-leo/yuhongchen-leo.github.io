@@ -5,7 +5,7 @@ import {
   SITE,
   BACKGROUND_TAGS,
   TRUST_HIGHLIGHTS,
-  NARRATIVE_ARC,
+  EXPERIENCE,
   PROJECTS,
   PUBLICATIONS,
 } from '../data/profile';
@@ -39,11 +39,12 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
             }
           </div>
           <p class="hero-lead">
-            Undergraduate in <strong>Electrical &amp; Electronic Engineering</strong> (Second Major in
-            <strong>Data Analytics</strong>) at <strong>Nanyang Technological University (NTU)</strong>,
-            with an exchange semester at <strong>UIUC ECE</strong>. I build cross-embodiment dexterous
-            manipulation policies, large-scale simulation &amp; data flywheels, and multimodal robot
-            perception &amp; VLA systems.
+            <strong>I build foundation-scale robotic manipulation systems that run on real hardware.</strong>
+            From <strong>280-GPU simulation data flywheels</strong> and
+            <strong>12-hand dexterous policies</strong> to
+            <strong>VLA–world-model integration</strong> and
+            <strong>on-device robotic perception</strong>, I work across the full stack from
+            large-scale training infrastructure down to physical deployment.
           </p>
           <div class="hero-actions">
             <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="btn btn-github">
@@ -58,7 +59,7 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
               </svg>
               <span>LinkedIn · in/leoyuhong</span>
             </a>
-            <a href="/cv" class="btn btn-primary">Curriculum Vitae</a>
+            <a href="/projects" class="btn btn-primary">Explore Projects</a>
             <a href={`mailto:${SITE.email}`} class="btn">{SITE.email}</a>
           </div>
         </div>
@@ -81,21 +82,13 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="section-kicker">Research Focus</span>
-          <h2 class="section-title">How the work connects</h2>
+          <span class="section-kicker">Selected Work</span>
+          <h2 class="section-title">Research &amp; Engineering Highlights</h2>
         </div>
+        <a href="/projects" class="section-more">All {PROJECTS.length} projects →</a>
       </div>
-      <div class="arc-grid arc-grid-3">
-        {
-          NARRATIVE_ARC.map((item) => (
-            <div class:list={['arc-card', { core: item.core }]}>
-              <span class="arc-step">{item.step}</span>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-              <div class="arc-meta">{item.meta}</div>
-            </div>
-          ))
-        }
+      <div class="projects-grid">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>
   </section>
@@ -104,13 +97,28 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="section-kicker">Selected Work</span>
-          <h2 class="section-title">Research &amp; Engineering Highlights</h2>
+          <span class="section-kicker">Track Record</span>
+          <h2 class="section-title">Experience</h2>
         </div>
-        <a href="/projects" class="section-more">All {PROJECTS.length} projects →</a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="section-more">
+          Full profile on LinkedIn ↗
+        </a>
       </div>
-      <div class="projects-grid">
-        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      <div class="list-stack">
+        {
+          EXPERIENCE.map((item) => (
+            <article class="list-card">
+              <div class="cv-item-head" style="margin-bottom: 4px;">
+                <h3 style="margin: 0;">{item.org}</h3>
+                <span class="cv-item-date">{item.period}</span>
+              </div>
+              <div style="font-size: 0.86rem; font-weight: 600; color: var(--accent); margin-bottom: 8px;">
+                {item.role}
+              </div>
+              <p>{item.summary}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
