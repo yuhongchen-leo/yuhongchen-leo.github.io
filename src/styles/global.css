@@ -134,6 +134,44 @@ img {
   background: var(--surface-subtle);
 }
 
+.nav-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.nav-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: all 0.15s ease;
+}
+
+.nav-social:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.nav-social-linkedin {
+  color: #0a66c2;
+  border-color: rgba(10, 102, 194, 0.25);
+  background: rgba(10, 102, 194, 0.06);
+}
+
+[data-theme='dark'] .nav-social-linkedin {
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.3);
+  background: rgba(96, 165, 250, 0.1);
+}
+
 .theme-btn {
   display: inline-flex;
   align-items: center;
@@ -185,13 +223,28 @@ img {
   min-width: 0;
 }
 
+.hero-name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
 .hero h1 {
   font-family: var(--font-serif);
   font-size: clamp(2.2rem, 4.5vw, 3.05rem);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.025em;
-  margin: 0 0 14px;
+  margin: 0;
+}
+
+.hero-handle {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .bg-tags {
@@ -274,6 +327,58 @@ img {
 .btn-primary:hover {
   opacity: 0.92;
   border-color: var(--accent);
+}
+
+.btn-github {
+  background: #14171f;
+  border-color: #14171f;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .btn-github {
+  background: #eef2f6;
+  border-color: #eef2f6;
+  color: #0b0e14;
+}
+
+.btn-linkedin {
+  background: #0a66c2;
+  border-color: #0a66c2;
+  color: #ffffff;
+}
+
+.btn-github:hover,
+.btn-linkedin:hover {
+  opacity: 0.92;
+}
+
+/* Technical Track-Record Strip */
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.trust-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+}
+
+.trust-val {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.trust-label {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
 }
 
 /* Section headers */
@@ -816,6 +921,9 @@ img {
 
 /* Responsive */
 @media (max-width: 900px) {
+  .trust-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .arc-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -825,6 +933,13 @@ img {
 }
 
 @media (max-width: 600px) {
+  .nav-social-text,
+  .nav-divider {
+    display: none;
+  }
+  .trust-strip {
+    grid-template-columns: 1fr;
+  }
   .hero-profile {
     flex-direction: column;
     gap: 20px;

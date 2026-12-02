@@ -16,12 +16,33 @@ export interface ProjectItem {
 
 export const SITE = {
   name: 'Yuhong Chen',
-  title: 'Yuhong Chen — Embodied AI & Robotics',
+  handle: 'ForthgoerGa',
+  url: 'https://yuhongchen-leo.github.io',
+  title: 'Yuhong Chen (ForthgoerGa) — Embodied AI & Robotics',
   email: 'chenoae@outlook.com',
   github: 'https://github.com/ForthgoerGa',
   linkedin: 'https://www.linkedin.com/in/leoyuhong',
   location: 'Singapore',
 };
+
+export const TRUST_HIGHLIGHTS = [
+  {
+    value: '280 GPUs · 250M+',
+    label: 'Distributed grasp synthesis flywheel across 35 nodes (A100/A800)',
+  },
+  {
+    value: '12 Hands · 89%',
+    label: 'Unified 200M cross-embodiment dexterous grasp policy on real robots',
+  },
+  {
+    value: '80.8% · 50 Tasks',
+    label: 'PrismLingBot (LingBot VLA 2 + PrismWAM) on RoboTwin 2 (92.4% clean)',
+  },
+  {
+    value: '4.65 / 5.00 CGPA',
+    label: 'NTU EEE & Data Analytics · UIUC ECE Exchange · Delta–NTU Lab',
+  },
+];
 
 export const BACKGROUND_TAGS = [
   { label: 'NTU Singapore · B.Eng. EEE Undergraduate', accent: true },
