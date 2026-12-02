@@ -9,7 +9,12 @@ import {
   PROJECTS,
 } from '../data/profile';
 
-const featuredProjects = PROJECTS.filter((p) => p.featured);
+const counts = {
+  all: PROJECTS.length,
+  manipulation: PROJECTS.filter((p) => p.category === 'manipulation').length,
+  perception: PROJECTS.filter((p) => p.category === 'perception').length,
+  systems: PROJECTS.filter((p) => p.category === 'systems').length,
+};
 ---
 
 <BaseLayout active="home">
@@ -105,22 +110,24 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="projects">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Selected Work</span>
-          <h2 class="section-title">Demos &amp; Workstreams</h2>
+      <div class="section-head projects-hub-head">
+        <h2 class="section-title">Projects</h2>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+          <button type="button" class="filter-btn active" data-filter="all">All ({counts.all})</button>
+          <button type="button" class="filter-btn" data-filter="manipulation">Manipulation &amp; Embodied ({counts.manipulation})</button>
+          <button type="button" class="filter-btn" data-filter="perception">Perception &amp; Edge ({counts.perception})</button>
+          <button type="button" class="filter-btn" data-filter="systems">Hardware &amp; Systems ({counts.systems})</button>
         </div>
-        <a href="/projects" class="section-more">All {PROJECTS.length} projects →</a>
       </div>
-      <div class="projects-grid">
-        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      <div class="projects-grid" id="projects-grid">
+        {PROJECTS.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="experience">
     <div class="container">
       <div class="section-head">
         <div>
@@ -200,11 +207,11 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
                 {item.featuredProof && (
                   <div class="ntu-proof-spotlight">
                     <a
-                      href={item.featuredProof.href}
+                      href={item.featuredProof.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="ntu-proof-thumb"
-                      title="Open NTU-Planner launch proof"
+                      title="Open live NTU-Planner app"
                     >
                       <img
                         src={item.featuredProof.image}
@@ -218,14 +225,24 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
                         <span class="ntu-proof-badge">{item.featuredProof.tag}</span>
                       </div>
                       <p>{item.featuredProof.detail}</p>
-                      <a
-                        href={item.featuredProof.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="ntu-proof-link"
-                      >
-                        {item.featuredProof.linkLabel}
-                      </a>
+                      <div class="ntu-proof-actions">
+                        <a
+                          href={item.featuredProof.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="ntu-proof-link"
+                        >
+                          {item.featuredProof.liveLabel}
+                        </a>
+                        <a
+                          href={item.featuredProof.proofHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="org-proof-pill org-proof-pill-sm"
+                        >
+                          {item.featuredProof.proofLabel}
+                        </a>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -261,4 +278,22 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#projects-grid .project-card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            card.style.display = filter === 'all' || cat === filter ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

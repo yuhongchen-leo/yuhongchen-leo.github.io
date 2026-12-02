@@ -29,9 +29,7 @@ const { project, prev, next } = Astro.props;
 >
   <article class="container work-detail">
     <div class="work-breadcrumb">
-      <a href="/">← Home</a>
-      <span>/</span>
-      <a href="/projects">Projects</a>
+      <a href="/#projects">← Back to all projects</a>
     </div>
 
     <header class="work-header">
@@ -79,20 +77,97 @@ const { project, prev, next } = Astro.props;
           />
         ) : (
           project.image && (
-            <img
-              src={project.image}
-              alt={project.title}
-              class:list={[{ 'work-img-contain': project.imageContain }]}
-            />
+            <button
+              type="button"
+              class="lightbox-trigger lightbox-trigger-hero"
+              data-lightbox-src={project.image}
+              data-lightbox-caption={project.title}
+              aria-label={`Zoom ${project.title}`}
+            >
+              <img
+                src={project.image}
+                alt={project.title}
+                class:list={[{ 'work-img-contain': project.imageContain }]}
+              />
+              <span class="zoom-pill">Click to zoom ⤢</span>
+            </button>
           )
         )
       }
     </div>
 
     {
+      project.pipelineFlow && (
+        <section class="work-section">
+          <span class="section-kicker">System Architecture</span>
+          <h2 class="section-title">{project.pipelineFlow.title}</h2>
+          <p class="pipeline-sub">{project.pipelineFlow.subtitle}</p>
+          <div class="pipeline-flow" role="list">
+            {project.pipelineFlow.steps.map((st, idx) => (
+              <>
+                <div class:list={['pipeline-node', { accent: st.accent }]} role="listitem">
+                  <span class="pipeline-tag">{st.tag}</span>
+                  <strong>{st.name}</strong>
+                  <p>{st.detail}</p>
+                </div>
+                {idx < project.pipelineFlow!.steps.length - 1 && (
+                  <div class="pipeline-arrow" aria-hidden="true">→</div>
+                )}
+              </>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      project.beforeAfter && (
+        <section class="work-section">
+          <span class="section-kicker">Before / After Comparison</span>
+          <h2 class="section-title">{project.beforeAfter.title}</h2>
+          <div class="before-after-grid">
+            <figure class="ba-card">
+              <div class="ba-head">
+                <span class="ba-pill ba-pill-before">{project.beforeAfter.beforeLabel}</span>
+              </div>
+              <button
+                type="button"
+                class="lightbox-trigger ba-media"
+                data-lightbox-src={project.beforeAfter.beforeImg}
+                data-lightbox-caption={project.beforeAfter.beforeCaption}
+                aria-label="Zoom before image"
+              >
+                <img src={project.beforeAfter.beforeImg} alt={project.beforeAfter.beforeCaption} loading="lazy" />
+                <span class="zoom-pill">Zoom ⤢</span>
+              </button>
+              <figcaption>{project.beforeAfter.beforeCaption}</figcaption>
+            </figure>
+
+            <figure class="ba-card ba-card-after">
+              <div class="ba-head">
+                <span class="ba-pill ba-pill-after">{project.beforeAfter.afterLabel}</span>
+              </div>
+              <button
+                type="button"
+                class="lightbox-trigger ba-media"
+                data-lightbox-src={project.beforeAfter.afterImg}
+                data-lightbox-caption={project.beforeAfter.afterCaption}
+                aria-label="Zoom after image"
+              >
+                <img src={project.beforeAfter.afterImg} alt={project.beforeAfter.afterCaption} loading="lazy" />
+                <span class="zoom-pill">Zoom ⤢</span>
+              </button>
+              <figcaption>{project.beforeAfter.afterCaption}</figcaption>
+            </figure>
+          </div>
+        </section>
+      )
+    }
+
+    {
       project.specTable && (
         <section class="work-section">
-          <span class="section-kicker">Quantitative Comparison</span>
+          <span class="section-kicker">Quantitative Benchmarks</span>
           <h2 class="section-title">{project.specTable.title}</h2>
           <div class="spec-table-wrap">
             <table class="spec-table">
@@ -125,7 +200,14 @@ const { project, prev, next } = Astro.props;
             <div class="workstream-card">
               <span class="arc-step">{w.step}</span>
               <h3>{w.title}</h3>
-              <p>{w.detail}</p>
+              <ul class="workstream-points">
+                {w.points.map((pt) => (
+                  <li>
+                    <span class="ws-point-label">{pt.label}</span>
+                    <span>{pt.text}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))
         }
@@ -144,7 +226,16 @@ const { project, prev, next } = Astro.props;
                   {item.type === 'video' ? (
                     <video src={item.src} controls autoplay loop muted playsinline preload="metadata" />
                   ) : (
-                    <img src={item.src} alt={item.caption} loading="lazy" />
+                    <button
+                      type="button"
+                      class="lightbox-trigger"
+                      data-lightbox-src={item.src}
+                      data-lightbox-caption={item.caption}
+                      aria-label={`Zoom figure: ${item.caption}`}
+                    >
+                      <img src={item.src} alt={item.caption} loading="lazy" />
+                      <span class="zoom-pill">Zoom ⤢</span>
+                    </button>
                   )}
                 </div>
                 <figcaption>{item.caption}</figcaption>
@@ -185,4 +276,53 @@ const { project, prev, next } = Astro.props;
       </div>
     </nav>
   </article>
+
+  <div id="lightbox" class="lightbox-overlay" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close preview">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const overlay = document.getElementById('lightbox');
+      const imgEl = document.getElementById('lightbox-img');
+      const capEl = document.getElementById('lightbox-cap');
+      const closeBtn = document.getElementById('lightbox-close');
+      if (!overlay || !imgEl || !capEl) return;
+
+      function openLightbox(src, caption) {
+        imgEl.setAttribute('src', src);
+        imgEl.setAttribute('alt', caption || '');
+        capEl.textContent = caption || '';
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-lightbox-src');
+          const cap = btn.getAttribute('data-lightbox-caption') || '';
+          if (src) openLightbox(src, cap);
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
 </BaseLayout>
