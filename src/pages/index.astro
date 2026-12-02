@@ -5,7 +5,6 @@ import {
   SITE,
   BACKGROUND_TAGS,
   CORE_SIGNALS,
-  EXPERIENCE,
   PROJECTS,
 } from '../data/profile';
 
@@ -116,34 +115,6 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
       </div>
       <div class="projects-grid">
         {featuredProjects.map((project) => <ProjectCard project={project} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Track Record</span>
-          <h2 class="section-title">Experience</h2>
-        </div>
-        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="section-more">
-          Full profile on LinkedIn ↗
-        </a>
-      </div>
-      <div class="exp-compact-list">
-        {
-          EXPERIENCE.map((item) => (
-            <div class="exp-row">
-              <div class="exp-left">
-                <strong>{item.org}</strong>
-                <span class="exp-role">{item.role}</span>
-              </div>
-              <p class="exp-summary">{item.summary}</p>
-              <span class="exp-period">{item.period}</span>
-            </div>
-          ))
-        }
       </div>
     </div>
   </section>
