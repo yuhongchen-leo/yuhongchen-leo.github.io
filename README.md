@@ -1,12 +1,11 @@
-# ForthgoerGa.github.io
+# Yuhong Chen — Personal Website
 
-Personal academic & engineering homepage for **Yuhong Chen**, built with [Astro](https://astro.build/) and automatically deployed to [forthgoerga.github.io](https://forthgoerga.github.io) via GitHub Actions.
+Personal academic & engineering homepage for **Yuhong Chen** (`https://forthgoerga.github.io`), built with [Astro](https://astro.build/) and automatically deployed via GitHub Actions.
 
-## Features
-- **Zero-bloat static build** with Astro 5 Content Collections (`src/content/writing/`)
-- **Light & dark themes** with automatic OS preference detection and persistent toggle
-- **Interactive project archive** (`/projects`) with client-side domain filtering
-- **Print-ready CV** (`/cv`) with clean `@media print` PDF export styling
+## Pages
+- `/` — Profile overview, research focus, selected projects, and publications
+- `/projects` — Interactive project archive with domain filtering
+- `/cv` — Print-ready academic & engineering CV with one-click PDF export
 
 ## Local Development
 

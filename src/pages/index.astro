@@ -1,35 +1,48 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { SITE, NARRATIVE_ARC, PROJECTS, PUBLICATIONS } from '../data/profile';
+import { SITE, BACKGROUND_TAGS, NARRATIVE_ARC, PROJECTS, PUBLICATIONS } from '../data/profile';
 
 const featuredProjects = PROJECTS.filter((p) => p.featured);
-const posts = (await getCollection('writing')).sort((a, b) =>
-  b.data.date.localeCompare(a.data.date)
-);
 ---
 
 <BaseLayout active="home">
   <section class="hero">
     <div class="container">
-      <div class="hero-eyebrow">
-        <span class="hero-dot"></span>
-        <span>Embodied AI · Dexterous Manipulation · World Models</span>
-      </div>
-      <h1>From Perception to Closed-Loop Dexterity.</h1>
-      <p class="hero-lead">
-        I'm <strong>{SITE.name}</strong>, an AI &amp; Robotics researcher and engineer based at
-        <strong>NTU Singapore</strong> (UIUC ECE exchange). I build generalizable dexterous
-        manipulation policies, large-scale simulation &amp; data flywheels, and visuo-tactile
-        closed-loop VLA systems—working toward programmable video world models as physical priors.
-      </p>
-      <div class="hero-actions">
-        <a href="/projects" class="btn btn-primary">Explore Projects</a>
-        <a href="/cv" class="btn">Curriculum Vitae</a>
-        <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
-        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
-        <a href={`mailto:${SITE.email}`} class="btn">{SITE.email}</a>
+      <div class="hero-profile">
+        <div class="hero-avatar-wrap">
+          <img
+            src="/images/avatar.jpg"
+            alt={SITE.name}
+            class="hero-avatar"
+            width="144"
+            height="144"
+          />
+        </div>
+        <div class="hero-copy">
+          <h1>{SITE.name}</h1>
+          <div class="bg-tags" aria-label="Background summary">
+            {
+              BACKGROUND_TAGS.map((t) => (
+                <span class:list={['bg-tag', { accent: t.accent }]}>{t.label}</span>
+              ))
+            }
+          </div>
+          <p class="hero-lead">
+            Undergraduate in <strong>Electrical &amp; Electronic Engineering</strong> (Second Major in
+            <strong>Data Analytics</strong>) at <strong>Nanyang Technological University (NTU)</strong>,
+            with an exchange semester at <strong>UIUC ECE</strong>. I build cross-embodiment dexterous
+            manipulation policies, large-scale simulation &amp; data flywheels, and multimodal robot
+            perception &amp; VLA systems.
+          </p>
+          <div class="hero-actions">
+            <a href="/projects" class="btn btn-primary">Explore Projects</a>
+            <a href="/cv" class="btn">Curriculum Vitae</a>
+            <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
+            <a href={`mailto:${SITE.email}`} class="btn">{SITE.email}</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -38,11 +51,11 @@ const posts = (await getCollection('writing')).sort((a, b) =>
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="section-kicker">Research Narrative</span>
+          <span class="section-kicker">Research Focus</span>
           <h2 class="section-title">How the work connects</h2>
         </div>
       </div>
-      <div class="arc-grid">
+      <div class="arc-grid arc-grid-3">
         {
           NARRATIVE_ARC.map((item) => (
             <div class:list={['arc-card', { core: item.core }]}>
@@ -76,7 +89,7 @@ const posts = (await getCollection('writing')).sort((a, b) =>
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="section-kicker">Publications &amp; Preprints</span>
+          <span class="section-kicker">Publications</span>
           <h2 class="section-title">Papers</h2>
         </div>
       </div>
@@ -96,33 +109,6 @@ const posts = (await getCollection('writing')).sort((a, b) =>
                 </div>
               )}
             </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Research Notes</span>
-          <h2 class="section-title">Writing</h2>
-        </div>
-        <a href="/writing" class="section-more">All notes →</a>
-      </div>
-      <div class="list-stack">
-        {
-          posts.map((post) => (
-            <a href={`/writing/${post.id}`} class="list-card">
-              <div class="post-meta">
-                <span>{post.data.date}</span>
-                <span>·</span>
-                <span>{post.data.readingTime}</span>
-              </div>
-              <h3>{post.data.title}</h3>
-              <p>{post.data.summary}</p>
-            </a>
           ))
         }
       </div>

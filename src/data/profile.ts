@@ -16,61 +16,60 @@ export interface ProjectItem {
 
 export const SITE = {
   name: 'Yuhong Chen',
-  handle: 'ForthgoerGa',
-  title: 'Yuhong Chen — Embodied AI & Dexterous Manipulation',
-  role: 'AI & Robotics Researcher · NTU Singapore',
+  title: 'Yuhong Chen — Embodied AI & Robotics',
   email: 'chenoae@outlook.com',
   github: 'https://github.com/ForthgoerGa',
   linkedin: 'https://www.linkedin.com/in/leoyuhong',
   location: 'Singapore',
 };
 
+export const BACKGROUND_TAGS = [
+  { label: 'NTU Singapore · B.Eng. EEE Undergraduate', accent: true },
+  { label: '2nd Major in Data Analytics', accent: false },
+  { label: 'UIUC ECE Exchange', accent: false },
+  { label: 'RoboScience · Algorithm Intern', accent: false },
+  { label: 'Embodied AI & Robotics', accent: false },
+];
+
 export const NARRATIVE_ARC = [
   {
     step: '01 · PERCEIVE',
-    title: 'On-Device Perception',
-    desc: 'Open-vocabulary detection and VLM-as-a-judge compliance running locally on mobile robots.',
+    title: 'On-Device Robotic Perception',
+    desc: 'Open-vocabulary detection and local VLM-as-a-judge compliance pipelines running end-to-end on mobile patrol robots.',
     meta: 'Delta–NTU Lab · ~97% det / ~83% approach',
     core: false,
   },
   {
     step: '02 · GENERALIZE (CORE)',
     title: 'One Model, Any Hand',
-    desc: 'Interaction-centric surface-patch and SE(3) graph diffusion policies trained on a 280-GPU data flywheel.',
+    desc: 'Cross-embodiment dexterous grasp synthesis trained on a 280-GPU distributed RL & kinematic data flywheel.',
     meta: 'RoboScience · 12 hands · 89% real-world',
     core: true,
   },
   {
-    step: '03 · CLOSE THE LOOP',
-    title: 'Visuo-Tactile Recovery',
-    desc: 'High-frequency tactile sensing on the Sharpa hand to detect slip and recover online at contact.',
-    meta: 'PINE Lab, NTU · Self-Refining VLA',
-    core: false,
-  },
-  {
-    step: 'NEXT · WORLD MODELS',
-    title: 'Physical Priors',
-    desc: 'Programmable video world models as embodiment-agnostic planners and physics-informed evaluators.',
-    meta: 'Research Direction · Video → Action',
+    step: '03 · WORLD MODELS & VLA',
+    title: 'Multimodal Policies & Retrieval',
+    desc: 'Integrating Vision-Language-Action prefixes with multi-stream world models and multimodal retrieval backends.',
+    meta: 'PrismLingBot · ReCAP-Cosmos-Policy',
     core: false,
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'patro-grasp',
-    title: 'PaTRO-Grasp & Unified Cross-Embodiment Manipulation',
+    id: 'cross-embodiment-grasp',
+    title: 'Unified Cross-Embodiment Dexterous Grasping & 280-GPU Data Flywheel',
     org: 'RoboScience · Manipulation Foundation Models',
     year: '2026',
     category: 'manipulation',
-    badge: 'Research · Under Review',
+    badge: 'Industry Research · Real Robot',
     featured: true,
     image: '/images/roboscience-hero.png',
     summary:
-      'Co-authored PaTRO-Grasp for zero-shot cross-embodiment dexterous grasping with surface-patch representations. Trained a unified 200M-parameter Graph Transformer Diffusion Policy across 12 embodiments (11 dexterous hands + 1 gripper) powered by a 35-node / 280-GPU distributed RL & kinematic data flywheel.',
+      'Trained a unified 200M-parameter Graph Transformer Diffusion Policy across 12 embodiments (11 dexterous hands + 1 gripper) reaching 89% mean real-world grasp success, backed by a 35-node / 280-GPU distributed PPO & kinematic grasp synthesis flywheel.',
     metrics: ['12 Embodiments', '200M Unified Policy', '89% Real-World Success', '250M+ Grasp Samples'],
     tags: ['Graph Diffusion', 'PPO', 'Isaac Sim', 'cuRobo', 'Distributed GPU'],
-    links: [{ label: 'Read Research Note →', url: '/writing/scaling-embodied-manipulation' }],
+    links: [{ label: 'Details in CV →', url: '/cv#experience' }],
   },
   {
     id: 'prism-lingbot',
@@ -91,21 +90,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'touchrecovery',
-    title: 'TouchRecovery — Visuo-Tactile Failure Recovery on Sharpa Hand',
-    org: 'PINE Lab, NTU · Final Year Project',
-    year: '2026 – Present',
-    category: 'manipulation',
-    badge: 'Ongoing · Visuo-Tactile VLA',
-    featured: true,
-    image: '/images/touchrecovery-tactile.png',
-    summary:
-      'Building self-refining Vision-Language-Action policies with high-frequency visuo-tactile feedback on the UR5e + Sharpa dexterous hand for contact-rich test-tube pick-and-insert tasks where hand self-occlusion blinds external cameras.',
-    metrics: ['UR5e + Sharpa Hand', 'RTX Tactile Maps', 'Closed-Loop Recovery'],
-    tags: ['Tactile Sensing', 'VLA', 'Isaac Sim', 'Sim-to-Real', 'Manipulation'],
-    links: [{ label: 'World Models & Feedback →', url: '/writing/world-models-as-physical-priors' }],
-  },
-  {
     id: 'delta-inspection',
     title: 'On-Device VLM + ROS 2 Autonomous Field Inspection',
     org: 'Delta–NTU Corporate Lab',
@@ -118,7 +102,28 @@ export const PROJECTS: ProjectItem[] = [
       'Independently built an end-to-end local inspection stack (OWLv2 detection → RGB-D pinhole localization → Nav2 fixed-stand-off approach → multi-view Gemma 3 VLM-as-a-judge compliance check) running entirely on NVIDIA Jetson Orin aboard a Ranger Mini patrol robot.',
     metrics: ['~97% Detection', '~83% Approach', '~70 NTU Field Trials', '100% On-Device Orin'],
     tags: ['ROS 2', 'Nav2', 'Jetson Orin', 'OWLv2', 'Gemma 3', 'Gazebo'],
-    links: [{ label: 'View in CV →', url: '/cv#experience' }],
+    links: [{ label: 'Details in CV →', url: '/cv#experience' }],
+  },
+  {
+    id: 'recap-cosmos',
+    title: 'ReCAP-Cosmos-Policy: Multimodal Visual & Latent Retrieval',
+    org: 'Open-Source Extension · PushT Benchmark',
+    year: '2026',
+    category: 'manipulation',
+    badge: 'Open Source · Ablation Suite',
+    featured: true,
+    image: '/images/recap-architecture.png',
+    imageContain: true,
+    summary:
+      'Extended ReCAP on PushT with process-isolated Qwen3-VL-Embedding-2B/8B dense & two-stage reranking, visual + RBF-state late fusion, and frozen Wan 2.1 VAE image/video latent retrieval with agent-state sweeps and 8 automated test suites.',
+    metrics: ['Qwen3-VL 2B/8B', 'Wan 2.1 VAE Latents', '30+ Ablation Configs'],
+    tags: ['Retrieval Policy', 'Qwen3-VL', 'Wan VAE', 'Cosmos Policy', 'PyTorch'],
+    links: [
+      {
+        label: 'GitHub Repository ↗',
+        url: 'https://github.com/ForthgoerGa/ReCAP-Cosmos-Policy',
+      },
+    ],
   },
   {
     id: 'ureca-ood',
@@ -158,26 +163,6 @@ export const PROJECTS: ProjectItem[] = [
     links: [{ label: 'GitHub Repository ↗', url: 'https://github.com/ForthgoerGa/Portable-film-digitizer' }],
   },
   {
-    id: 'recap-cosmos',
-    title: 'ReCAP-Cosmos-Policy: Multimodal Visual & Latent Retrieval',
-    org: 'Open-Source Extension',
-    year: '2026',
-    category: 'manipulation',
-    badge: 'Open Source · Ablation Suite',
-    featured: false,
-    image: '/images/lingbot-rollout.png',
-    summary:
-      'Extended ReCAP on PushT with process-isolated Qwen3-VL-Embedding-2B/8B dense & two-stage reranking, visual + RBF-state late fusion, and frozen Wan 2.1 VAE image/video latent retrieval with agent-state sweeps and 8 automated test suites.',
-    metrics: ['Qwen3-VL 2B/8B', 'Wan 2.1 VAE Latents', '30+ Ablation Configs'],
-    tags: ['Retrieval Policy', 'Qwen3-VL', 'Wan VAE', 'Cosmos Policy', 'PyTorch'],
-    links: [
-      {
-        label: 'GitHub Branch ↗',
-        url: 'https://github.com/ForthgoerGa/ReCAP-Cosmos-Policy/tree/feat/qwen3-vl-emb-retrieval',
-      },
-    ],
-  },
-  {
     id: 'coil20-sparse-view',
     title: 'Sparse-View Object Recognition on COIL-20',
     org: 'NTU IE4476 · Pattern Recognition',
@@ -201,12 +186,6 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const PUBLICATIONS = [
-  {
-    venue: 'Under Review · 2026',
-    title: 'PaTRO-Grasp: Zero-Shot Cross-Embodiment Dexterous Grasping with Surface Patches',
-    authors: 'Co-author · RoboScience Foundation Intelligence (supervised by Prof. Lin Shao)',
-    note: 'A follow-up to D(R,O) Grasp (ICRA 2025 Best Paper Award) and T(R,O) Grasp. Encodes hand–object interaction via surface patches and relative SE(3) graph diffusion for zero-shot transfer across unseen dexterous hands.',
-  },
   {
     venue: 'NTU URECA Research Paper · 2025',
     title: 'Prototypical-Network-Based Out-of-Distribution Species Detection for Rainforest',

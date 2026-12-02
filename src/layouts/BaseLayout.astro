@@ -5,12 +5,12 @@ import { SITE } from '../data/profile';
 interface Props {
   title?: string;
   description?: string;
-  active?: 'home' | 'projects' | 'writing' | 'cv';
+  active?: 'home' | 'projects' | 'cv';
 }
 
 const {
   title = SITE.title,
-  description = 'Yuhong Chen — Embodied AI & Dexterous Manipulation Researcher at NTU Singapore. Cross-embodiment grasping, visuo-tactile VLA, large-scale simulation, and video world models.',
+  description = 'Yuhong Chen — Undergraduate in Electrical & Electronic Engineering (2nd Major in Data Analytics) at NTU Singapore. Embodied AI, dexterous manipulation, VLA, and large-scale robotics simulation.',
   active = 'home',
 } = Astro.props;
 ---
@@ -43,12 +43,10 @@ const {
       <div class="container nav-inner">
         <a href="/" class="brand">
           <span>{SITE.name}</span>
-          <span class="brand-handle">@{SITE.handle}</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
           <a href="/" class:list={['nav-link', { active: active === 'home' }]}>Home</a>
           <a href="/projects" class:list={['nav-link', { active: active === 'projects' }]}>Projects</a>
-          <a href="/writing" class:list={['nav-link', { active: active === 'writing' }]}>Writing</a>
           <a href="/cv" class:list={['nav-link', { active: active === 'cv' }]}>CV</a>
           <button
             id="theme-toggle"
@@ -75,7 +73,7 @@ const {
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>© {new Date().getFullYear()} {SITE.name} · Built with Astro</span>
+        <span>© {new Date().getFullYear()} {SITE.name}</span>
         <div class="footer-links">
           <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>

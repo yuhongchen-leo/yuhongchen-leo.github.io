@@ -156,44 +156,76 @@ img {
 
 /* Hero */
 .hero {
-  padding: 64px 0 44px;
+  padding: 56px 0 40px;
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  margin-bottom: 18px;
+.hero-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
 }
 
-.hero-dot {
-  width: 7px;
-  height: 7px;
+.hero-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.hero-avatar {
+  width: 144px;
+  height: 144px;
   border-radius: 50%;
-  background: var(--accent);
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-md);
+  background: var(--surface-subtle);
+}
+
+.hero-copy {
+  flex: 1;
+  min-width: 0;
 }
 
 .hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.35rem, 5vw, 3.35rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.05rem);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.025em;
-  margin: 0 0 18px;
+  margin: 0 0 14px;
+}
+
+.bg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.bg-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border);
+}
+
+.bg-tag.accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+  font-weight: 600;
 }
 
 .hero-lead {
-  max-width: 740px;
-  font-size: 1.08rem;
+  max-width: 720px;
+  font-size: 1.02rem;
   color: var(--ink-secondary);
-  margin: 0 0 26px;
+  margin: 0 0 22px;
 }
 
 .hero-lead strong {
@@ -291,6 +323,10 @@ img {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
+}
+
+.arc-grid.arc-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .arc-card {
@@ -789,7 +825,16 @@ img {
 }
 
 @media (max-width: 600px) {
-  .arc-grid {
+  .hero-profile {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .hero-avatar {
+    width: 112px;
+    height: 112px;
+  }
+  .arc-grid,
+  .arc-grid.arc-grid-3 {
     grid-template-columns: 1fr;
   }
   .brand-handle {

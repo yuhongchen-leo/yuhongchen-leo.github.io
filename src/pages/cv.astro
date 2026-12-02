@@ -45,7 +45,7 @@ import { SITE } from '../data/profile';
               <span class="cv-item-date">Jul 2023 – Jul 2027 (Expected)</span>
             </div>
             <div class="cv-item-sub">
-              B.Eng. in Electrical and Electronic Engineering; Second Major in Data Analytics · CGPA: 4.65 / 5.00 · Expected Honours (Highest Distinction)
+              B.Eng. in Electrical and Electronic Engineering (Undergraduate); Second Major in Data Analytics · CGPA: 4.65 / 5.00 · Expected Honours (Highest Distinction)
             </div>
             <ul class="cv-bullets">
               <li>Relevant Coursework: Natural Language Processing, Image Processing &amp; Computer Vision, Pattern Recognition &amp; Deep Learning, Multimodal LLMs.</li>
@@ -72,8 +72,8 @@ import { SITE } from '../data/profile';
             </div>
             <div class="cv-item-sub">Algorithm Intern · Supervised by Prof. Lin Shao</div>
             <ul class="cv-bullets">
-              <li><strong>PaTRO-Grasp (Co-author, under review):</strong> Follow-up to D(R,O) Grasp (ICRA 2025 Best Paper Award) and T(R,O) Grasp; proposes a surface-patch interaction representation for zero-shot cross-embodiment dexterous grasping with a graph transformer.</li>
               <li><strong>Unified Cross-Embodiment Policy:</strong> Iterated training in a closed loop driven by data-distribution analysis and real-robot feedback, yielding a unified 200M-parameter grasp-generation checkpoint covering 12 embodiments (11 dexterous hands + 1 gripper) at <strong>89% mean real-world success</strong>.</li>
+              <li><strong>Conditioned Inference &amp; Sim-to-Real:</strong> Implemented geometry-guided palm-normal + yaw-conditioned top/side/oblique grasps; aligned single-view point-cloud preprocessing for real-robot inference (&gt;90% repeated-trial xHand Pro success on 60 real objects).</li>
               <li><strong>RL &amp; Tiny-Object Data Generation:</strong> Tuned PPO grasp synthesis (convergence cut from &gt;10M to ~3M steps; terminal success &lt;0.2 → &gt;0.5) and built an end-to-end tiny-object antipodal/tripod pipeline (cuRobo IK + Isaac Sim validation) generating <strong>10.63M+ verified grasps</strong> down to 1 × 1 × 1 cm³.</li>
               <li><strong>Distributed GPU Infrastructure:</strong> Built and maintained a distributed job scheduler across <strong>35 nodes / 280 GPUs</strong> (224× A100 + 56× A800), generating <strong>250.2M+ grasp samples</strong>.</li>
             </ul>
@@ -94,18 +94,7 @@ import { SITE } from '../data/profile';
         </div>
 
         <div class="cv-section">
-          <h2>Selected Research Projects</h2>
-          <div class="cv-item">
-            <div class="cv-item-head">
-              <span class="cv-item-title">Self-Refining Vision-Language-Action Models via Internal Feedback (TouchRecovery)</span>
-              <span class="cv-item-date">Aug 2026 – Present</span>
-            </div>
-            <div class="cv-item-sub">PINE Lab, NTU · Final Year Project · Supervised by Prof. Ziwei Wang</div>
-            <ul class="cv-bullets">
-              <li>Implementing a high-frequency visuo-tactile closed-loop failure recovery system on the UR5e + Sharpa dexterous hand for contact-rich manipulation tasks.</li>
-            </ul>
-          </div>
-
+          <h2>Selected Research &amp; Open-Source Projects</h2>
           <div class="cv-item">
             <div class="cv-item-head">
               <span class="cv-item-title">PrismLingBot — LingBot VLA 2 + PrismWAM Challenge</span>
@@ -125,6 +114,17 @@ import { SITE } from '../data/profile';
             <div class="cv-item-sub">NTU URECA Programme · Supervised by Dr. Ji-Jon Sit</div>
             <ul class="cv-bullets">
               <li>Built a CLIP ViT-B/32 + Prototypical Network pipeline on 8-band Singapore rainforest UAV imagery; introduced multi-view sampled-mean and learned ensemble weighting, reaching <strong>84% OOD accuracy (+20%)</strong> and ROC AUC <strong>0.9271</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-head">
+              <span class="cv-item-title">Portable Multi-Format Film Digitization System</span>
+              <span class="cv-item-date">Spring 2026</span>
+            </div>
+            <div class="cv-item-sub">UIUC ECE 445 Senior Design</div>
+            <ul class="cv-bullets">
+              <li>Engineered a portable battery-powered 35mm/120/Instax scanner (Raspberry Pi 4 + STM32 + Pi HQ Camera + NEMA 17 motion) with Wi-Fi upload and agentic cloud post-processing.</li>
             </ul>
           </div>
         </div>
