@@ -99,8 +99,8 @@ const personJsonLd = {
           <span class="brand-handle">@{SITE.handle}</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
-          <a href="/" class:list={['nav-link', { active: active === 'home' }]}>Home</a>
-          <a href="/projects" class:list={['nav-link', { active: active === 'projects' }]}>Projects</a>
+          <a href="/#projects" class:list={['nav-link', { active: active === 'home' || active === 'projects' }]}>Projects</a>
+          <a href="/#experience" class="nav-link">Experience</a>
           <span class="nav-divider" aria-hidden="true"></span>
           <a
             href={SITE.github}

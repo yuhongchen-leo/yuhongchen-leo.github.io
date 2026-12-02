@@ -1,7 +1,35 @@
+export interface WorkstreamPoint {
+  label: string;
+  text: string;
+}
+
 export interface WorkstreamItem {
   step: string;
   title: string;
+  points: WorkstreamPoint[];
+}
+
+export interface PipelineStep {
+  tag: string;
+  name: string;
   detail: string;
+  accent?: boolean;
+}
+
+export interface PipelineFlow {
+  title: string;
+  subtitle: string;
+  steps: PipelineStep[];
+}
+
+export interface BeforeAfterShowcase {
+  title: string;
+  beforeLabel: string;
+  beforeImg: string;
+  beforeCaption: string;
+  afterLabel: string;
+  afterImg: string;
+  afterCaption: string;
 }
 
 export interface GalleryMedia {
@@ -33,6 +61,8 @@ export interface ProjectItem {
   overview: string;
   scopeNote?: string;
   metrics: string[];
+  pipelineFlow?: PipelineFlow;
+  beforeAfter?: BeforeAfterShowcase;
   specTable?: SpecTable;
   workstreams: WorkstreamItem[];
   gallery: GalleryMedia[];
@@ -115,8 +145,10 @@ export interface ExperienceItem {
     tag: string;
     detail: string;
     image: string;
-    href: string;
-    linkLabel: string;
+    liveUrl: string;
+    liveLabel: string;
+    proofHref: string;
+    proofLabel: string;
   };
   communityProofs?: CommunityProofItem[];
 }
@@ -161,12 +193,14 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     ],
     featuredProof: {
       title: 'NTU-Planner (ntu-planner.com)',
-      tag: 'Shipped Student Tool',
+      tag: 'Live · Student Tool',
       detail:
         'Built & launched a constraint-based NTU STARS timetable scheduler with live course-vacancy monitoring that skips full indexes automatically.',
       image: '/images/ntu-planner-proof.jpg',
-      href: '/images/ntu-planner-proof.jpg',
-      linkLabel: 'View launch proof ↗',
+      liveUrl: 'https://ntu-planner.com/',
+      liveLabel: 'Visit ntu-planner.com ↗',
+      proofHref: '/images/ntu-planner-proof.jpg',
+      proofLabel: 'Launch card ↗',
     },
     communityProofs: [
       {
@@ -219,32 +253,64 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Fault-tolerant 35-node GPU scheduler uniting Isaac PPO synthesis and a 0-to-1 antipodal tiny-object pipeline (250.2M+ grasps, down to 1 cm³).',
     overview:
-      'In cross-embodiment manipulation, data distribution is the model. Rather than scaling synthetic grasps blindly, I built and operated the closed-loop data engine behind RoboScience’s unified grasp policy: diagnosing per-hand coverage gaps from sim and real rollouts, hardening Isaac Gym PPO synthesis, building a 0-to-1 analytic tiny-object generator from scratch, and orchestrating both across 35 nodes / 280 GPUs with reproducible provenance.',
+      'In cross-embodiment manipulation, data distribution is the model. I built and operated the closed-loop data engine behind RoboScience’s unified grasp policy — diagnosing embodiment coverage gaps from sim and real rollouts, hardening Isaac Gym PPO, building a 0-to-1 analytic tiny-object pipeline, and orchestrating both across 35 nodes / 280 GPUs.',
     metrics: ['35 Nodes / 280 GPUs', '250.2M+ Grasp Samples', '10.63M+ Tiny (1 cm³)', '0.00 mm Tripod IK Error'],
+    pipelineFlow: {
+      title: 'Closed-Loop Data Engine Architecture',
+      subtitle: 'Coverage-driven generation tying physical failure modes directly to 280-GPU synthesis.',
+      steps: [
+        { tag: '01 · AUDIT', name: 'Gap Analysis', detail: 'Per-hand & scale coverage audit from sim + real rollouts' },
+        { tag: '02 · RL ENGINE', name: 'Isaac Gym PPO', detail: 'Friction-cone + hold-stability rewards (~3M steps, 3× faster)', accent: true },
+        { tag: '03 · ANALYTIC', name: '0-to-1 Tiny Pipeline', detail: '12k contacts → batched cuRobo IK → Isaac SimFilter (1 cm³)', accent: true },
+        { tag: '04 · CLUSTER', name: '280-GPU Scheduler', detail: 'Atomic mkdir claims, heartbeats, auto-retry across 35 nodes' },
+      ],
+    },
+    specTable: {
+      title: 'Data Engine & Cluster Production Benchmarks',
+      headers: ['Subsystem', 'Before / Baseline', 'Shipped Result', 'Scale & Scope'],
+      rows: [
+        ['Isaac Gym PPO Synthesis', '>10M steps · 51.7% collapse · <0.2 hard pairs', '~3M steps (3× faster) · >0.5 hard pairs', '123.96M raw grasps audited'],
+        ['0-to-1 Tiny-Object Pipeline', '12.3 mm IK tip error · 93% GPU idle', '0.00 mm IK tip error · 1.000 palm align', '10.63M+ SimFilter grasps (5 hands, ≥1 cm³)'],
+        ['Dynamic GPU Scheduler', 'Manual node scripts & stale locks', 'Zero-dep atomic claims + live heartbeats', '35 nodes / 280 GPUs (224× A100 + 56× A800)'],
+        ['Unified Dataset & Storage', 'Split RL / analytic / policy codebases', 'One pinned repo · 41.57 TiB purged cleanly', '250.2M+ total training grasp samples'],
+      ],
+    },
     workstreams: [
       {
         step: '01 · CLOSED-LOOP FLYWHEEL',
         title: 'Coverage-Driven Synthesis & Unified Production Repo',
-        detail:
-          'Connected coverage audits (by embodiment, scale, and grasp taxonomy) directly to targeted RL/analytic generation and weighted-replay training, consolidating separate RL, antipodal, and policy codebases into one pinned repository.',
+        points: [
+          { label: 'Bottleneck', text: 'Separate RL, analytic, and policy codebases made dataset lineage hard to reproduce.' },
+          { label: 'Engineering', text: 'Consolidated all generators and replay samplers into one pinned repo driven by per-hand/scale coverage audits.' },
+          { label: 'Impact', text: 'Fed 250.2M+ provenance-tracked grasps directly into weighted-replay multi-hand training.' },
+        ],
       },
       {
         step: '02 · ISAAC RL HARDENING',
         title: 'Eliminating 51.7% PPO Collapse & Cutting Convergence 3×',
-        detail:
-          'Audited 123.96M raw grasps and traced a 51.7% power-grasp collapse to parallel-env physics blow-ups. Redesigned hold-stability + Coulomb friction-cone antipodal rewards and priors, cutting convergence from >10M to ~3M steps and lifting hard pairs from <0.2 to >0.5.',
+        points: [
+          { label: 'Diagnosis', text: 'Audited 123.96M raw grasps and traced a 51.7% power-grasp collapse to parallel-env physics blow-ups.' },
+          { label: 'Engineering', text: 'Redesigned hold-stability + Coulomb friction-cone antipodal rewards, asynchronous resets, and prior poses.' },
+          { label: 'Impact', text: 'Cut PPO convergence from >10M to ~3M steps and lifted hard hand–object pairs from <0.2 to >0.5.' },
+        ],
       },
       {
         step: '03 · 0-TO-1 TINY-OBJECT PIPELINE',
         title: 'Antipodal / Tripod Synthesis + Batched cuRobo IK (1 cm³)',
-        detail:
-          'Built an end-to-end analytic pipeline (stable pose → 12k-sample antipodal/tripod contacts → dual-stage batched cuRobo IK → 117-sphere collision pruning → Isaac SimFilter). Profiling eliminated 93% GPU idle from thread contention, dropping IK tip error from 12.3 mm to 0.00 mm across 10.63M+ verified grasps.',
+        points: [
+          { label: 'Architecture', text: 'Built stable-pose → 12k antipodal/tripod contacts → dual-stage batched cuRobo IK → 117-sphere pruning → Isaac SimFilter.' },
+          { label: 'Profiling', text: 'Eliminated 93% GPU idle caused by CPU thread contention across batched IK workers.' },
+          { label: 'Impact', text: 'Dropped IK tip error from 12.3 mm to 0.00 mm across 10.63M+ verified grasps down to 1 × 1 × 1 cm³.' },
+        ],
       },
       {
         step: '04 · 280-GPU SCHEDULER & OPS',
-        title: 'Fault-Tolerant Dynamic Scheduling Across 224× A100 + 56× A800',
-        detail:
-          'Built a zero-dependency shared-filesystem scheduler with atomic mkdir claiming, per-GPU worker packing, live heartbeats, stale-claim release, log-verified completion, node-local JIT caches, and storage governance (41.57 TiB / 781k intermediates purged cleanly).',
+        title: 'Fault-Tolerant Dynamic Scheduling Across 35 Nodes',
+        points: [
+          { label: 'Scheduler', text: 'Zero-dependency shared-filesystem orchestrator with atomic mkdir claiming, per-GPU worker packing, and stale-claim release.' },
+          { label: 'Reliability', text: 'Added live heartbeats, log-verified completion, node-local JIT caches, and automatic checkpoint resume.' },
+          { label: 'Governance', text: 'Managed 224× A100 + 56× A800 throughput while cleanly purging 41.57 TiB / 781k intermediate artifacts.' },
+        ],
       },
     ],
     gallery: [
@@ -300,32 +366,54 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Scaled one 200M SE(3) graph diffusion policy across 12 hands (89% real-world) with training-free DDIM palm-normal/yaw guidance.',
     overview:
-      'I owned company-side training, multi-embodiment scaling, diagnostics, and sim-to-real deployment for RoboScience’s T(R,O)-line heterogeneous Graph Transformer Diffusion Policy. Encoding URDF link nodes and VQ-VAE single-view point-cloud tokens into a shared graph, cosine-schedule DDIM denoises relative link-level SE(3) transforms and PyRoKi IK retargets them to wrist 6D pose + joint angles q — enabling a single 200M checkpoint to drive 11 dexterous hands and 1 parallel gripper.',
+      'Owned company-side training, scaling, diagnostics, and sim-to-real transfer for RoboScience’s T(R,O)-line heterogeneous Graph Transformer Diffusion Policy — encoding URDF link nodes and single-view point clouds to diffuse link-level SE(3) transforms across 11 dexterous hands and 1 parallel gripper in a single 200M checkpoint.',
     metrics: ['12 Embodiments · 200M', '89% Mean Real-World', '>90% xHand Pro (60 Obj)', '72.6 mm → 6.2 mm IK Gap'],
+    specTable: {
+      title: 'Unified Policy Scaling, Conditioning & Sim-to-Real Verification',
+      headers: ['Milestone', 'Metric / Protocol', 'Measured Outcome', 'Key Technical Driver'],
+      rows: [
+        ['Unified 200M Checkpoint', '12 embodiments (11 hands + 1 gripper)', '89% mean real-world · 87.96% sim', 'FullCoverageReplaySampler (416.5k steps); matches 1B'],
+        ['Single-View Perception Fix', 'Real tabletop bottle IK error', '72.6 mm / 115.9° → 6.2 mm / 6.86°', 'Train/deploy cloud alignment + collapse filter (<65 pts)'],
+        ['Real Hardware Reliability', 'xHand Pro repeated-trial eval', '>90% across 60 real objects', 'Live WAIC open-set tests incl. first-attempt Wuji cap'],
+        ['Conditioned Inference', 'Top / side / oblique approach control', 'Zero retraining required', 'Training-free DDIM palm-normal + yaw guidance'],
+      ],
+    },
     workstreams: [
       {
         step: '01 · GRAPH DIFFUSION & DIAGNOSTICS',
         title: 'Link-Level SE(3) Diffusion & Viser Raw-vs-IK Tooling',
-        detail:
-          'Built an interactive Viser diagnostic suite overlaying raw diffused links against IK-retargeted meshes with per-stage denoising playback, catching hand-root drift, OOD cloud link explosions (xArm gripper down to 1.2 mm / 1.28° IK error), and low-iteration IK penetration.',
+        points: [
+          { label: 'Representation', text: 'Encoded URDF link nodes + VQ-VAE single-view point-cloud tokens in a heterogeneous graph diffusing relative SE(3) transforms.' },
+          { label: 'Diagnostics', text: 'Built interactive Viser tooling overlaying raw diffused links vs. PyRoKi IK meshes with per-step denoising playback.' },
+          { label: 'Impact', text: 'Isolated root drift, low-iteration IK penetration, and OOD cloud blow-ups (cutting xArm gripper IK error to 1.2 mm / 1.28°).' },
+        ],
       },
       {
         step: '02 · UNIFIED 200M SCALING',
-        title: 'Capacity Sweeps, FullCoverageReplaySampler & 10-Hand Benchmark',
-        detail:
-          'Confirmed 200M (87.96% sim) matches 1B while staying deployable; built a checkpointable two-phase coverage-first replay sampler up to 416.5k steps and a 10-hand Isaac lift + collision benchmark (1,000 objects × 20 grasps/hand) directing the data flywheel.',
+        title: 'Capacity Sweeps, Replay Balancing & 10-Hand Benchmark',
+        points: [
+          { label: 'Scaling', text: 'Ran capacity sweeps proving 200M (87.96% sim) matches 1B accuracy while staying fast enough for real-robot inference.' },
+          { label: 'Training', text: 'Built a checkpointable two-phase FullCoverageReplaySampler up to 416.5k steps across 12 embodiments on A100 80GB.' },
+          { label: 'Benchmark', text: 'Standardized a 10-hand Isaac lift + collision suite (1,000 objects × 20 grasps/hand) feeding gaps back to the data flywheel.' },
+        ],
       },
       {
         step: '03 · CONDITIONED INFERENCE',
         title: 'Training-Free DDIM Palm-Normal + Yaw Guidance',
-        detail:
-          'Applied progress-ramped rigid orientation corrections directly to predicted clean poses inside each DDIM step (re-deriving noise for trajectory consistency) to enable top, side, and oblique approach control without retraining — alongside a parallel zero-initialized 5-D learned adapter.',
+        points: [
+          { label: 'Need', text: 'Real deployment requires selectable top, side, or oblique approach vectors without retraining per constraint.' },
+          { label: 'Method', text: 'Applied progress-ramped rigid orientation corrections to predicted clean poses inside each DDIM step, re-deriving noise for consistency.' },
+          { label: 'Extension', text: 'Implemented a parallel zero-initialized 5-D learned conditioning adapter for tight multi-constraint scenes.' },
+        ],
       },
       {
         step: '04 · SIM-TO-REAL & ACTION DECODERS',
         title: 'Single-View Alignment (>90% Real) & Trajectory Decoders',
-        detail:
-          'Aligned train/deploy single-view point clouds with a collapse filter (<65 unique points), cutting real bottle IK errors from 72.6 mm / 115.9° down to 6.2 mm / 6.86° (>90% xHand Pro on 60 real objects; live WAIC open-set tests). Built GRU & stateless graph action decoders on frozen scene tokens from 435 real execution logs.',
+        points: [
+          { label: 'Perception Fix', text: 'Aligned single-view point clouds and added a collapse filter (<65 unique points), cutting real bottle IK error from 72.6 mm to 6.2 mm.' },
+          { label: 'Real-Robot Eval', text: 'Achieved >90% repeated-trial xHand Pro success across 60 real objects and supported live WAIC open-set demos.' },
+          { label: 'Decoders', text: 'Built GRU & stateless graph action decoders on frozen scene tokens trained from 435 real execution logs.' },
+        ],
       },
     ],
     gallery: [
@@ -380,8 +468,18 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Fused LingBot VLA 2 with PrismWAM-Star’s 3-stream world model to reach 92.4% clean / 69.2% randomized / 80.8% overall across 50 tasks.',
     overview:
-      'As lead committer (226 commits) for Embodio-NTU, I took lingbot-vla-v2-6b from clean FSDP2 fine-tuning to a hybrid VLA + World-Model architecture (PrismLingBot). Routing LingBot’s visual-language prefix into PrismWAM-Star’s Mixture-of-Transformers depth and action streams — validated through matched-seed paired diagnostics and replan-boundary action smoothing — lifted overall RoboTwin 2 performance by +12.9 pp (+17.0 pp randomized) over standalone VLA.',
+      'As lead committer (226 commits) for Embodio-NTU, I evolved lingbot-vla-v2-6b into PrismLingBot — routing LingBot’s visual-language prefix into PrismWAM-Star’s Mixture-of-Transformers depth and action streams, lifting overall RoboTwin 2 success by +12.9 pp (+17.0 pp randomized) over standalone VLA.',
     metrics: ['92.4% Clean (462/500)', '69.2% Randomized', '80.8% Overall · 50 Tasks', '+17.0 pp Random Gain'],
+    pipelineFlow: {
+      title: 'PrismLingBot Hybrid VLA + World-Model Fusion',
+      subtitle: 'Zero-gate-parity checked convex prefix injection into PrismWAM-Star’s 3-stream MoT.',
+      steps: [
+        { tag: '01 · VLM PREFIX', name: 'LingBot VLA 2 (6B)', detail: 'Multi-view RGB + instruction tokens (unfrozen in V3)' },
+        { tag: '02 · FUSION', name: 'Convex Gate + Rank-8', detail: '40 learned gate offsets + rank-8 segment residuals', accent: true },
+        { tag: '03 · WORLD MODEL', name: 'PrismWAM-Star MoT', detail: 'Joint depth prediction sidecar + 3-stream action head', accent: true },
+        { tag: '04 · CONTROL', name: 'RTC / Crossfade', detail: 'k=35 linear overlap smoothing (−23.1% overlap MSE)' },
+      ],
+    },
     specTable: {
       title: 'RoboTwin 2 Benchmark Comparison (50 Bimanual Tasks)',
       headers: ['Model', 'Clean', 'Randomized', 'Overall', 'Eval Budget'],
@@ -395,26 +493,38 @@ export const PROJECTS: ProjectItem[] = [
       {
         step: '01 · GATED WORLD-MODEL FUSION',
         title: 'Convex VLM Prefix Injection + Rank-8 Segment Residuals',
-        detail:
-          'Zero-gate-parity-checked fusion routing LingBot’s VLM prefix into Star’s depth expert via convex replacement + 40 learned gate offsets (V2), then unfreezing the prefix with rank-8 segment residuals (V3, 905 total updates on 8× B300) while calibrating depth sidecars and regularizing velocities.',
+        points: [
+          { label: 'Architecture', text: 'Verified zero-gate parity before routing LingBot’s VLM prefix into Star’s depth expert via convex replacement + 40 gate offsets (V2).' },
+          { label: 'Training', text: 'Unfroze the prefix with rank-8 segment residuals (V3, 905 updates on 8× B300) alongside calibrated depth sidecars and velocity regularization.' },
+          { label: 'Impact', text: 'Reached 92.4% clean / 69.2% randomized / 80.8% overall across all 50 RoboTwin 2 tasks.' },
+        ],
       },
       {
         step: '02 · PAIRED DIAGNOSTICS',
         title: '3,000-Episode Matched-Seed Flip Analysis',
-        detail:
-          'Built a strict matched-seed, matched-instruction, matched-noise harness across clean_seen and random_unseen splits. Exposed 66–75 bidirectional single-checkpoint flips hidden under flat aggregates, guiding prefix checkpoint selection.',
+        points: [
+          { label: 'Harness', text: 'Engineered matched-seed, matched-instruction, matched-noise evaluation across clean_seen and random_unseen splits.' },
+          { label: 'Discovery', text: 'Exposed 66–75 bidirectional single-checkpoint flips hidden underneath flat aggregate success rates.' },
+          { label: 'Impact', text: 'Guided rigorous prefix checkpoint selection instead of noisy single-metric cherry-picking.' },
+        ],
       },
       {
         step: '03 · ACTION-CHUNK SMOOTHING',
         title: 'ΠGDM Real-Time Chunking (RTC) & Fixed-Noise Crossfade',
-        detail:
-          'Evaluated execution horizons (k=10/35/50) and compared ΠGDM RTC against fixed-noise linear crossfade (k35, 15-action overlap), lifting 6-task randomized success from 27.5% → 31.7% while cutting overlap MSE by 23.1% and boundary RMSE by 11.1%.',
+        points: [
+          { label: 'Ablation', text: 'Benchmarked execution horizons (k=10/35/50) and compared ΠGDM RTC against fixed-noise linear crossfade (k=35, 15-action overlap).' },
+          { label: 'Smoothness', text: 'Cut replan-boundary overlap MSE by 23.1% and boundary RMSE by 11.1%.' },
+          { label: 'Impact', text: 'Lifted 6-task randomized unseen-instruction success from 27.5% to 31.7%.' },
+        ],
       },
       {
         step: '04 · BIT-EXACT FSDP2 RESUME',
         title: 'Deterministic 8× A100 Real-Robot Training Contract',
-        detail:
-          'Built a masked 31D dual-camera real-robot contract and fixed a subtle mid-epoch dataloader CPU RNG leak via fork_rng, proving 0.0 loss/grad delta across 13,412 model + 19,973 optimizer DCP checkpoint chunks.',
+        points: [
+          { label: 'Bug Hunt', text: 'Built a masked 31D dual-camera contract and traced a subtle mid-epoch dataloader CPU RNG leak.' },
+          { label: 'Fix', text: 'Isolated sampler randomness with fork_rng across distributed FSDP2 workers.' },
+          { label: 'Verification', text: 'Proved 0.0 loss/grad delta on resume across 13,412 model + 19,973 optimizer DCP checkpoint chunks.' },
+        ],
       },
     ],
     gallery: [
@@ -460,8 +570,18 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Independently shipped a zero-shot OWLv2 + RGB-D + Nav2 + local Gemma 3 patrol stack on Jetson Orin (~97% detection, ~83% approach, ~70 trials).',
     overview:
-      'At Delta–NTU Corporate Lab, I owned the end-to-end zero-shot safety inspection pipeline inside Delta’s Ranger Mini / AIDEN patrol robot. Running 100% locally on NVIDIA Jetson Orin alongside Nav2 and SLAM, the system co-selects detectors and RGB-D cameras within strict edge RAM/latency budgets, transforms 2D detections into stabilized 3D tf2 approach goals, and runs multi-view local Gemma 3 compliance checks across 8–10 facility asset classes.',
+      'Independently built and deployed a 100% on-device zero-shot facility inspection stack inside Delta’s Ranger Mini / AIDEN patrol robot — co-selecting sensors and detectors for Jetson Orin RAM budgets, transforming detections into stabilized 3D tf2 goals, and executing multi-view local Gemma 3 compliance checks.',
     metrics: ['~97% Field Detection', '~83% Approach Success', '27.6% Orin RAM (0.81 s)', '~70 NTU Field Trials'],
+    pipelineFlow: {
+      title: '100% On-Device Jetson Orin Patrol Stack',
+      subtitle: 'All perception, 3D localization, navigation, and VLM compliance judging run locally on Orin.',
+      steps: [
+        { tag: '01 · SENSOR', name: 'Orbbec Femto Bolt', detail: 'Hardware-registered RGB-D + ApproximateTime QoS sync' },
+        { tag: '02 · DETECT', name: 'OWLv2 Zero-Shot', detail: '0.79 mIoU · 0.81 s · 27.6% Orin RAM', accent: true },
+        { tag: '03 · APPROACH', name: '3D Pinhole → Nav2', detail: 'Stabilized tf2 fixed-stand-off goal (~83% field success)' },
+        { tag: '04 · JUDGE', name: 'Local Gemma 3 VLM', detail: '1–4 view rule-level compliance report (no cloud)', accent: true },
+      ],
+    },
     specTable: {
       title: 'Jetson Orin Paired-Camera Detector Co-Selection (Orbbec Femto Bolt)',
       headers: ['Detector', 'Mean IoU', 'Latency (s)', 'Orin CPU / GPU', 'Orin RAM'],
@@ -475,26 +595,36 @@ export const PROJECTS: ProjectItem[] = [
       {
         step: '01 · EDGE COMPUTE BUDGETING',
         title: '8-Detector & Paired RGB-D Camera Co-Selection on Orin',
-        detail:
-          'Built a matched-viewpoint benchmark (Orbbec Femto Bolt vs. Gemini 2) profiling IoU (>0.5), latency, CPU/GPU, and shared RAM across 8 open-vocabulary detectors. Selected OWLv2 + Femto Bolt (0.79 mIoU, 0.809 s, 27.6% RAM — saving >10 pp RAM vs. Grounding DINO).',
+        points: [
+          { label: 'Benchmark', text: 'Built a matched-viewpoint testbed comparing Orbbec Femto Bolt vs. Gemini 2 across 8 open-vocabulary detectors on live Orin hardware.' },
+          { label: 'Decision', text: 'Co-selected OWLv2 + Femto Bolt (0.79 mIoU, 0.809 s, 27.6% RAM — saving >10 pp shared RAM vs. Grounding DINO).' },
+          { label: 'Impact', text: 'Left ample RAM/compute headroom for concurrent SLAM, Nav2, and local VLM execution.' },
+        ],
       },
       {
         step: '02 · ON-DEVICE ROS 2 + VLM JUDGE',
         title: 'Zero-Shot Detection → 3D Pinhole Goal → Local Gemma 3',
-        detail:
-          'Wrapped OWLv2 in a ROS 2 Humble node projecting registered depth into Nav2 fixed-stand-off goals, capturing 1–4 viewpoints per asset for structured rule-level compliance judging with local Gemma 3 (80% object-status / 90% scene correctness in close-up screening).',
+        points: [
+          { label: 'Pipeline', text: 'Wrapped OWLv2 in a ROS 2 Humble node projecting registered depth into fixed-stand-off Nav2 approach goals.' },
+          { label: 'Compliance', text: 'Captured 1–4 close-up viewpoints per asset for structured rule-level judging with local Gemma 3.' },
+          { label: 'Accuracy', text: 'Reached 80% object-status and 90% scene-level correctness in close-up screening across 8–10 asset classes.' },
+        ],
       },
       {
         step: '03 · SIM-TO-REAL & TF SYNC',
         title: 'Ranger Mini Gazebo Twin & Hardware TF Stabilization',
-        detail:
-          'Built a single-launch Gazebo / Nav2 / AMCL simulator (Ackermann + omniwheel profiles) and eliminated cm-scale 3D target jitter on physical hardware via camera QoS alignment, ApproximateTime RGB-depth sync, and hardware depth–color registration.',
+        points: [
+          { label: 'Digital Twin', text: 'Built a single-launch Gazebo / Nav2 / AMCL simulator supporting both Ackermann and omniwheel profiles.' },
+          { label: 'Hardware Fix', text: 'Eliminated cm-scale 3D target jitter via camera QoS tuning, ApproximateTime RGB-depth sync, and hardware registration.' },
+        ],
       },
       {
         step: '04 · FIELD ROOT-CAUSING',
         title: 'Stage-Decomposed Campus Trials (~70 Runs)',
-        detail:
-          'Logged detection (~97%), stand-off approach (~83%), and VLM judgment independently across ~70 indoor/outdoor trials, tracing downstream compliance errors to oblique stand-off pose error and small occluded details (e.g. recessed gauge needles).',
+        points: [
+          { label: 'Field Metrics', text: 'Logged detection (~97%), stand-off approach (~83%), and VLM judgment independently across ~70 indoor/outdoor NTU runs.' },
+          { label: 'Diagnosis', text: 'Traced downstream compliance errors to oblique stand-off pose error and recessed fine details (e.g. gauge needles).' },
+        ],
       },
     ],
     gallery: [
@@ -537,26 +667,54 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Sub-$160 automated 4×4 macro-stitching scanner (<0.1 mm homing, <5 px seams) pairing 12-bit Bayer-RAW optical-density inversion with a streaming VLM backend.',
     overview:
-      'Built a sub-$160 automated computational film camera that solves both macro optomechanics and physical color-negative restoration inside a compact enclosure. Combining a dual-axis 1/16-microstepping gantry (IMX477 12 MP + 25 mm f/1.4 C-mount macro stack), a 10-stage linear 12-bit Bayer-RAW inversion pipeline, and a streaming PC/Pi FastAPI architecture orchestrated by VLM agents, the system produces 4K-class (4104×3447) scans with zero dropped frames across 2-hour thermal soak tests.',
+      'Built a sub-$160 automated computational film digitizer solving both macro optomechanics and physical color-negative restoration inside a compact enclosure — combining a 1/16-microstepping dual-axis gantry, a 10-stage linear 12-bit Bayer-RAW inversion pipeline, and a streaming PC/Pi FastAPI backend orchestrated by VLM agents.',
     metrics: ['4104×3447 4K Scans', '<0.1 mm / <5 px Alignment', '10-Stage 12-Bit RAW', '$158 BOM · 29 Unit Tests'],
+    beforeAfter: {
+      title: '10-Stage 12-Bit Bayer-RAW Optical-Density Restoration',
+      beforeLabel: 'Before · Raw Orange-Masked Negative',
+      beforeImg: '/images/film-norway-neg.jpg',
+      beforeCaption: '40-tile orange-masked color negative prior to flat-fielding, optical-density transform, and dye unmixing.',
+      afterLabel: 'After · Physical RAW Restored Positive',
+      afterImg: '/images/film-norway-pos.jpg',
+      afterCaption: 'Restored positive after linear Bayer-RAW D = −ln(T) density transform, 3×3 dye-crosstalk unmixing, and Lab tone mapping.',
+    },
+    specTable: {
+      title: 'Hardware, Optical & Streaming Compute Verification',
+      headers: ['Subsystem', 'Specification / Test Protocol', 'Verified Result'],
+      rows: [
+        ['Opto-Mechanical Gantry', '4×4 macro stack (IMX477 12 MP + 25 mm f/1.4, 8.75 cm WD)', '4104×3447 4K · <0.1 mm homing · <5 px seams (24 pairs)'],
+        ['Thermal Soak Test', '2-hour continuous 12 MP RAW capture inside enclosure', '0 dropped frames at 68.4 °C steady state · $158 total BOM'],
+        ['Physical RAW Pipeline', '10-stage linear Bayer-RAW + VLM agent parameter tuning', '<30 s/tile · 9 quality metrics · 14 params · 29 unit tests'],
+        ['Streaming Backend Pivot', 'Per-tile LAN streaming (Pi :5000 → PC :8000) vs. AWS Lambda', '851 ms local compute vs. ~257 s cloud upload (320.9 MB)'],
+      ],
+    },
     workstreams: [
       {
         step: '01 · OPTO-MECHANICAL MACRO STACK',
         title: '4×4 Orthogonal Macro Stitching & Thermal Validation',
-        detail:
-          'Pivoted from distorted full-frame capture to 4×4 macro stitching (8.75 cm working distance, 0.4× magnification, 0.625 µm/step microstepping). Validated 2-hour continuous 12 MP RAW capture (0 drops at 68.4 °C), <0.1 mm return-to-origin, and <5 px seam alignment across 24 tile pairs.',
+        points: [
+          { label: 'Design Pivot', text: 'Replaced distorted full-frame capture with 4×4 macro stitching (8.75 cm working distance, 0.4× magnification, 0.625 µm/step).' },
+          { label: 'Reliability', text: 'Passed 2-hour continuous 12 MP RAW thermal soak with 0 dropped frames at 68.4 °C.' },
+          { label: 'Precision', text: 'Verified <0.1 mm return-to-origin repeatability and <5 px serpentine seam error across 24 tile pairs.' },
+        ],
       },
       {
         step: '02 · PHYSICAL RAW + AGENTIC VLM',
         title: '12-Bit Optical-Density Pipeline & Tiered VLM Orchestrator',
-        detail:
-          'Replaced naive RGB inversion with linear Bayer-RAW flat-fielding, D = −ln(T) optical density, 3×3 dye-crosstalk unmixing, and Lab zoned tone curves (<30 s/tile), paired with Classifier/Evaluator/Decision agents (Gemini/GPT-5) scoring 9 metrics and tuning 14 parameters (29 unit tests).',
+        points: [
+          { label: 'Physics', text: 'Implemented linear Bayer-RAW flat-fielding, D = −ln(T) optical density, 3×3 dye-crosstalk unmixing, and Lab zoned curves (<30 s/tile).' },
+          { label: 'Agents', text: 'Paired Classifier / Evaluator / Decision agents (Gemini / GPT-5) scoring 9 visual metrics and tuning 14 parameters.' },
+          { label: 'Testing', text: 'Covered core optical-density transforms and agent orchestration contracts with 29 automated unit tests.' },
+        ],
       },
       {
         step: '03 · STREAMING ARCHITECTURE PIVOT',
         title: 'Diagnosing 26.7% Synthetic-DNG Corruption → Per-Tile Streaming',
-        detail:
-          'Audited giant stitched DNGs and proved 26.7% zero-padding below black level + 12.2% clipped backlight broke inversion physics. Pivoted to per-tile DNG streaming (Pi :5000 → PC FastAPI :8000) with first-3-tile global bootstrap voting; proved local LAN beats AWS Lambda (320.9 MB upload ~257 s vs. 851 ms compute).',
+        points: [
+          { label: 'Root Cause', text: 'Audited stitched giant DNGs and proved 26.7% zero-padding below black level + 12.2% clipped backlight broke inversion physics.' },
+          { label: 'Fix', text: 'Pivoted to per-tile DNG streaming (Pi :5000 → PC FastAPI :8000) with first-3-tile global bootstrap voting.' },
+          { label: 'Latency Proof', text: 'Demonstrated local LAN beats AWS Lambda by >300× on end-to-end transfer (320.9 MB upload ~257 s vs. 851 ms compute).' },
+        ],
       },
     ],
     gallery: [
@@ -565,16 +723,6 @@ export const PROJECTS: ProjectItem[] = [
         src: '/images/film-cad.png',
         caption: 'CAD cutaway of the compact orthogonal X–Y dual-NEMA 17 macro-stitching gantry and optical column.',
         contain: true,
-      },
-      {
-        type: 'image',
-        src: '/images/film-norway-neg.jpg',
-        caption: '40-tile orange-masked raw color-negative benchmark grid prior to physical optical-density restoration.',
-      },
-      {
-        type: 'image',
-        src: '/images/film-norway-pos.jpg',
-        caption: 'Restored positive output from the 10-stage Bayer-RAW physical inversion, 3×3 dye unmixing, and Lab color pipeline.',
       },
       {
         type: 'image',
@@ -606,7 +754,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Process-isolated VLM & Wan2.1 VAE latent retrieval platform on Cosmos-Predict2.5 with SHA-256 index provenance and 48 automated tests.',
     overview:
-      'Upstream ReCAP (Cosmos-Predict2.5-2B) relies on privileged 10D simulator object state to retrieve 8-step demonstration chunks. Without altering policy checkpoints or residual statistics, I engineered a cryptographically auditable retrieval and 50-seed ablation harness spanning 10+ strategies across process-isolated Qwen3-VL (2B/8B) encoders/rerankers and Cosmos’s native frozen Wan2.1 video VAE — systematically diagnosing why naive visual retrieval regresses and building principled fixes at every layer.',
+      'Upstream ReCAP (Cosmos-Predict2.5-2B) relies on privileged 10D simulator object state to retrieve 8-step demo chunks. Without touching policy checkpoints or residual statistics, I built a cryptographically auditable retrieval and 50-seed ablation harness spanning 10+ strategies across isolated Qwen3-VL workers and Cosmos’s native frozen Wan2.1 video VAE.',
     metrics: ['10+ Retrieval Strategies', '48 Unit Tests · SHA-256', '37,632-D Wan2.1 VAE', '38/38 Byte-Exact Parity'],
     specTable: {
       title: 'Implemented Retrieval Strategy Matrix (PushT Demo Pool)',
@@ -623,26 +771,38 @@ export const PROJECTS: ProjectItem[] = [
       {
         step: '01 · PROCESS-ISOLATED RUNTIME',
         title: 'Dependency-Decoupled IPC, Fail-Fast Guards & SHA-256 Provenance',
-        detail:
-          'Isolated Qwen3-VL 2B/8B encoders/rerankers into persistent subprocess workers (lossless PNG over JSON-lines), replaced silent NULL fallbacks with strict fail-fast aborts, bound every index with SHA-256 checksums, and verified 48 pytest unit tests + 38/38 byte-identical K=1 parity.',
+        points: [
+          { label: 'Isolation', text: 'Decoupled Qwen3-VL 2B/8B encoders/rerankers into persistent subprocess workers communicating lossless PNGs over JSON-lines.' },
+          { label: 'Integrity', text: 'Replaced silent NULL fallbacks with strict fail-fast aborts and bound every embedding index with SHA-256 provenance checksums.' },
+          { label: 'Verification', text: 'Passed 48 pytest unit tests and verified 38/38 byte-identical K=1 parity against upstream ReCAP.' },
+        ],
       },
       {
         step: '02 · FAILURE DIAGNOSIS',
         title: 'Diagnosing Visual Regression & Surgical Query-Only Alignment',
-        detail:
-          '4-seed smoke checks revealed Qwen-2B K=32 flipped 123/124 Top-1 picks (57.8 ms p50 vs. 1.5 ms; 4.0 GiB worker peak), regressing coverage (83.9% → 52.2%) alongside BF16 batch drift (0.999529) and pusher appearance shift. Built a query-only Pymunk blue_circle draw override isolating appearance shift without touching policy pixels or physics.',
+        points: [
+          { label: 'Smoke Audit', text: '4-seed smoke checks caught Qwen-2B K=32 flipping 123/124 Top-1 picks (57.8 ms p50 vs. 1.5 ms; 4.0 GiB worker peak), dropping coverage 83.9% → 52.2%.' },
+          { label: 'Root Causes', text: 'Isolated BF16 batch numerical drift (0.999529 cosine) and pusher visual appearance shift between demos and rollouts.' },
+          { label: 'Fix', text: 'Added a query-only Pymunk blue_circle draw override isolating appearance shift without modifying policy pixels or physics.' },
+        ],
       },
       {
         step: '03 · DENSE VIDEO & TWO-STAGE RERANK',
         title: 'Stride-1 Causal Pools, Scale-Invariant RBF Fusion & FP32 Logits',
-        detail:
-          'Built sharded stride-1 causal 8-frame pools (24,397 endpoints), replaced pool-dependent min-max scaling with fixed RBF similarity exp(-d²), and cast Qwen3-VL-Reranker projections to FP32 pre-sigmoid logits to prevent saturation ties.',
+        points: [
+          { label: 'Temporal Pool', text: 'Built sharded stride-1 causal 8-frame video pools (24,397 endpoints) capturing motion direction rather than static frames.' },
+          { label: 'Fusion', text: 'Replaced pool-dependent min-max normalization with fixed scale-invariant RBF similarity exp(-d²).' },
+          { label: 'Reranker', text: 'Cast Qwen3-VL-Reranker projections to FP32 pre-sigmoid logits to eliminate BF16 sigmoid saturation ties.' },
+        ],
       },
       {
         step: '04 · ZERO-EXTRA-BACKBONE WAN2.1 VAE',
         title: '1+4k Temporal Adaptation & Calibrated 4D Proprio Injection',
-        detail:
-          'Reused Cosmos’s own frozen Wan2.1 VAE deterministic posterior mean without perturbing policy RNG, prepended one boundary frame to satisfy 1+4k=9-frame temporal convs (37,632-D GPU index), and injected object-GT-free 4D agent state (px, py, vx, vy) guarded by a 0.02 cosine gap threshold.',
+        points: [
+          { label: 'Reuse', text: 'Tapped Cosmos’s own frozen Wan2.1 VAE deterministic posterior mean without perturbing policy RNG state.' },
+          { label: 'Padding', text: 'Prepended one boundary frame to satisfy 1+4k=9-frame temporal convolutions (37,632-D GPU index, zero extra model VRAM).' },
+          { label: 'Proprio', text: 'Injected object-GT-free 4D agent state (px, py, vx, vy) guarded by a 0.02 visual cosine-gap threshold.' },
+        ],
       },
     ],
     gallery: [
@@ -678,28 +838,46 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Contact-faithful UR5e + 22-DoF SharpaWave Isaac Lab digital twin paired with an analytical 240×240×3 Tacmap perturbation dataset pipeline (612 parallel envs).',
     overview:
-      'Dexterous contact-rich manipulation fails precisely when the hand occludes the object from wrist and desk cameras. As the foundational simulation and data infrastructure at NTU PINE Lab, I reconstructed our physical UR5e + 22-DoF SharpaWave test-tube workcell in USD for GPU-accelerated Isaac Sim / Isaac Lab, built a unit-verified analytical Tacmap fingertip deformation pipeline with isotropic 6D wrench perturbations, and validated the scene end-to-end with sim data-generation teachers.',
+      'Built the foundational simulation and tactile data infrastructure at NTU PINE Lab — reconstructing the physical UR5e + 22-DoF SharpaWave test-tube workcell in USD for Isaac Lab, implementing a CUDA-vectorized analytical 240×240×3 Tacmap perturbation pipeline across 612 parallel environments, and validating sim demo teachers.',
     scopeNote:
       'Scope: Documents the completed Real2Sim USD workcell, analytical Tacmap tactile dataset pipeline, and simulation validation. Closed-loop tactile failure recovery and real-robot deployment are ongoing research phases.',
     metrics: ['22-DoF Sharpa + UR5e USD', '612 Parallel CUDA Envs', '240 Hz Trace + 240² Tacmap', '94% / 86.5% Sim Teachers'],
+    specTable: {
+      title: 'Workcell Fidelity, Tactile Throughput & Sim Teacher Validation',
+      headers: ['Component', 'Configuration / Verification', 'Measured Result'],
+      rows: [
+        ['Real2Sim USD Workcell', 'UR5e + 22-DoF SharpaWave + 21/6-hole racks (30–31 mm)', '31-case randomized RTX validation · audited hardware PD gains'],
+        ['Analytical Tacmap Engine', 'Official pad geometry · 280 N/m compliant contact · CUDA', '612 parallel envs · 240 Hz traces + 24 Hz 240×240×3 Tacmaps'],
+        ['Perturbation Sweep', '17 screened grasp poses · zero-integral isotropic 6D wrenches', 'Synchronized contact-loss & slip deformation ground truth'],
+        ['Sim Data Teachers', 'Analytic IK insertion + privileged RL pick/plug teachers', '0.016 mm radial IK offset · 94/100 pick · 86.5% plug (sim)'],
+      ],
+    },
     workstreams: [
       {
         step: '01 · REAL-TO-SIM USD WORKCELL',
         title: 'Metre-Scale Digital Twin, Audited PD & Photometric Calibration',
-        detail:
-          'Reconstructed the physical bench, UR5e + 22-DoF SharpaWave hand, 21-hole source / 6-hole target racks (30–31 mm openings), and helical-cap tube in USD. Audited hardware PD gains, calibrated desk/wrist camera extrinsics and lighting against lab footage, and added randomized dual-rack layouts (31-case RTX validation) + physical seating predicates.',
+        points: [
+          { label: 'Reconstruction', text: 'Rebuilt physical bench, UR5e + 22-DoF SharpaWave hand, 21-hole source / 6-hole target racks, and helical-cap tube in USD.' },
+          { label: 'Calibration', text: 'Audited hardware PD gains and matched desk/wrist camera extrinsics & lighting against physical lab footage.' },
+          { label: 'Predicates', text: 'Added randomized dual-rack layouts (31-case RTX check) and independent post-release physical seating predicates.' },
+        ],
       },
       {
         step: '02 · ANALYTICAL TACMAP PIPELINE',
         title: 'Verified 240×240×3 Fingertip Maps & Isotropic 6D Perturbations',
-        detail:
-          'Built a ray-penetration Tacmap adapter referencing official Sharpa pad geometry, uint8 quantization, and compliant contact (280 N/m). Screened 17 grasp poses and ran unbiased zero-integral 6D wrench pulses (240 Hz traces + 24 Hz Tacmaps), then vectorized acquisition in CUDA to scale to 612 parallel environments.',
+        points: [
+          { label: 'Tactile Model', text: 'Built a ray-penetration Tacmap adapter matching Sharpa pad geometry, uint8 quantization, and 280 N/m compliant contact.' },
+          { label: 'Perturbations', text: 'Screened 17 grasp poses and ran unbiased zero-integral 6D wrench pulses capturing 240 Hz traces + 24 Hz fingertip Tacmaps.' },
+          { label: 'Throughput', text: 'Vectorized tactile acquisition in CUDA to scale cleanly to 612 parallel Isaac Lab environments.' },
+        ],
       },
       {
         step: '03 · SIM DATA GENERATORS & TELEMETRY',
         title: 'Validated Pick/Plug Teachers & Skill-Boundary Telemetry',
-        detail:
-          'Verified the workcell as a synthetic demo engine (analytic IK insertion 0.016 mm radial offset; privileged RL teachers reaching 94/100 pick and 86.5% plug in sim), and instrumented execution-harness telemetry separating visual-grounding rejections from wrist-occluded approach timeouts.',
+        points: [
+          { label: 'Sim Teachers', text: 'Verified the scene as a demo engine: analytic IK insertion reached 0.016 mm radial offset; privileged RL teachers hit 94/100 pick and 86.5% plug in sim.' },
+          { label: 'Diagnostics', text: 'Instrumented execution-harness telemetry cleanly separating visual-grounding rejections from wrist-occluded approach timeouts.' },
+        ],
       },
     ],
     gallery: [
@@ -746,20 +924,34 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Reduced ID/OOD cosine-similarity overlap on 8-band Singapore UAV imagery using Wasserstein-regularized 9-statistic ensembles (84% OOD, AUC 0.9271).',
     overview:
-      'In open-world ecological monitoring, few-shot OOD threshold calibration fails primarily because in-distribution and unfamiliar species overlap in pretrained ViT embedding space. Using real 8-band multispectral UAV orthomosaics from two Singapore nature parks (152 ground-truthed canopy polygons across 19 species per site), I engineered a frozen CLIP ViT-B/32 + Prototypical Network pipeline with multi-view statistical ensembling that lifted OOD accuracy from 66% to 84%.',
+      'Few-shot open-set ecological monitoring fails when in-distribution and novel canopy species overlap in ViT embedding space. On 8-band Singapore UAV orthomosaics (152 polygons, 19 species across 2 parks), I built a frozen CLIP ViT-B/32 + Prototypical Network ensemble that lifted OOD accuracy from 66% to 84% (ROC AUC 0.9271).',
     metrics: ['84% OOD Accuracy (+20 pp)', 'ROC AUC 0.9271', '8-Band Singapore UAV', '5–20% Overlap Cut'],
+    specTable: {
+      title: 'ID / OOD Similarity Overlap & Open-Set Detection Comparison',
+      headers: ['Scoring Strategy', 'Split 1 Overlap ↓', 'Split 2 Overlap ↓', 'Key Takeaway'],
+      rows: [
+        ['Direct CLIP ViT-B/32 Prototype', '0.2382', '0.1496', 'Baseline 66% OOD accuracy; sensitive to canopy angle variance'],
+        ['Multi-View Sampled-Mean', '0.2964', '0.1856', 'Cuts ImageNet-1K overlap 6–11%, but sensitive on unstable draws'],
+        ['Wasserstein 9-Stat Ensemble (Ours)', '0.2355 (Best)', '0.1385 (Best)', '84% OOD accuracy (+20 pp) · ROC AUC 0.9271 · 5–20% lower overlap'],
+      ],
+    },
     workstreams: [
       {
         step: '01 · 8-BAND UAV CURATION',
         title: 'Multispectral Pseudo-RGB Mapping & Open-Set Sampling',
-        detail:
-          'Curated Chestnut & Casuarina Nature Park orthomosaics via Rasterio; mapped wideband Red, Green, and Red-Edge (bands 0, 1, 7) to preserve canopy chlorophyll signal for CLIP ViT-B/32, building 20-sample support sets per species.',
+        points: [
+          { label: 'Dataset', text: 'Curated Chestnut & Casuarina Nature Park orthomosaics via Rasterio (152 ground-truthed canopy polygons across 19 species).' },
+          { label: 'Spectral Mapping', text: 'Mapped wideband Red, Green, and Red-Edge (bands 0, 1, 7) to preserve chlorophyll cues for frozen CLIP ViT-B/32 with 20-shot support sets.' },
+        ],
       },
       {
         step: '02 · OVERLAP REDUCTION',
         title: 'Multi-View Sampled-Mean & Wasserstein 9-Statistic Ensemble',
-        detail:
-          'Calibrated thresholds via ROC / Youden’s J (AUC 0.9271), cut ImageNet-1K distribution overlap by 6–11% via multi-view sampled mean, and trained a Wasserstein-regularized 9-feature weighting head (Direct weight 0.8348 + dispersion stats) reducing overlap another 5–20% — outperforming naive averaging even on unstable draws.',
+        points: [
+          { label: 'Calibration', text: 'Selected OOD decision thresholds via ROC / Youden’s J (AUC = 0.9271) instead of brittle fixed similarity cutoffs.' },
+          { label: 'Ensembling', text: 'Trained a Wasserstein-regularized 9-feature weighting head (Direct weight 0.8348 + dispersion stats) cutting overlap another 5–20%.' },
+          { label: 'Impact', text: 'Lifted real-world OOD canopy detection accuracy from 66% to 84%, outperforming naive averaging even on noisy splits.' },
+        ],
       },
     ],
     gallery: [
@@ -810,26 +1002,41 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'From-scratch NumPy/SciPy study diagnosing a 1,500× within-class eigenspectrum collapse in Fisherface and verifying subspace ERE to 5×10⁻¹⁵.',
     overview:
-      'When a robot stores only 3–8 viewpoints per object, why does textbook Fisherface (p = n − c) underperform raw pixels by up to 31 percentage points? Implemented entirely from scratch in ~200 lines of NumPy/SciPy across 20 seeded splits with zero-leakage leave-one-view-out CV, this technical study diagnoses the 1,500× within-class eigenspectrum singularity and maps the exact regime boundary between cross-validated PCA+LDA truncation and Eigenfeature Regularisation (ERE).',
+      'Why does textbook Fisherface (p = n − c) underperform raw pixels by up to 31 pp when only 3–8 viewpoints per object exist? Implemented from scratch in ~200 lines of NumPy/SciPy with zero-leakage leave-one-view-out CV, this study diagnoses the 1,500× within-class eigenspectrum collapse and maps the exact regime boundary between CV-LDA and Eigenfeature Regularisation (ERE).',
     metrics: ['95.43% @ 8 Views (CV-LDA)', '87.74% @ 3 Views (ERE)', '5×10⁻¹⁵ Subspace Parity', 'r = −0.69 Symmetry Finding'],
+    specTable: {
+      title: 'Sparse-View Subspace Regimes (COIL-20 · 20 Seeded Splits)',
+      headers: ['Method', '3 Views (120° Gap)', '8 Views (45° Gap)', 'Spectral Behavior'],
+      rows: [
+        ['Textbook Fisherface (p = n − c)', '53.8% (Collapses)', '75.2% (Collapses)', 'S_w tail drops 1,500×; inversion amplifies noise'],
+        ['CV-Truncated PCA + LDA', 'Competitive', '95.43% (Best)', 'Optimal pre-LDA dim holds invariant at p = 15–17'],
+        ['Eigenfeature Regularisation (ERE)', '87.74% (Best)', 'Near-parity', 'Hyperbolic spectral tail model verified to 5×10⁻¹⁵'],
+      ],
+    },
     workstreams: [
       {
         step: '01 · SINGULARITY DIAGNOSIS',
         title: '1,500× Eigenspectrum Collapse & p = 15–17 Invariance',
-        detail:
-          'Proved textbook Fisherface (p = n − c) collapses to 53.8–75.2% as S_w tail eigenvalues drop 1,500×; leave-one-view-out CV reveals optimal pre-LDA dimension holds near p = 15–17 across n = 60–720, while ERE’s hyperbolic spectral tail model wins in the extreme 3-view (120°) regime (87.74%).',
+        points: [
+          { label: 'Diagnosis', text: 'Proved textbook Fisherface (p = n − c) collapses to 53.8–75.2% because within-class scatter tail eigenvalues drop 1,500×.' },
+          { label: 'Regime Map', text: 'Leave-one-view-out CV showed optimal pre-LDA truncation holds near p = 15–17 (95.43% @ 8 views), while ERE wins at 3 views (87.74%).' },
+        ],
       },
       {
         step: '02 · VIEWPOINT GEOMETRY',
         title: 'Angular Gap Gains (+9.8 pp) & Half-Turn Symmetry Effect',
-        detail:
-          'Showed subspace methods deliver largest gains between stored views (+9.8 pp at 20° gap with 8 views) and explained why 3 views (120°) beat 4 views (90°) for raw pixels via 180° object symmetry (per-object correlation r = −0.69).',
+        points: [
+          { label: 'Gap Gains', text: 'Subspace methods deliver their largest gains mid-way between stored views (+9.8 pp at 20° angular gap with 8 views).' },
+          { label: 'Symmetry Paradox', text: 'Explained why 3 views (120°) beat 4 views (90°) under raw matching via 180° object half-turn symmetry (r = −0.69).' },
+        ],
       },
       {
         step: '03 · NUMERICAL VERIFICATION',
         title: 'Zero-sklearn SVD / Cholesky / Subspace-Trick ERE Suite',
-        detail:
-          'Verified exact prediction parity against scikit-learn, exact within-class whitening, and full-space vs. PCA-subspace ERE equivalence to 5×10⁻¹⁵ max relative distance error across resolution (16²–128²) and random-split ablations.',
+        points: [
+          { label: 'Implementation', text: 'Implemented PCA, LDA, and subspace-trick ERE from scratch in ~200 lines of NumPy/SciPy.' },
+          { label: 'Precision', text: 'Verified exact prediction parity vs. scikit-learn and full-space vs. PCA-subspace ERE equivalence to 5×10⁻¹⁵ relative error.' },
+        ],
       },
     ],
     gallery: [
