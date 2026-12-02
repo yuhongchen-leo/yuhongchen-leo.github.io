@@ -93,17 +93,10 @@ export const CORE_SIGNALS = [
   },
 ];
 
-export interface ExperienceLink {
-  label: string;
-  href: string;
-  external?: boolean;
-}
-
 export interface CommunityProofItem {
   org: string;
   role: string;
   detail: string;
-  metric?: string;
   proofLabel?: string;
   proofHref?: string;
 }
@@ -111,11 +104,12 @@ export interface CommunityProofItem {
 export interface ExperienceItem {
   brand: 'roboscience' | 'delta' | 'ntu' | 'uiuc';
   org: string;
-  orgSub: string;
   role: string;
+  dept: string;
   period: string;
-  summary: string;
-  links: ExperienceLink[];
+  orgUrl: string;
+  orgUrlLabel: string;
+  bullets: string[];
   featuredProof?: {
     title: string;
     tag: string;
@@ -127,49 +121,44 @@ export interface ExperienceItem {
   communityProofs?: CommunityProofItem[];
 }
 
-export const INDUSTRY_EXPERIENCE: ExperienceItem[] = [
+export const EXPERIENCE_LIST: ExperienceItem[] = [
   {
     brand: 'roboscience',
     org: 'RoboScience',
-    orgSub: 'Foundation Intelligence Dept · Manipulation Foundation Models',
-    role: 'Algorithm Intern · Supervised by Prof. Lin Shao',
+    role: 'Algorithm Intern · Manipulation Foundation Models',
+    dept: 'Foundation Intelligence Dept · Supervised by Prof. Lin Shao',
     period: 'May 2026 – Present',
-    summary:
-      'Owned the closed loop from 280-GPU Isaac RL & 0-to-1 antipodal data engines (250.2M+ grasps) to 200M cross-embodiment SE(3) graph diffusion training & real-robot deployment (89% real success).',
-    links: [
-      { label: '280-GPU Data Flywheel →', href: '/work/data-flywheel' },
-      { label: 'Cross-Embodiment Diffusion →', href: '/work/cross-embodiment-diffusion' },
-      { label: 'robosci.com ↗', href: 'https://www.robosci.com', external: true },
+    orgUrl: 'https://www.robosci.com/',
+    orgUrlLabel: 'robosci.com ↗',
+    bullets: [
+      'Owned the closed loop from 280-GPU Isaac RL & 0-to-1 antipodal tiny-object synthesis (250.2M+ grasps, down to 1 cm³) to unified 200M cross-embodiment SE(3) graph diffusion training.',
+      'Delivered an 89% mean real-world grasp success checkpoint across 12 embodiments and implemented training-free DDIM palm-normal & yaw conditioned inference for real-robot deployment.',
     ],
   },
   {
     brand: 'delta',
-    org: 'Delta Electronics · Delta–NTU Corporate Lab',
-    orgSub: 'Machine Learning & Perception · Singapore',
-    role: 'Robotics Intern · Edge Perception & Autonomy',
+    org: "Delta Electronics Int'l (Singapore)",
+    role: 'Robotics Intern · Delta–NTU Corporate Lab',
+    dept: 'Machine Learning & Perception · Edge Robotics',
     period: 'Jun 2025 – Jan 2026',
-    summary:
-      'Independently delivered a 100% on-device ROS 2 + OWLv2 + Gemma 3 inspection stack on NVIDIA Jetson Orin (~97% detection, ~83% approach across ~70 NTU campus field trials).',
-    links: [
-      { label: 'On-Device Edge Inspection →', href: '/work/delta-inspection' },
-      {
-        label: 'Delta–NTU Lab ↗',
-        href: 'https://www.ntu.edu.sg/collabs/delta-ntu-corporate-laboratory',
-        external: true,
-      },
+    orgUrl: 'https://www.delta-singapore.com/en-SG/index',
+    orgUrlLabel: 'delta-singapore.com ↗',
+    bullets: [
+      'Independently delivered a 100% on-device ROS 2 + OWLv2 + RGB-D + Nav2 + Gemma 3 inspection stack running locally on NVIDIA Jetson Orin.',
+      'Validated across ~70 indoor/outdoor NTU campus patrol trials (~97% detection, ~83% approach) and built the Gazebo Ranger Mini sim-to-real testbed.',
     ],
   },
-];
-
-export const ACADEMIC_AFFILIATIONS: ExperienceItem[] = [
   {
     brand: 'ntu',
     org: 'Nanyang Technological University (NTU)',
-    orgSub: 'B.Eng. Electrical & Electronic Engineering · Singapore',
-    role: 'Undergraduate Researcher & Campus Tech Community Builder',
+    role: 'B.Eng. Electrical & Electronic Engineering',
+    dept: 'Singapore · Robotics Research & Campus Tech Community',
     period: '2023 – 2027',
-    summary:
-      'Active across robotics labs (PINE Lab / URECA / Embodio-NTU) and student-led engineering communities building open tools and AI workshops for NTU students.',
+    orgUrl: 'https://www.ntu.edu.sg/',
+    orgUrlLabel: 'ntu.edu.sg ↗',
+    bullets: [
+      'Undergraduate researcher across NTU robotics & perception groups (PINE Lab, URECA, Embodio-NTU) and active builder in student-led engineering communities.',
+    ],
     featuredProof: {
       title: 'NTU-Planner (ntu-planner.com)',
       tag: 'Shipped Student Tool',
@@ -200,23 +189,17 @@ export const ACADEMIC_AFFILIATIONS: ExperienceItem[] = [
         detail: '2nd Prize at the 10th CDPA Debate Championship; raised ~S$16,000 (5× target) for the 2025 NTU Chinese Tea Exhibition.',
       },
     ],
-    links: [
-      { label: 'PrismLingBot →', href: '/work/prism-lingbot' },
-      { label: 'SharpaWave Real2Sim →', href: '/work/sharpa-real2sim' },
-      { label: 'URECA OOD →', href: '/work/ureca-ood' },
-    ],
   },
   {
     brand: 'uiuc',
     org: 'University of Illinois Urbana-Champaign (UIUC)',
-    orgSub: 'Department of Electrical & Computer Engineering (ECE)',
-    role: 'Visiting Exchange Student · Grainger Engineering',
+    role: 'Visiting Exchange Student · Department of ECE',
+    dept: 'The Grainger College of Engineering · Urbana, IL',
     period: 'Spring 2026',
-    summary:
-      'Completed an engineering exchange at UIUC ECE, designing and shipping an end-to-end hardware-to-RAW macro film digitizer with custom high-CRI lighting, STM32 motion control, and GPU stitching.',
-    links: [
-      { label: 'Portable Film Digitizer →', href: '/work/portable-film-digitizer' },
-      { label: 'UIUC ECE ↗', href: 'https://ece.illinois.edu', external: true },
+    orgUrl: 'https://ece.illinois.edu/',
+    orgUrlLabel: 'ece.illinois.edu ↗',
+    bullets: [
+      'Completed an engineering exchange in UIUC ECE, designing and building an end-to-end hardware-to-RAW macro film digitizer with custom high-CRI lighting, STM32 motion control, and GPU stitching.',
     ],
   },
 ];

@@ -520,27 +520,15 @@ img {
   transform: translateX(4px);
 }
 
-/* Experience & Affiliations Organization Cards */
-.exp-org-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 18px;
-}
-
-.exp-edu-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-}
-
-.org-card {
-  position: relative;
+/* Collapsible Experience & Affiliations List */
+.exp-accordion-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 20px 22px;
+  gap: 10px;
+}
+
+.exp-acc-item {
+  position: relative;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -549,53 +537,75 @@ img {
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.org-card::before {
+.exp-acc-item::before {
   content: '';
   position: absolute;
   top: 0;
+  bottom: 0;
   left: 0;
-  right: 0;
-  height: 3px;
+  width: 3.5px;
   background: var(--accent);
-  opacity: 0.9;
 }
 
-.org-brand-roboscience::before {
-  background: linear-gradient(90deg, #0F766E 0%, #E07A47 100%);
+.exp-acc-item.org-brand-roboscience::before {
+  background: linear-gradient(180deg, #0F766E 0%, #E07A47 100%);
 }
 
-.org-brand-delta::before {
-  background: linear-gradient(90deg, #0087DC 0%, #38BDF8 100%);
+.exp-acc-item.org-brand-delta::before {
+  background: linear-gradient(180deg, #0087DC 0%, #38BDF8 100%);
 }
 
-.org-brand-ntu::before {
-  background: linear-gradient(90deg, #181C62 0%, #D71440 100%);
+.exp-acc-item.org-brand-ntu::before {
+  background: linear-gradient(180deg, #181C62 0%, #D71440 100%);
 }
 
-.org-brand-uiuc::before {
-  background: linear-gradient(90deg, #13294B 0%, #FF5F05 100%);
+.exp-acc-item.org-brand-uiuc::before {
+  background: linear-gradient(180deg, #13294B 0%, #FF5F05 100%);
 }
 
-.org-card:hover {
+.exp-acc-item:hover,
+.exp-acc-item[open] {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
 }
 
-.org-card-head {
+.exp-acc-summary {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px 14px 20px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+
+.exp-acc-summary::-webkit-details-marker {
+  display: none;
+}
+
+.exp-acc-summary:hover {
+  background: var(--surface-subtle);
+}
+
+.exp-acc-left {
+  display: flex;
+  align-items: center;
   gap: 14px;
+  min-width: 0;
+  flex: 1;
 }
 
 .org-emblem {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
 .emblem-roboscience {
@@ -617,61 +627,102 @@ img {
   border: 1px solid rgba(255, 95, 5, 0.35);
 }
 
-.org-title-block {
-  flex: 1;
+.exp-acc-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
-.org-title-block h3 {
-  margin: 0;
-  font-size: 1.03rem;
+.exp-acc-org {
+  font-size: 0.98rem;
   font-weight: 700;
   line-height: 1.25;
   color: var(--ink);
 }
 
-.org-sub {
-  display: block;
-  margin-top: 3px;
-  font-size: 0.79rem;
-  color: var(--ink-muted);
-  line-height: 1.35;
+.exp-acc-role {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  line-height: 1.3;
+}
+
+.exp-acc-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .org-period {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 500;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   color: var(--ink-secondary);
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
-.org-role-line {
+.exp-acc-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.exp-acc-summary:hover .exp-acc-chevron {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.exp-acc-item[open] .exp-acc-chevron {
+  transform: rotate(180deg);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.exp-acc-body {
+  padding: 16px 20px 18px 72px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-acc-dept-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.exp-acc-dept {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--accent);
-  letter-spacing: 0.01em;
 }
 
-.org-summary {
+.exp-acc-bullets {
   margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   font-size: 0.875rem;
   line-height: 1.56;
   color: var(--ink-secondary);
-}
-
-.org-proof-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 4px;
 }
 
 .org-proof-pill {
@@ -697,8 +748,8 @@ img {
 }
 
 .org-proof-pill-sm {
-  padding: 4px 9px;
-  font-size: 0.71rem;
+  padding: 4px 10px;
+  font-size: 0.72rem;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -792,7 +843,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  padding-top: 6px;
+  padding-top: 8px;
   border-top: 1px dashed var(--border);
 }
 
@@ -1682,12 +1733,16 @@ img {
   .portrait-card img {
     height: 220px;
   }
-  .exp-org-grid,
-  .exp-edu-grid {
-    grid-template-columns: 1fr;
-  }
-  .org-card-head {
+  .exp-acc-summary {
     flex-wrap: wrap;
+    padding: 14px 14px 14px 16px;
+  }
+  .exp-acc-body {
+    padding: 14px 16px 16px;
+  }
+  .ntu-community-row {
+    flex-direction: column;
+    gap: 6px;
   }
   .signal-grid,
   .workstream-grid,
