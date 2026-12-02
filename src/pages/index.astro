@@ -5,8 +5,7 @@ import {
   SITE,
   BACKGROUND_TAGS,
   CORE_SIGNALS,
-  INDUSTRY_EXPERIENCE,
-  ACADEMIC_AFFILIATIONS,
+  EXPERIENCE_LIST,
   PROJECTS,
 } from '../data/profile';
 
@@ -133,153 +132,130 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
         </a>
       </div>
 
-      <div class="exp-org-grid">
+      <div class="exp-accordion-list">
         {
-          INDUSTRY_EXPERIENCE.map((item) => (
-            <article class={`org-card org-brand-${item.brand}`}>
-              <div class="org-card-head">
-                <div class={`org-emblem emblem-${item.brand}`} aria-hidden="true">
-                  {item.brand === 'roboscience' && (
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" stroke="#2DD4BF" stroke-width="1.8" stroke-linejoin="round" />
-                      <path d="M12 2.5V12m0 0l8-5m-8 5L4 7" stroke="#2DD4BF" stroke-opacity="0.55" stroke-width="1.5" />
-                      <circle cx="12" cy="12" r="2.6" fill="#E07A47" />
-                    </svg>
-                  )}
-                  {item.brand === 'delta' && (
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <path d="M12 3.2L21 19.5H3L12 3.2z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
-                      <circle cx="12" cy="14.2" r="2.3" fill="#FFFFFF" />
-                    </svg>
-                  )}
+          EXPERIENCE_LIST.map((item) => (
+            <details class={`exp-acc-item org-brand-${item.brand}`}>
+              <summary class="exp-acc-summary">
+                <div class="exp-acc-left">
+                  <div class={`org-emblem emblem-${item.brand}`} aria-hidden="true">
+                    {item.brand === 'roboscience' && (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" stroke="#2DD4BF" stroke-width="1.8" stroke-linejoin="round" />
+                        <path d="M12 2.5V12m0 0l8-5m-8 5L4 7" stroke="#2DD4BF" stroke-opacity="0.55" stroke-width="1.5" />
+                        <circle cx="12" cy="12" r="2.6" fill="#E07A47" />
+                      </svg>
+                    )}
+                    {item.brand === 'delta' && (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3.2L21 19.5H3L12 3.2z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+                        <circle cx="12" cy="14.2" r="2.3" fill="#FFFFFF" />
+                      </svg>
+                    )}
+                    {item.brand === 'ntu' && (
+                      <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                        <rect x="2" y="2" width="24" height="24" rx="5" fill="#181C62" />
+                        <path d="M2 20.5H26V22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-1.5z" fill="#D71440" />
+                        <text x="14" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.2" letter-spacing="0.04em">NTU</text>
+                      </svg>
+                    )}
+                    {item.brand === 'uiuc' && (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M6.5 4H17.5V7.5H14.2V16.5H17.5V20H6.5V16.5H9.8V7.5H6.5V4Z" fill="#FF5F05" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round" />
+                      </svg>
+                    )}
+                  </div>
+                  <div class="exp-acc-titles">
+                    <span class="exp-acc-org">{item.org}</span>
+                    <span class="exp-acc-role">{item.role}</span>
+                  </div>
                 </div>
-                <div class="org-title-block">
-                  <h3>{item.org}</h3>
-                  <span class="org-sub">{item.orgSub}</span>
+                <div class="exp-acc-right">
+                  <span class="org-period">{item.period}</span>
+                  <span class="exp-acc-chevron" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
                 </div>
-                <span class="org-period">{item.period}</span>
-              </div>
+              </summary>
 
-              <div class="org-role-line">{item.role}</div>
-              <p class="org-summary">{item.summary}</p>
-
-              <div class="org-proof-links">
-                {item.links.map((lnk) => (
+              <div class="exp-acc-body">
+                <div class="exp-acc-dept-row">
+                  <span class="exp-acc-dept">{item.dept}</span>
                   <a
-                    href={lnk.href}
-                    target={lnk.external ? '_blank' : undefined}
-                    rel={lnk.external ? 'noopener noreferrer' : undefined}
-                    class="org-proof-pill"
-                  >
-                    {lnk.label}
-                  </a>
-                ))}
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <div class="exp-edu-grid">
-        {
-          ACADEMIC_AFFILIATIONS.map((item) => (
-            <article class={`org-card org-brand-${item.brand}`}>
-              <div class="org-card-head">
-                <div class={`org-emblem emblem-${item.brand}`} aria-hidden="true">
-                  {item.brand === 'ntu' && (
-                    <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-                      <rect x="2" y="2" width="24" height="24" rx="5" fill="#181C62" />
-                      <path d="M2 20.5H26V22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-1.5z" fill="#D71440" />
-                      <text x="14" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.2" letter-spacing="0.04em">NTU</text>
-                    </svg>
-                  )}
-                  {item.brand === 'uiuc' && (
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <path d="M6.5 4H17.5V7.5H14.2V16.5H17.5V20H6.5V16.5H9.8V7.5H6.5V4Z" fill="#FF5F05" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round" />
-                    </svg>
-                  )}
-                </div>
-                <div class="org-title-block">
-                  <h3>{item.org}</h3>
-                  <span class="org-sub">{item.orgSub}</span>
-                </div>
-                <span class="org-period">{item.period}</span>
-              </div>
-
-              <div class="org-role-line">{item.role}</div>
-              <p class="org-summary">{item.summary}</p>
-
-              {item.featuredProof && (
-                <div class="ntu-proof-spotlight">
-                  <a
-                    href={item.featuredProof.href}
+                    href={item.orgUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="ntu-proof-thumb"
-                    title="Open NTU-Planner launch proof"
+                    class="org-proof-pill org-proof-pill-sm"
                   >
-                    <img
-                      src={item.featuredProof.image}
-                      alt={item.featuredProof.title}
-                      loading="lazy"
-                    />
+                    {item.orgUrlLabel}
                   </a>
-                  <div class="ntu-proof-body">
-                    <div class="ntu-proof-top">
-                      <strong>{item.featuredProof.title}</strong>
-                      <span class="ntu-proof-badge">{item.featuredProof.tag}</span>
-                    </div>
-                    <p>{item.featuredProof.detail}</p>
+                </div>
+
+                <ul class="exp-acc-bullets">
+                  {item.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+
+                {item.featuredProof && (
+                  <div class="ntu-proof-spotlight">
                     <a
                       href={item.featuredProof.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="ntu-proof-link"
+                      class="ntu-proof-thumb"
+                      title="Open NTU-Planner launch proof"
                     >
-                      {item.featuredProof.linkLabel}
+                      <img
+                        src={item.featuredProof.image}
+                        alt={item.featuredProof.title}
+                        loading="lazy"
+                      />
                     </a>
-                  </div>
-                </div>
-              )}
-
-              {item.communityProofs && item.communityProofs.length > 0 && (
-                <div class="ntu-community-list" aria-label="NTU community contributions and proof">
-                  <div class="ntu-community-label">Community Contributions &amp; Proof</div>
-                  {item.communityProofs.map((cp) => (
-                    <div class="ntu-community-row">
-                      <div class="ntu-community-text">
-                        <strong>{cp.org}</strong>
-                        <span class="ntu-community-role">· {cp.role}</span>
-                        <p>{cp.detail}</p>
+                    <div class="ntu-proof-body">
+                      <div class="ntu-proof-top">
+                        <strong>{item.featuredProof.title}</strong>
+                        <span class="ntu-proof-badge">{item.featuredProof.tag}</span>
                       </div>
-                      {cp.proofHref && cp.proofLabel && (
-                        <a
-                          href={cp.proofHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="org-proof-pill org-proof-pill-sm"
-                        >
-                          {cp.proofLabel}
-                        </a>
-                      )}
+                      <p>{item.featuredProof.detail}</p>
+                      <a
+                        href={item.featuredProof.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ntu-proof-link"
+                      >
+                        {item.featuredProof.linkLabel}
+                      </a>
                     </div>
-                  ))}
-                </div>
-              )}
+                  </div>
+                )}
 
-              <div class="org-proof-links">
-                {item.links.map((lnk) => (
-                  <a
-                    href={lnk.href}
-                    target={lnk.external ? '_blank' : undefined}
-                    rel={lnk.external ? 'noopener noreferrer' : undefined}
-                    class="org-proof-pill"
-                  >
-                    {lnk.label}
-                  </a>
-                ))}
+                {item.communityProofs && item.communityProofs.length > 0 && (
+                  <div class="ntu-community-list" aria-label="NTU community contributions and proof">
+                    <div class="ntu-community-label">Community Contributions &amp; Proof</div>
+                    {item.communityProofs.map((cp) => (
+                      <div class="ntu-community-row">
+                        <div class="ntu-community-text">
+                          <strong>{cp.org}</strong>
+                          <span class="ntu-community-role">· {cp.role}</span>
+                          <p>{cp.detail}</p>
+                        </div>
+                        {cp.proofHref && cp.proofLabel && (
+                          <a
+                            href={cp.proofHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="org-proof-pill org-proof-pill-sm"
+                          >
+                            {cp.proofLabel}
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            </article>
+            </details>
           ))
         }
       </div>
