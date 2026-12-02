@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PROJECTS, SITE, type ProjectItem } from '../../data/profile';
+
+export function getStaticPaths() {
+  return PROJECTS.map((project, idx) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prev: idx > 0 ? PROJECTS[idx - 1] : null,
+      next: idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+  prev: ProjectItem | null;
+  next: ProjectItem | null;
+}
+
+const { project, prev, next } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.shortTitle} — ${SITE.name}`}
+  description={project.summary}
+  active="projects"
+>
+  <article class="container work-detail">
+    <div class="work-breadcrumb">
+      <a href="/">← Home</a>
+      <span>/</span>
+      <a href="/projects">Projects</a>
+    </div>
+
+    <header class="work-header">
+      <div class="work-header-meta">
+        <span class="pub-venue" style="margin: 0;">{project.badge}</span>
+        <span class="project-org">{project.org}</span>
+        <span class="project-year">{project.year}</span>
+      </div>
+      <h1>{project.title}</h1>
+      <p class="work-overview">{project.overview}</p>
+
+      <div class="work-actions">
+        {
+          project.links.map((l) => (
+            <a href={l.url} target="_blank" rel="noopener noreferrer" class="btn btn-github">
+              {l.label}
+            </a>
+          ))
+        }
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="btn">
+          GitHub · @ForthgoerGa ↗
+        </a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="btn">
+          LinkedIn ↗
+        </a>
+      </div>
+    </header>
+
+    <div class="work-metrics-bar">
+      {
+        project.metrics.map((m) => (
+          <div class="work-metric-box">{m}</div>
+        ))
+      }
+    </div>
+
+    <div class="work-hero-media">
+      {
+        project.videoCover ? (
+          <video
+            src={project.videoCover}
+            poster={project.image}
+            controls
+            autoplay
+            loop
+            muted
+            playsinline
+          />
+        ) : (
+          project.image && (
+            <img
+              src={project.image}
+              alt={project.title}
+              class:list={[{ 'work-img-contain': project.imageContain }]}
+            />
+          )
+        )
+      }
+    </div>
+
+    <section class="work-section">
+      <span class="section-kicker">Workstream Breakdown</span>
+      <h2 class="section-title">What I Built</h2>
+      <div class="workstream-grid">
+        {
+          project.workstreams.map((w) => (
+            <div class="workstream-card">
+              <span class="arc-step">{w.step}</span>
+              <h3>{w.title}</h3>
+              <p>{w.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      project.gallery.length > 0 && (
+        <section class="work-section">
+          <span class="section-kicker">Visual Evidence</span>
+          <h2 class="section-title">Demos &amp; Architecture Figures</h2>
+          <div class="gallery-grid">
+            {project.gallery.map((item) => (
+              <figure class="gallery-card">
+                <div class:list={['gallery-media', { contain: item.contain }]}>
+                  {item.type === 'video' ? (
+                    <video src={item.src} controls autoplay loop muted playsinline preload="metadata" />
+                  ) : (
+                    <img src={item.src} alt={item.caption} loading="lazy" />
+                  )}
+                </div>
+                <figcaption>{item.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="work-section">
+      <span class="section-kicker">Stack</span>
+      <div class="tags-row" style="margin-top: 8px;">
+        {project.tags.map((t) => <span class="tag">{t}</span>)}
+      </div>
+    </section>
+
+    <nav class="work-pager" aria-label="Other projects">
+      <div>
+        {
+          prev && (
+            <a href={`/work/${prev.slug}`} class="pager-link">
+              <span class="pager-dir">← Previous</span>
+              <span class="pager-title">{prev.shortTitle}</span>
+            </a>
+          )
+        }
+      </div>
+      <div style="text-align: right;">
+        {
+          next && (
+            <a href={`/work/${next.slug}`} class="pager-link">
+              <span class="pager-dir">Next →</span>
+              <span class="pager-title">{next.shortTitle}</span>
+            </a>
+          )
+        }
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

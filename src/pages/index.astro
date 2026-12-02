@@ -4,7 +4,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import {
   SITE,
   BACKGROUND_TAGS,
-  TRUST_HIGHLIGHTS,
+  CORE_SIGNALS,
   EXPERIENCE,
   PROJECTS,
   PUBLICATIONS,
@@ -39,13 +39,9 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
             }
           </div>
           <p class="hero-lead">
-            <strong>Full-stack embodied AI builder — from fault-tolerant synthetic data flywheels to deployed cross-embodiment manipulation policies.</strong>
-            At <strong>RoboScience</strong>, I own the closed loop where <em>data is the model</em>:
-            building dynamic <strong>280-GPU</strong> Isaac RL &amp; antipodal data pipelines
-            (<strong>250M+</strong> verified grasps) and iterating
-            <strong>T(R,O)-line cross-embodiment SE(3) graph diffusion policies</strong> with
-            <strong>training-free DDIM conditioned inference</strong> — paired with
-            <strong>agentic evaluation &amp; workflow harnesses</strong> that accelerate real-robot deployment.
+            <strong>I build embodied AI systems end-to-end — from large-scale data engines to policies running on real robots.</strong>
+            Currently working on cross-embodiment manipulation and data flywheels at
+            <strong>RoboScience</strong>, combining full-stack robotics engineering with agentic workflows.
           </p>
           <div class="hero-actions">
             <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="btn btn-github">
@@ -60,19 +56,23 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
               </svg>
               <span>LinkedIn · in/leoyuhong</span>
             </a>
-            <a href="/projects" class="btn btn-primary">Explore Projects</a>
             <a href={`mailto:${SITE.email}`} class="btn">{SITE.email}</a>
           </div>
         </div>
       </div>
 
-      <div class="trust-strip" aria-label="Technical track record">
+      <div class="signal-grid" aria-label="Core technical capabilities">
         {
-          TRUST_HIGHLIGHTS.map((item) => (
-            <div class="trust-item">
-              <div class="trust-val">{item.value}</div>
-              <div class="trust-label">{item.label}</div>
-            </div>
+          CORE_SIGNALS.map((sig) => (
+            <a href={sig.href} class="signal-card">
+              <span class="signal-kicker">{sig.kicker}</span>
+              <div class="signal-head">
+                <h3>{sig.title}</h3>
+                <span class="signal-metric">{sig.metric}</span>
+              </div>
+              <p>{sig.desc}</p>
+              <span class="signal-cta">{sig.cta} →</span>
+            </a>
           ))
         }
       </div>
@@ -84,7 +84,7 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
       <div class="section-head">
         <div>
           <span class="section-kicker">Selected Work</span>
-          <h2 class="section-title">Research &amp; Engineering Highlights</h2>
+          <h2 class="section-title">Demos &amp; Workstreams</h2>
         </div>
         <a href="/projects" class="section-more">All {PROJECTS.length} projects →</a>
       </div>
@@ -140,13 +140,18 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
               <h3>{pub.title}</h3>
               <p style="font-weight: 500; margin-bottom: 6px; color: var(--ink);">{pub.authors}</p>
               <p>{pub.note}</p>
-              {pub.code && (
-                <div style="margin-top: 10px; font-size: 0.85rem; font-weight: 600;">
+              <div style="margin-top: 10px; display: flex; gap: 16px; font-size: 0.85rem; font-weight: 600;">
+                {pub.workUrl && (
+                  <a href={pub.workUrl} style="color: var(--accent);">
+                    View project page →
+                  </a>
+                )}
+                {pub.code && (
                   <a href={pub.code} target="_blank" rel="noopener noreferrer" style="color: var(--accent);">
                     Code on GitHub ↗
                   </a>
-                </div>
-              )}
+                )}
+              </div>
             </article>
           ))
         }

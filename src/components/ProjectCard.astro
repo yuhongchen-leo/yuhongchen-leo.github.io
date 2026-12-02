@@ -6,47 +6,53 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const detailHref = `/work/${project.slug}`;
 ---
 
 <article class="project-card" data-category={project.category}>
-  {
-    project.image && (
-      <div class:list={['project-media', { contain: project.imageContain }]}>
-        <img src={project.image} alt={project.title} loading="lazy" />
-      </div>
-    )
-  }
+  <a href={detailHref} class:list={['project-media', { contain: !project.videoCover && project.imageContain }]}>
+    {
+      project.videoCover ? (
+        <>
+          <video
+            src={project.videoCover}
+            poster={project.image}
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+          />
+          <span class="video-pill">● DEMO</span>
+        </>
+      ) : (
+        project.image && <img src={project.image} alt={project.title} loading="lazy" />
+      )
+    }
+  </a>
+
   <div class="project-body">
-    <span class="pub-venue" style="width: fit-content; margin-bottom: 2px;">{project.badge}</span>
-    <div class="project-top">
-      <h3 class="project-title">{project.title}</h3>
+    <div class="project-meta-row">
+      <span class="pub-venue" style="margin-bottom: 0;">{project.badge}</span>
       <span class="project-year">{project.year}</span>
     </div>
+    <h3 class="project-title">
+      <a href={detailHref}>{project.title}</a>
+    </h3>
     <div class="project-org">{project.org}</div>
     <p class="project-desc">{project.summary}</p>
     <div class="metrics-row">
-      {project.metrics.map((m) => <span class="metric-chip">{m}</span>)}
+      {project.metrics.slice(0, 3).map((m) => <span class="metric-chip">{m}</span>)}
     </div>
-    <div class="tags-row">
-      {project.tags.map((t) => <span class="tag">{t}</span>)}
+    <div class="project-links">
+      <a href={detailHref} class="card-primary-link">View workstream &amp; visuals →</a>
+      {
+        project.links.map((l) => (
+          <a href={l.url} target="_blank" rel="noopener noreferrer" class="card-ext-link">
+            {l.label}
+          </a>
+        ))
+      }
     </div>
-    {
-      project.links.length > 0 && (
-        <div class="project-links">
-          {project.links.map((l) => {
-            const isExternal = l.url.startsWith('http');
-            return (
-              <a
-                href={l.url}
-                target={isExternal ? '_blank' : undefined}
-                rel={isExternal ? 'noopener noreferrer' : undefined}
-              >
-                {l.label}
-              </a>
-            );
-          })}
-        </div>
-      )
-    }
   </div>
 </article>
