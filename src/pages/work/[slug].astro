@@ -42,6 +42,7 @@ const { project, prev, next } = Astro.props;
       </div>
       <h1>{project.title}</h1>
       <p class="work-overview">{project.overview}</p>
+      {project.scopeNote && <p class="work-scope-note">{project.scopeNote}</p>}
 
       <div class="work-actions">
         {
@@ -61,11 +62,7 @@ const { project, prev, next } = Astro.props;
     </header>
 
     <div class="work-metrics-bar">
-      {
-        project.metrics.map((m) => (
-          <div class="work-metric-box">{m}</div>
-        ))
-      }
+      {project.metrics.map((m) => <div class="work-metric-box">{m}</div>)}
     </div>
 
     <div class="work-hero-media">
@@ -92,9 +89,36 @@ const { project, prev, next } = Astro.props;
       }
     </div>
 
+    {
+      project.specTable && (
+        <section class="work-section">
+          <span class="section-kicker">Quantitative Comparison</span>
+          <h2 class="section-title">{project.specTable.title}</h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  {project.specTable.headers.map((h) => <th>{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {project.specTable.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, idx) => (
+                      <td class:list={[{ 'spec-first': idx === 0 }]}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )
+    }
+
     <section class="work-section">
       <span class="section-kicker">Workstream Breakdown</span>
-      <h2 class="section-title">What I Built</h2>
+      <h2 class="section-title">Engineering &amp; Technical Ownership</h2>
       <div class="workstream-grid">
         {
           project.workstreams.map((w) => (
@@ -112,7 +136,7 @@ const { project, prev, next } = Astro.props;
       project.gallery.length > 0 && (
         <section class="work-section">
           <span class="section-kicker">Visual Evidence</span>
-          <h2 class="section-title">Demos &amp; Architecture Figures</h2>
+          <h2 class="section-title">Demos, Benchmarks &amp; Figures</h2>
           <div class="gallery-grid">
             {project.gallery.map((item) => (
               <figure class="gallery-card">

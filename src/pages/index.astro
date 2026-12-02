@@ -7,7 +7,6 @@ import {
   CORE_SIGNALS,
   EXPERIENCE,
   PROJECTS,
-  PUBLICATIONS,
 } from '../data/profile';
 
 const featuredProjects = PROJECTS.filter((p) => p.featured);
@@ -16,16 +15,7 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
 <BaseLayout active="home">
   <section class="hero">
     <div class="container">
-      <div class="hero-profile">
-        <div class="hero-avatar-wrap">
-          <img
-            src="/images/avatar.jpg"
-            alt={`${SITE.name} (${SITE.handle})`}
-            class="hero-avatar"
-            width="148"
-            height="148"
-          />
-        </div>
+      <div class="hero-split">
         <div class="hero-copy">
           <div class="hero-name-row">
             <h1>{SITE.name}</h1>
@@ -59,19 +49,55 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
             <a href={`mailto:${SITE.email}`} class="btn">{SITE.email}</a>
           </div>
         </div>
+
+        <div class="hero-portrait-stage">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <div class="portrait-frame-offset" aria-hidden="true"></div>
+          <div class="portrait-dots" aria-hidden="true"></div>
+          <div class="portrait-card">
+            <img
+              src="/images/avatar.jpg"
+              alt={`${SITE.name} (${SITE.handle})`}
+              width="240"
+              height="270"
+            />
+            <div class="portrait-pill">
+              <span class="portrait-dot"></span>
+              <span>Singapore · NTU / RoboScience</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="signal-grid" aria-label="Core technical capabilities">
         {
           CORE_SIGNALS.map((sig) => (
             <a href={sig.href} class="signal-card">
-              <span class="signal-kicker">{sig.kicker}</span>
-              <div class="signal-head">
-                <h3>{sig.title}</h3>
+              <div class="signal-top">
+                <span class="signal-icon" aria-hidden="true">
+                  {sig.icon === 'flywheel' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                  )}
+                  {sig.icon === 'hand' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                  )}
+                  {sig.icon === 'vla' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+                  )}
+                  {sig.icon === 'edge' && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                  )}
+                </span>
+                <span class="signal-kicker">{sig.kicker}</span>
                 <span class="signal-metric">{sig.metric}</span>
               </div>
-              <p>{sig.desc}</p>
-              <span class="signal-cta">{sig.cta} →</span>
+              <div class="signal-body-row">
+                <div>
+                  <h3>{sig.title}</h3>
+                  <p>{sig.desc}</p>
+                </div>
+                <span class="signal-arrow" aria-hidden="true">→</span>
+              </div>
             </a>
           ))
         }
@@ -105,54 +131,17 @@ const featuredProjects = PROJECTS.filter((p) => p.featured);
           Full profile on LinkedIn ↗
         </a>
       </div>
-      <div class="list-stack">
+      <div class="exp-compact-list">
         {
           EXPERIENCE.map((item) => (
-            <article class="list-card">
-              <div class="cv-item-head" style="margin-bottom: 4px;">
-                <h3 style="margin: 0;">{item.org}</h3>
-                <span class="cv-item-date">{item.period}</span>
+            <div class="exp-row">
+              <div class="exp-left">
+                <strong>{item.org}</strong>
+                <span class="exp-role">{item.role}</span>
               </div>
-              <div style="font-size: 0.86rem; font-weight: 600; color: var(--accent); margin-bottom: 8px;">
-                {item.role}
-              </div>
-              <p>{item.summary}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Publications</span>
-          <h2 class="section-title">Papers</h2>
-        </div>
-      </div>
-      <div class="list-stack">
-        {
-          PUBLICATIONS.map((pub) => (
-            <article class="list-card">
-              <span class="pub-venue">{pub.venue}</span>
-              <h3>{pub.title}</h3>
-              <p style="font-weight: 500; margin-bottom: 6px; color: var(--ink);">{pub.authors}</p>
-              <p>{pub.note}</p>
-              <div style="margin-top: 10px; display: flex; gap: 16px; font-size: 0.85rem; font-weight: 600;">
-                {pub.workUrl && (
-                  <a href={pub.workUrl} style="color: var(--accent);">
-                    View project page →
-                  </a>
-                )}
-                {pub.code && (
-                  <a href={pub.code} target="_blank" rel="noopener noreferrer" style="color: var(--accent);">
-                    Code on GitHub ↗
-                  </a>
-                )}
-              </div>
-            </article>
+              <p class="exp-summary">{item.summary}</p>
+              <span class="exp-period">{item.period}</span>
+            </div>
           ))
         }
       </div>
