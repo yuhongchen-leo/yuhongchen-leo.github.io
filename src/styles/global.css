@@ -520,59 +520,321 @@ img {
   transform: translateX(4px);
 }
 
-/* Compact 3-Row Experience Strip */
-.exp-compact-list {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.exp-row {
+/* Experience & Affiliations Organization Cards */
+.exp-org-grid {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr) 145px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  align-items: baseline;
-  padding: 16px 20px;
-  border-top: 1px solid var(--border);
+  margin-bottom: 18px;
 }
 
-.exp-row:first-child {
-  border-top: none;
+.exp-edu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
 }
 
-.exp-left {
+.org-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 12px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.exp-left strong {
-  font-size: 0.96rem;
+.org-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+.org-brand-roboscience::before {
+  background: linear-gradient(90deg, #0F766E 0%, #E07A47 100%);
+}
+
+.org-brand-delta::before {
+  background: linear-gradient(90deg, #0087DC 0%, #38BDF8 100%);
+}
+
+.org-brand-ntu::before {
+  background: linear-gradient(90deg, #181C62 0%, #D71440 100%);
+}
+
+.org-brand-uiuc::before {
+  background: linear-gradient(90deg, #13294B 0%, #FF5F05 100%);
+}
+
+.org-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.org-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.org-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.emblem-roboscience {
+  background: #0F172A;
+  border: 1px solid rgba(45, 212, 191, 0.25);
+}
+
+.emblem-delta {
+  background: #0087DC;
+}
+
+.emblem-ntu {
+  background: #181C62;
+  padding: 2px;
+}
+
+.emblem-uiuc {
+  background: #13294B;
+  border: 1px solid rgba(255, 95, 5, 0.35);
+}
+
+.org-title-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.org-title-block h3 {
+  margin: 0;
+  font-size: 1.03rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--ink);
 }
 
-.exp-role {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent);
+.org-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
 }
 
-.exp-summary {
+.org-period {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.org-role-line {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+
+.org-summary {
   margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  line-height: 1.56;
   color: var(--ink-secondary);
 }
 
-.exp-period {
+.org-proof-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.org-proof-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--ink-muted);
-  text-align: right;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.org-proof-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.org-proof-pill-sm {
+  padding: 4px 9px;
+  font-size: 0.71rem;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* NTU Community Contributions & Visual Proof */
+.ntu-proof-spotlight {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.ntu-proof-thumb {
+  width: 78px;
+  height: 98px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  display: block;
+  background: #ffffff;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.ntu-proof-thumb:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.ntu-proof-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ntu-proof-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ntu-proof-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ntu-proof-top strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.ntu-proof-badge {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ntu-proof-body p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.ntu-proof-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+  width: fit-content;
+}
+
+.ntu-proof-link:hover {
+  text-decoration: underline;
+}
+
+.ntu-community-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.ntu-community-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.ntu-community-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ntu-community-text {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.ntu-community-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ntu-community-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+.ntu-community-text p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
 }
 
 /* Scope Note & Spec Tables on /work/[slug] */
@@ -1420,12 +1682,12 @@ img {
   .portrait-card img {
     height: 220px;
   }
-  .exp-row {
+  .exp-org-grid,
+  .exp-edu-grid {
     grid-template-columns: 1fr;
-    gap: 6px;
   }
-  .exp-period {
-    text-align: left;
+  .org-card-head {
+    flex-wrap: wrap;
   }
   .signal-grid,
   .workstream-grid,
