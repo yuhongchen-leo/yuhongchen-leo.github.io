@@ -29,66 +29,66 @@ export const BACKGROUND_TAGS = [
   { label: 'NTU Undergraduate', accent: true },
   { label: 'UIUC ECE', accent: false },
   { label: 'RoboScience', accent: false },
-  { label: 'Embodied AI & Robotics', accent: false },
+  { label: 'Embodied AI · Data Flywheels · Harnesses', accent: false },
 ];
 
 export const TRUST_HIGHLIGHTS = [
   {
     value: '280 GPUs · 250M+',
-    label: 'Distributed grasp synthesis flywheel across 35 nodes',
+    label: 'Fault-tolerant dynamic GPU scheduler powering Isaac RL & antipodal grasp synthesis',
   },
   {
     value: '12 Hands · 89%',
-    label: 'Unified 200M cross-embodiment dexterous grasp policy on real robots',
+    label: 'T(R,O)-line 200M SE(3) graph diffusion policy with training-free DDIM conditioning',
+  },
+  {
+    value: '10.6M+ · 1 cm³',
+    label: '0-to-1 friction-cone antipodal + batched cuRobo IK + SimFilter tiny-object pipeline',
   },
   {
     value: '80.8% · 50 Tasks',
-    label: 'PrismLingBot (LingBot VLA 2 + PrismWAM) on RoboTwin 2 (92.4% clean)',
-  },
-  {
-    value: '~97% · On-Device',
-    label: 'ROS 2 + VLM inspection stack deployed on Jetson Orin (~70 field trials)',
+    label: 'PrismLingBot (VLA + world model) on RoboTwin 2 · plus on-device ROS 2 + VLM robots',
   },
 ];
 
 export const EXPERIENCE = [
   {
     org: 'RoboScience',
-    role: 'Algorithm Intern · Manipulation Foundation Models',
+    role: 'Algorithm Intern · Manipulation Foundation Models (Full-Stack Data → Policy → Robot)',
     period: 'May 2026 – Present',
     summary:
-      'Owned closed-loop training of a unified 200M cross-embodiment dexterous grasp model (12 hands, 89% real-world success) and built the 35-node / 280-GPU distributed PPO & kinematic data flywheel (250M+ grasps, including 10.6M+ tiny-object grasps down to 1 cm³).',
+      'Owned end-to-end closed-loop iteration of the T(R,O)-line cross-embodiment SE(3) Graph Transformer Diffusion Policy (unified 200M checkpoint, 12 embodiments, 89% real-world success; >90% on 60 real objects on xHand Pro). Built training-free palm-normal/yaw DDIM conditioned inference, optimized Isaac RL PPO grasp synthesis (>10M → ~3M steps), engineered a 0-to-1 antipodal/tripod tiny-object pipeline (10.6M+ SimFilter-verified grasps down to 1 cm³), and operated a fault-tolerant 35-node / 280-GPU dynamic scheduler (250M+ samples).',
   },
   {
     org: 'Delta–NTU Corporate Lab',
-    role: 'Robotics Intern · Perception & Mobile Autonomy',
+    role: 'Robotics Intern · On-Device Perception & Mobile Autonomy',
     period: 'Jun 2025 – Jan 2026',
     summary:
-      'Shipped a fully on-device ROS 2 + VLM inspection stack (OWLv2, RGB-D localization, Nav2, Gemma 3 VLM-as-a-judge) on Jetson Orin aboard a Ranger Mini patrol robot across ~70 indoor/outdoor field trials.',
+      'Delivered a 100% on-device ROS 2 + VLM inspection stack (OWLv2, RGB-D pinhole localization, Nav2 stand-off control, multi-view Gemma 3 VLM-as-a-judge) on NVIDIA Jetson Orin aboard a Ranger Mini patrol robot (~97% detection, ~83% approach across ~70 field trials).',
   },
   {
-    org: 'NTU Singapore · UIUC ECE',
-    role: 'Undergraduate Researcher',
-    period: '2023 – Present',
+    org: 'Agentic Harnesses & Open-Source Embodied Systems',
+    role: 'NTU Singapore · UIUC ECE',
+    period: '2024 – Present',
     summary:
-      'Led RoboTwin 2 VLA–world-model integration (Embodio-NTU), published few-shot OOD rainforest canopy detection research (NTU URECA), and built embedded hardware + agentic imaging systems.',
+      'Built contract-driven multi-agent & evaluation harnesses (deterministic filesystem state, isolated execution workers, regression & parity verification) alongside open-source robotics work including PrismLingBot (RoboTwin 2), ReCAP multimodal retrieval ablations, few-shot OOD UAV detection (NTU URECA), and agentic embedded hardware.',
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'cross-embodiment-grasp',
-    title: 'Unified Cross-Embodiment Dexterous Grasping & 280-GPU Data Flywheel',
-    org: 'RoboScience',
+    title: 'T(R,O)-Line Cross-Embodiment Graph Diffusion & 280-GPU Data Flywheel',
+    org: 'RoboScience · Data-Centric Embodied Stack',
     year: '2026',
     category: 'manipulation',
-    badge: 'Foundation Model · Real Robot',
+    badge: 'Foundation Policy · Full-Stack Loop',
     featured: true,
     image: '/images/roboscience-hero.png',
     summary:
-      'Unified 200M-parameter Graph Transformer Diffusion Policy covering 12 embodiments (11 dexterous hands + 1 gripper) at 89% mean real-world grasp success, powered by a 35-node / 280-GPU distributed PPO and cuRobo/Isaac Sim data generation flywheel.',
-    metrics: ['12 Embodiments', '200M Unified Policy', '89% Real-World', '250M+ Grasps'],
-    tags: ['Graph Diffusion', 'PPO', 'Isaac Sim', 'cuRobo', 'Distributed GPU'],
+      'Owned the closed loop from synthetic data curation to real-robot deployment for a unified 200M heterogeneous Graph Transformer Diffusion Policy (link-level SE(3) DDIM + PyRoKi IK, 12 embodiments, 89% real-world success). Built training-free palm-normal/yaw DDIM conditioned inference, tuned Isaac PPO synthesis (>10M → ~3M steps), created a 0-to-1 antipodal tiny-object pipeline (10.6M+ SimFilter-verified grasps down to 1 cm³), and ran a fault-tolerant 35-node / 280-GPU dynamic scheduler (250M+ samples).',
+    metrics: ['12 Hands · 89% Real-World', 'Training-Free DDIM Guidance', '280 GPUs · 250M+ Grasps', '10.6M+ Tiny (1 cm³)'],
+    tags: ['SE(3) Graph Diffusion', 'DDIM Conditioning', 'Isaac PPO', 'Antipodal + cuRobo', '280-GPU Scheduler'],
     links: [],
   },
   {
@@ -126,18 +126,18 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'recap-cosmos',
-    title: 'ReCAP-Cosmos-Policy: Multimodal Visual & Latent Retrieval',
+    title: 'ReCAP-Cosmos-Policy: Multimodal Visual & Latent Retrieval Harness',
     org: 'Open-Source Extension',
     year: '2026',
     category: 'manipulation',
-    badge: 'Open Source · Retrieval Policy',
+    badge: 'Open Source · Retrieval & Eval Harness',
     featured: true,
     image: '/images/recap-architecture.png',
     imageContain: true,
     summary:
-      'Extended ReCAP on PushT with process-isolated Qwen3-VL-Embedding-2B/8B dense & two-stage reranking, visual + RBF-state late fusion, and frozen Wan 2.1 VAE image/video latent retrieval with 30+ ablation configs and 8 automated test suites.',
-    metrics: ['Qwen3-VL 2B/8B', 'Wan 2.1 VAE Latents', '30+ Ablation Configs'],
-    tags: ['Retrieval Policy', 'Qwen3-VL', 'Wan VAE', 'Cosmos Policy', 'PyTorch'],
+      'Extended ReCAP on PushT with process-isolated Qwen3-VL-Embedding-2B/8B dense & two-stage reranking, visual + RBF-state late fusion, and frozen Wan 2.1 VAE image/video latent retrieval with deterministic index verification, 30+ ablation configs, and 8 automated test suites.',
+    metrics: ['Qwen3-VL 2B/8B', 'Wan 2.1 VAE Latents', '8 Regression Suites'],
+    tags: ['Retrieval Policy', 'Eval Harness', 'Qwen3-VL', 'Wan VAE', 'Cosmos Policy'],
     links: [
       { label: 'GitHub Repository ↗', url: 'https://github.com/ForthgoerGa/ReCAP-Cosmos-Policy' },
     ],
@@ -166,7 +166,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'portable-film-digitizer',
     title: 'Portable Multi-Format Film Digitization System',
-    org: 'UIUC ECE · Hardware & Agentic CV',
+    org: 'UIUC ECE · Hardware & Agentic Workflow',
     year: '2026',
     category: 'systems',
     badge: 'Open Source · 5 Stars',
