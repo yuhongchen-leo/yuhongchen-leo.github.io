@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" font-family="Inter, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="430" rx="16" fill="#FAF9F5" stroke="#E2E0D8" stroke-width="1.5"/>
+
+  <!-- Section 1 Header -->
+  <text x="28" y="34" font-size="11" font-weight="700" letter-spacing="1.4" fill="#0F766E">A · THREE-STREAM FUSION ARCHITECTURE (PRISMLINGBOT V3)</text>
+
+  <!-- Inputs Column -->
+  <rect x="28" y="52" width="215" height="82" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="75" font-size="10" font-weight="700" letter-spacing="0.8" fill="#0F766E">VLM SEMANTIC PREFIX</text>
+  <text x="42" y="95" font-size="13.5" font-weight="700" fill="#0F172A">LingBot VLA 2 (step10500)</text>
+  <text x="42" y="114" font-size="11" fill="#475569">3-cam RGB + task instruction</text>
+  <text x="42" y="127" font-size="10.5" fill="#64748B">721 co-trained VLM tensors</text>
+
+  <rect x="28" y="152" width="215" height="82" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="175" font-size="10" font-weight="700" letter-spacing="0.8" fill="#64748B">COMPETITION OBSERVATIONS</text>
+  <text x="42" y="195" font-size="13.5" font-weight="700" fill="#0F172A">RoboTwin 2 State &amp; Views</text>
+  <text x="42" y="214" font-size="11" fill="#475569">Causal RGB history [-16..0]</text>
+  <text x="42" y="227" font-size="10.5" fill="#64748B">+ current simulator depth</text>
+
+  <!-- Zero-Gate Fusion Adapter -->
+  <rect x="288" y="52" width="248" height="106" rx="12" fill="#ECFDF5" stroke="#0F766E" stroke-width="2"/>
+  <text x="304" y="75" font-size="10" font-weight="700" letter-spacing="0.8" fill="#0F766E">ZERO-GATE PARITY FUSION ADAPTER</text>
+  <text x="304" y="96" font-size="13.5" font-weight="700" fill="#0F172A">Convex Cross-Attn + Rank-8</text>
+  <text x="304" y="116" font-size="11" fill="#334155">• RMS-matched CLIP → VLM port (gate=0)</text>
+  <text x="304" y="132" font-size="11" fill="#334155">• Per-token bounded() delta cap</text>
+  <text x="304" y="148" font-size="11" fill="#334155">• V3 rank-8 segment residual (46 tensors)</text>
+
+  <!-- PrismWAM-Star Streams -->
+  <rect x="582" y="52" width="370" height="182" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="598" y="75" font-size="10" font-weight="700" letter-spacing="0.8" fill="#B45309">PRISMWAM-STAR 3-STREAM WORLD MODEL</text>
+
+  <rect x="598" y="88" width="162" height="58" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="610" y="108" font-size="12" font-weight="700" fill="#0F172A">Star Depth Expert</text>
+  <text x="610" y="125" font-size="10.5" fill="#475569">Future-depth denoising</text>
+  <text x="610" y="138" font-size="10" fill="#0F766E">← receives VLM adapter</text>
+
+  <rect x="598" y="160" width="162" height="58" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="610" y="180" font-size="12" font-weight="700" fill="#0F172A">Star RGB Stream</text>
+  <text x="610" y="197" font-size="10.5" fill="#475569">Causal visual context</text>
+  <text x="610" y="210" font-size="10" fill="#64748B">[-16, -12, -8, -4, 0]</text>
+
+  <rect x="786" y="102" width="150" height="102" rx="10" fill="#0F172A"/>
+  <text x="800" y="126" font-size="10" font-weight="700" letter-spacing="0.8" fill="#2DD4BF">ACTION STREAM</text>
+  <text x="800" y="147" font-size="13" font-weight="700" fill="#FFFFFF">Flow Matching</text>
+  <text x="800" y="167" font-size="11" fill="#CBD5E1">Horizon H = 32</text>
+  <text x="800" y="183" font-size="11" fill="#CBD5E1">Execute k = 24</text>
+  <text x="800" y="198" font-size="10.5" fill="#94A3B8">10 denoising steps</text>
+
+  <!-- Arrows Top Tier -->
+  <line x1="243" y1="93" x2="285" y2="93" stroke="#0F766E" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="536" y1="112" x2="594" y2="112" stroke="#0F766E" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="243" y1="193" x2="594" y2="193" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrMuted)"/>
+  <line x1="760" y1="120" x2="783" y2="138" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="760" y1="188" x2="783" y2="170" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrMuted)"/>
+
+  <!-- Divider -->
+  <line x1="28" y1="258" x2="952" y2="258" stroke="#E2E0D8" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Section 2 Header -->
+  <text x="28" y="284" font-size="11" font-weight="700" letter-spacing="1.4" fill="#B45309">B · 12-DAY COMPETITION SPRINT LINEAGE (905 FUSION UPDATES · DUAL-TRACK SUBMISSION)</text>
+
+  <!-- 4 Lineage Cards -->
+  <rect x="28" y="298" width="212" height="108" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="42" y="319" font-size="10" font-weight="700" fill="#64748B">STAGE 0 · DESIGNATED BASE</text>
+  <text x="42" y="339" font-size="13" font-weight="700" fill="#0F172A">Clean-Only Pre-Tune</text>
+  <text x="42" y="358" font-size="11" fill="#475569">lingbot-vla-v2-6b on 2,500</text>
+  <text x="42" y="373" font-size="11" fill="#475569">clean demos → step10500</text>
+  <text x="42" y="392" font-size="10.5" fill="#64748B">+ frozen PrismWAM-Star base</text>
+
+  <rect x="266" y="298" width="212" height="108" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="280" y="319" font-size="10" font-weight="700" fill="#0F766E">STAGE 1 · V2 (405 UPDATES)</text>
+  <text x="280" y="339" font-size="13" font-weight="700" fill="#0F172A">Frozen-VLM Adapter</text>
+  <text x="280" y="358" font-size="11" fill="#475569">Train projection + 40 gate</text>
+  <text x="280" y="373" font-size="11" fill="#475569">offsets; zero-gate parity</text>
+  <text x="280" y="392" font-size="10.5" fill="#0F766E">Verified step-0 Star identity</text>
+
+  <rect x="504" y="298" width="212" height="108" rx="10" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="518" y="319" font-size="10" font-weight="700" fill="#0F766E">STAGE 2 · V3 (500 UPDATES)</text>
+  <text x="518" y="339" font-size="13" font-weight="700" fill="#0F172A">Joint VLM + Rank-8</text>
+  <text x="518" y="358" font-size="11" fill="#334155">Unfreeze 721 VLM tensors +</text>
+  <text x="518" y="373" font-size="11" fill="#334155">rank-8 segment residual on</text>
+  <text x="518" y="392" font-size="10.5" font-weight="600" fill="#0F766E">8× B300 (905 cumulative steps)</text>
+
+  <rect x="742" y="298" width="210" height="108" rx="10" fill="#0F172A"/>
+  <text x="756" y="319" font-size="10" font-weight="700" fill="#2DD4BF">STAGE 3 · ROUND-1 PACKAGE</text>
+  <text x="756" y="339" font-size="13" font-weight="700" fill="#FFFFFF">Dual-Track Delivery</text>
+  <text x="756" y="358" font-size="11" fill="#E2E8F0">Default: V3 step500 (80.8%)</text>
+  <text x="756" y="373" font-size="10.5" fill="#94A3B8">1,000 ep (§4.2 time cutoff)</text>
+  <text x="756" y="392" font-size="10.5" fill="#FDE68A">Fallback: D16250 (67.88%, 10k)</text>
+
+  <!-- Arrows Bottom Tier -->
+  <line x1="240" y1="352" x2="262" y2="352" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrMuted)"/>
+  <line x1="478" y1="352" x2="500" y2="352" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="716" y1="352" x2="738" y2="352" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr)"/>
+</svg>
