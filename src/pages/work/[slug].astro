@@ -196,7 +196,13 @@ function formatInline(raw: string): string {
                   {group.items.map((item) => (
                     <figure class="blog-fig-card">
                       {item.label && <div class="blog-fig-label">{item.label}</div>}
-                      <div class:list={['blog-fig-frame', { contain: item.contain, single: group.layout === 'single' }]}>
+                      <div
+                        class:list={[
+                          'blog-fig-frame',
+                          { contain: item.contain, single: group.layout === 'single' },
+                          item.aspect,
+                        ]}
+                      >
                         {item.type === 'video' ? (
                           <video
                             src={item.src}

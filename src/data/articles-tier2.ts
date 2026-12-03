@@ -314,10 +314,10 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
       'Scope: Documents the completed Real2Sim USD workcell, 612-env analytical Tacmap perturbation data pipeline, and simulation teacher validation. Closed-loop tactile failure recovery and physical robot deployment are ongoing research phases.',
     heroMedia: {
       type: 'video',
-      src: '/videos/sharpa-dual-rack-tour.mp4',
-      poster: '/images/sharpa-dual-rack.png',
+      src: '/videos/sharpa-random-resets.mp4',
+      poster: '/images/sharpa-random-resets-poster.jpg',
       caption:
-        'Metre-scale USD reconstruction of the NTU PINE Lab UR5e + 22-DoF SharpaWave test-tube workcell in Isaac Sim / Isaac Lab.',
+        'Ten consecutive randomized resets of the NTU PINE Lab UR5e + 22-DoF SharpaWave test-tube workcell (21-hole source rack, 6-hole target rack, shared sampling area) rendered in Isaac Lab RTX.',
     },
     chapters: [
       {
@@ -352,14 +352,21 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
             ],
           },
           {
-            layout: 'single',
+            layout: 'pair',
             items: [
+              {
+                type: 'video',
+                src: '/videos/sharpa-dual-rack-tour.mp4',
+                poster: '/images/sharpa-dual-rack.png',
+                label: 'USD Workcell Tour',
+                caption: 'Metre-scale USD reconstruction of the UR5e + 22-DoF SharpaWave test-tube bench.',
+              },
               {
                 type: 'video',
                 src: '/videos/sharpa-real-vs-sim.mp4',
                 label: 'Wrist-Camera Viewpoint Calibration',
                 caption:
-                  'Real vs. simulated wrist-camera FOV and lighting calibration reference (independent motions—viewpoint alignment, not matched trajectory replay).',
+                  'Real vs. simulated wrist-camera FOV and lighting calibration reference (independent motions, viewpoint alignment rather than matched trajectory replay).',
               },
             ],
           },
@@ -412,9 +419,23 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
         kicker: 'CHAPTER 03 · SYNTHETIC DEMO ENGINE VALIDATION',
         heading: 'Verified Pick/Plug Teachers & Physical Seating Predicates',
         paragraphs: [
-          'To verify the workcell as a reliable data generator, analytic IK insertion reached **`25.540 mm` depth / `0.0165 mm` radial offset**, while privileged RL teachers achieved **`94/100` pick** and **`86.53%` plug (`83.95%` L5)** in simulation (`7/10` end-to-end randomized pick-to-plug sim rollouts), gated by independent post-release physical seating predicates (insertion depth, normal contact force, radial alignment, and hold timer).',
+          'To verify the workcell as a reliable data generator, analytic IK insertion reached **`25.540 mm` depth / `0.0165 mm` radial offset**, while privileged RL teachers achieved **`94/100` pick** and **`86.53%` plug (`83.95%` L5)** in simulation.',
+          'Combining dual RL policies (`pick L2` and `plug L5`) with cuRobo transport across 10 unique randomized rack layouts (`±0.02 m` XY range, `90°` rack yaw) yielded **`7/10` end-to-end pick-to-plug successes** (`7/7` once entering the plug stage), gated by independent post-release physical seating predicates. In the recorded `seed 102` rollout (source hole 10 to target hole 03, `20.42 s` rollout duration), the tube seated to `99.92 mm` insertion depth with `3.91 mm` radial error, `3.52°` tilt, and `0.533 s` stable hold.',
         ],
         media: [
+          {
+            layout: 'single',
+            items: [
+              {
+                type: 'video',
+                src: '/videos/sharpa-pick-plug-success.mp4',
+                poster: '/images/sharpa-pick-plug-poster.jpg',
+                label: 'End-to-end dual-RL and cuRobo data generation rollout (seed 102)',
+                caption:
+                  'Synchronized SIDE, DESK, and WRIST views of a verified randomized pick-and-plug rollout (pick L2, cuRobo transport, and plug L5 from source hole 10 to target hole 03).',
+              },
+            ],
+          },
           {
             layout: 'pair',
             items: [
@@ -441,7 +462,7 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
             ['Real2Sim USD Workcell', 'UR5e + 22-DoF SharpaWave + 21/6-hole racks', '31-case RTX reset check · audited PD gains'],
             ['Analytical Tacmap Engine', 'Official pad geometry · 280 N/m · CUDA', '612 parallel envs · 240 Hz traces + 240²×3 maps'],
             ['6D Wrench Perturbations', '17 poses × 102 zero-integral pulses/protocol', '50.0% static / 29.4% slip / 20.6% detach (strong)'],
-            ['Sim Data Generators', 'Analytic IK + privileged RL teachers (sim)', '0.0165 mm radial IK · 94/100 pick · 86.53% plug'],
+            ['Sim Data Generators', 'Dual RL (pick L2 + plug L5) + cuRobo transport', '94/100 pick · 86.53% plug · 7/10 randomized pick-to-plug (seed 102: 3.91 mm radial)'],
           ],
         },
       },

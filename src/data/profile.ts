@@ -195,8 +195,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'manipulation',
     badge: 'Engineering Blog · 280 GPUs',
     ctaLabel: 'Read engineering blog →',
-    videoCover: '/videos/flywheel-tripod-tiny.mp4',
-    image: '/images/fw-ik-after-0mm.jpg',
+    videoCover: '/videos/roboscience-production-flywheel-reel.mp4',
+    image: '/images/roboscience-production-grid.png',
     summary:
       'Upgraded Isaac PPO with friction-cone reward shaping (3× faster, <0.2 → >0.5) and built a 0-to-1 antipodal + cuRobo tiny-object engine (10.63M+ grasps down to 1 cm³) across 280 GPUs.',
     metrics: ['280 GPUs · 250.2M+', 'PPO >10M → ~3M Steps', '10.63M+ Tiny (1 cm³)', '0.00 mm Tripod IK'],
@@ -301,8 +301,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'manipulation',
     badge: 'Real2Sim · 612 CUDA Envs',
     ctaLabel: 'Read technical report →',
-    videoCover: '/videos/sharpa-dual-rack-tour.mp4',
-    image: '/images/sharpa-dual-rack.png',
+    videoCover: '/videos/sharpa-random-resets.mp4',
+    image: '/images/sharpa-random-resets-poster.jpg',
     summary:
       'Contact-faithful UR5e + 22-DoF SharpaWave Isaac Lab digital twin paired with a CUDA-vectorized 240×240×3 analytical Tacmap perturbation dataset pipeline (612 parallel envs).',
     metrics: ['22-DoF Sharpa + UR5e', '612 Parallel CUDA Envs', '240 Hz + 240² Tacmap', '94% / 86.5% Sim Teachers'],

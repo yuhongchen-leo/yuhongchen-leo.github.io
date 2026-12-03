@@ -1431,8 +1431,12 @@ img {
   display: block;
 }
 
-.blog-hero-frame.contain img {
+.blog-hero-frame.contain img,
+.blog-hero-frame.contain video {
   object-fit: contain;
+  height: auto;
+  max-height: 560px;
+  margin: 0 auto;
 }
 
 .blog-hero-figure figcaption {
@@ -1638,6 +1642,14 @@ img {
   max-height: 600px;
 }
 
+.blog-fig-frame.portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.blog-fig-frame.wide {
+  aspect-ratio: 16 / 9;
+}
+
 .blog-fig-frame.contain {
   background: #ffffff;
   padding: 12px;
@@ -1651,14 +1663,16 @@ img {
   display: block;
 }
 
-.blog-fig-frame.single img {
+.blog-fig-frame.single img,
+.blog-fig-frame.single video {
   height: auto;
   max-height: 570px;
   object-fit: contain;
   margin: 0 auto;
 }
 
-.blog-fig-frame.contain img {
+.blog-fig-frame.contain img,
+.blog-fig-frame.contain video {
   object-fit: contain;
 }
 

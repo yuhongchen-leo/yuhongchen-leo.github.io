@@ -8,6 +8,7 @@ export interface MediaItem {
   label?: string;
   caption: string;
   contain?: boolean;
+  aspect?: 'portrait' | 'wide';
 }
 
 export interface MediaGroup {

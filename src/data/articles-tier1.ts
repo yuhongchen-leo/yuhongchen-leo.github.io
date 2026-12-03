@@ -8,10 +8,10 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
       'Under behavior cloning for cross-embodiment manipulation, making the model bigger barely moved real-world success; fixing what the training data actually teaches did. I inherited and upgraded our Isaac Gym PPO grasp pipeline via friction-cone reward shaping (cutting convergence from >10M to ~3M steps and lifting hard pairs from <0.2 to >0.5), built a 0-to-1 analytic antipodal/tripod + batched cuRobo pipeline for cm-scale tiny objects (10.63M+ Isaac SimFilter grasps down to 1 cm³), and orchestrated both across a fault-tolerant 35-node / 280-GPU cluster (250.2M+ samples).',
     heroMedia: {
       type: 'video',
-      src: '/videos/flywheel-tripod-tiny.mp4',
-      poster: '/images/fw-ik-after-0mm.jpg',
+      src: '/videos/roboscience-production-flywheel-reel.mp4',
+      poster: '/images/roboscience-production-grid.png',
       caption:
-        'Analytic three-finger tripod synthesis on a cm-scale object using batched cuRobo IK and pruned fingertip collision spheres (0.00 mm tip error, 1.000 palm alignment).',
+        'Production grasp reel rendered directly from six migrated Zarr datasets across five embodiments (Wuji Hand tall 266 mm object, XHand tiny 15 mm object, XHand Pro challenging full-view, xHand-3Eye tiny single-view, xArm Gripper single-view, and Wuji single-view; 0.05 to 0.66 mm min mesh-to-cloud separation), followed by close-ups and six distinct Wuji grasps on one tall object.',
     },
     pipelineFlow: {
       title: 'Five-Stage Closed-Loop Data Flywheel',
@@ -254,8 +254,16 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
             ],
           },
           {
-            layout: 'trio',
+            layout: 'pair',
             items: [
+              {
+                type: 'video',
+                src: '/videos/flywheel-tripod-tiny.mp4',
+                poster: '/images/fw-ik-after-0mm.jpg',
+                label: '3-Finger Tripod Acceptance (1 cm³)',
+                caption:
+                  'Batched cuRobo IK with pruned fingertip spheres solving a cm-scale tripod grasp at 0.00 mm tip error and 1.000 palm alignment.',
+              },
               {
                 type: 'video',
                 src: '/videos/flywheel-ring-pc.mp4',
@@ -263,6 +271,11 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
                 label: 'Point-Cloud Export (Ring)',
                 caption: 'Exported 3-finger tripod grasp on a cm-scale ring ready for diffusion training.',
               },
+            ],
+          },
+          {
+            layout: 'pair',
+            items: [
               {
                 type: 'image',
                 src: '/images/fw-leaphand.png',
@@ -404,6 +417,19 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
                 src: '/images/tro-raw-vs-ik-power.png',
                 label: 'Converged: Raw (Tan) vs. IK (Blue)',
                 caption: 'Final diffused links and PyRoKi IK mesh coincide tightly on an irregular object.',
+              },
+            ],
+          },
+          {
+            layout: 'single',
+            items: [
+              {
+                type: 'video',
+                src: '/videos/roboscience-cross-embodiment-reel.mp4',
+                poster: '/images/roboscience-6hand-grid.png',
+                label: 'Six-embodiment archived grasp reel',
+                caption:
+                  'Archived grasps rendered across XHand, Allegro Hand, BarrettHand, LEAP Hand, Shadow Hand, and Schunk SVH (2,048 object points each, 0.17 to 1.63 mm closest mesh-to-cloud separation), ending with five distinct BarrettHand poses on one object.',
               },
             ],
           },
@@ -745,6 +771,51 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
                 contain: true,
               },
             ],
+          },
+        ],
+      },
+      {
+        id: 'real-robot-demos',
+        kicker: 'CHAPTER 05 · REAL-ROBOT FINE-TUNING DEMOS',
+        heading: 'Fine-tuning LingBot-VLA-2.0 on portable bimanual and low-cost hardware',
+        paragraphs: [
+          'As separate physical-hardware fine-tuning pilots distinct from the clean-only RoboTwin 2 Round-1 submission, our Embodio team fine-tuned `LingBot-VLA-2.0 (6B)` on real tabletop platforms without changing upstream model code. The two videos below show portable bimanual arms with an overhead camera executing multi-stage tasks in physical rooms: opening a microwave door to handle a bowl and closing it, and clearing a spoon and sauce dish onto a dining tray.',
+          'We also validated full fine-tuning on a low-cost **SO-101** single arm (5-DoF arm plus 1-DoF parallel gripper) on a three-stage language-conditioned task: `"Put the blue cube on the table into the open drawer, then close the drawer."` We collected 100 leader-follower teleoperation demos (`38,687` frames, averaging about 13 s per demo) at 30 Hz in LeRobot v3.0 with `640×480` front and wrist RGB cameras.',
+          'At training and inference time, images are resized to `224×224`, and the 6-D arm and gripper state and action map directly into LingBot’s native 55-D slots (zero-padding unused groups, relative delta arm joints, absolute gripper). We trained for 20k steps in FP32 with Muon (`lr = 5e-5`, global batch 16), keeping the depth-alignment and future-video auxiliary losses.',
+        ],
+        media: [
+          {
+            layout: 'pair',
+            items: [
+              {
+                type: 'video',
+                src: '/videos/lingbot-real-microwave.mp4',
+                poster: '/images/lingbot-real-microwave-poster.jpg',
+                label: 'Real hardware · Microwave open, bowl handling, and close',
+                caption:
+                  'Fine-tuned LingBot-VLA-2.0 controlling portable bimanual arms to pull open a microwave door, handle the red bowl, and push the door closed.',
+                aspect: 'portrait',
+              },
+              {
+                type: 'video',
+                src: '/videos/lingbot-real-table-clear.mp4',
+                poster: '/images/lingbot-real-table-clear-poster.jpg',
+                label: 'Real hardware · Open-space table clearing',
+                caption:
+                  'Same portable bimanual platform running fine-tuned LingBot-VLA-2.0 to gather a spoon and sauce dish onto a dining tray in a real dining space.',
+                aspect: 'portrait',
+              },
+            ],
+          },
+        ],
+        bullets: [
+          {
+            lead: 'SO-101 20k-step checkpoint evaluation (14/25 successes).',
+            text: 'The policy completed cube picking, drawer placement, and non-prehensile drawer closing under minor cube and drawer perturbations.',
+          },
+          {
+            lead: 'Honest failure modes on SO-101.',
+            text: 'Swapping the blue, white, and red cubes occasionally triggered wrong-color grasps, showing partial reliance on spatial priors over color semantics. Opening the left or right drawer instead of the trained middle drawer failed almost every time, pointing directly to balanced spatial randomization and human-in-the-loop DAgger corrections as the next data iteration.',
           },
         ],
       },
