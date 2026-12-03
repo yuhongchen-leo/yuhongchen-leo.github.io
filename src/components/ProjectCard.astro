@@ -45,7 +45,7 @@ const detailHref = `/work/${project.slug}`;
       {project.metrics.slice(0, 3).map((m) => <span class="metric-chip">{m}</span>)}
     </div>
     <div class="project-links">
-      <a href={detailHref} class="card-primary-link">View workstream &amp; visuals →</a>
+      <a href={detailHref} class="card-primary-link">{project.ctaLabel}</a>
       {
         project.links.map((l) => (
           <a href={l.url} target="_blank" rel="noopener noreferrer" class="card-ext-link">

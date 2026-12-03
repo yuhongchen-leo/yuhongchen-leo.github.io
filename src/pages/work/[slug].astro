@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { PROJECTS, SITE, type ProjectItem } from '../../data/profile';
+import { ARTICLES, type ProjectArticle } from '../../data/articles';
 
 export function getStaticPaths() {
   return PROJECTS.map((project, idx) => ({
     params: { slug: project.slug },
     props: {
       project,
+      article: ARTICLES[project.slug],
       prev: idx > 0 ? PROJECTS[idx - 1] : null,
       next: idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null,
     },
@@ -15,11 +17,23 @@ export function getStaticPaths() {
 
 interface Props {
   project: ProjectItem;
+  article: ProjectArticle;
   prev: ProjectItem | null;
   next: ProjectItem | null;
 }
 
-const { project, prev, next } = Astro.props;
+const { project, article, prev, next } = Astro.props;
+
+function formatInline(raw: string): string {
+  const escaped = raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return escaped
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
 ---
 
 <BaseLayout
@@ -27,20 +41,19 @@ const { project, prev, next } = Astro.props;
   description={project.summary}
   active="projects"
 >
-  <article class="container work-detail">
+  <article class="container blog-article">
     <div class="work-breadcrumb">
       <a href="/#projects">← Back to all projects</a>
     </div>
 
-    <header class="work-header">
+    <header class="blog-header">
       <div class="work-header-meta">
         <span class="pub-venue" style="margin: 0;">{project.badge}</span>
         <span class="project-org">{project.org}</span>
         <span class="project-year">{project.year}</span>
       </div>
       <h1>{project.title}</h1>
-      <p class="work-overview">{project.overview}</p>
-      {project.scopeNote && <p class="work-scope-note">{project.scopeNote}</p>}
+      <p class="blog-subtitle">{article.subtitle}</p>
 
       <div class="work-actions">
         {
@@ -57,60 +70,86 @@ const { project, prev, next } = Astro.props;
           LinkedIn ↗
         </a>
       </div>
+
+      <div class="blog-tldr">
+        <span class="blog-tldr-label">TL;DR</span>
+        <p set:html={formatInline(article.tldr)} />
+      </div>
+
+      {article.scopeNote && <p class="work-scope-note">{article.scopeNote}</p>}
     </header>
 
     <div class="work-metrics-bar">
       {project.metrics.map((m) => <div class="work-metric-box">{m}</div>)}
     </div>
 
-    <div class="work-hero-media">
-      {
-        project.videoCover ? (
-          <video
-            src={project.videoCover}
-            poster={project.image}
-            controls
-            autoplay
-            loop
-            muted
-            playsinline
-          />
-        ) : (
-          project.image && (
-            <button
-              type="button"
-              class="lightbox-trigger lightbox-trigger-hero"
-              data-lightbox-src={project.image}
-              data-lightbox-caption={project.title}
-              aria-label={`Zoom ${project.title}`}
-            >
-              <img
-                src={project.image}
-                alt={project.title}
-                class:list={[{ 'work-img-contain': project.imageContain }]}
+    {
+      article.heroMedia && (
+        <figure class="blog-hero-figure">
+          <div class:list={['blog-hero-frame', { contain: article.heroMedia.contain }]}>
+            {article.heroMedia.type === 'video' ? (
+              <video
+                src={article.heroMedia.src}
+                poster={article.heroMedia.poster}
+                controls
+                autoplay
+                loop
+                muted
+                playsinline
               />
-              <span class="zoom-pill">Click to zoom ⤢</span>
-            </button>
-          )
-        )
-      }
-    </div>
+            ) : (
+              <button
+                type="button"
+                class="lightbox-trigger"
+                data-lightbox-src={article.heroMedia.src}
+                data-lightbox-caption={article.heroMedia.caption}
+                aria-label={`Zoom hero visual: ${project.title}`}
+              >
+                <img
+                  src={article.heroMedia.src}
+                  alt={article.heroMedia.caption}
+                  class:list={[{ 'work-img-contain': article.heroMedia.contain }]}
+                />
+                <span class="zoom-pill">Click to zoom ⤢</span>
+              </button>
+            )}
+          </div>
+          <figcaption>{article.heroMedia.caption}</figcaption>
+        </figure>
+      )
+    }
 
     {
-      project.pipelineFlow && (
-        <section class="work-section">
-          <span class="section-kicker">System Architecture</span>
-          <h2 class="section-title">{project.pipelineFlow.title}</h2>
-          <p class="pipeline-sub">{project.pipelineFlow.subtitle}</p>
+      article.chapters.length > 2 && (
+        <nav class="blog-toc" aria-label="On this page">
+          <span class="blog-toc-label">Sections</span>
+          <div class="blog-toc-links">
+            {article.chapters.map((ch, idx) => (
+              <a href={`#${ch.id}`}>
+                <span class="toc-num">0{idx + 1}</span>
+                <span>{ch.heading}</span>
+              </a>
+            ))}
+          </div>
+        </nav>
+      )
+    }
+
+    {
+      article.pipelineFlow && (
+        <section class="blog-chapter">
+          <span class="section-kicker">System Overview</span>
+          <h2 class="blog-h2">{article.pipelineFlow.title}</h2>
+          <p class="pipeline-sub">{article.pipelineFlow.subtitle}</p>
           <div class="pipeline-flow" role="list">
-            {project.pipelineFlow.steps.map((st, idx) => (
+            {article.pipelineFlow.steps.map((st, idx) => (
               <>
                 <div class:list={['pipeline-node', { accent: st.accent }]} role="listitem">
                   <span class="pipeline-tag">{st.tag}</span>
                   <strong>{st.name}</strong>
                   <p>{st.detail}</p>
                 </div>
-                {idx < project.pipelineFlow!.steps.length - 1 && (
+                {idx < article.pipelineFlow!.steps.length - 1 && (
                   <div class="pipeline-arrow" aria-hidden="true">→</div>
                 )}
               </>
@@ -121,134 +160,105 @@ const { project, prev, next } = Astro.props;
     }
 
     {
-      project.beforeAfter && (
-        <section class="work-section">
-          <span class="section-kicker">Before / After Comparison</span>
-          <h2 class="section-title">{project.beforeAfter.title}</h2>
-          <div class="before-after-grid">
-            <figure class="ba-card">
-              <div class="ba-head">
-                <span class="ba-pill ba-pill-before">{project.beforeAfter.beforeLabel}</span>
-              </div>
-              <button
-                type="button"
-                class="lightbox-trigger ba-media"
-                data-lightbox-src={project.beforeAfter.beforeImg}
-                data-lightbox-caption={project.beforeAfter.beforeCaption}
-                aria-label="Zoom before image"
-              >
-                <img src={project.beforeAfter.beforeImg} alt={project.beforeAfter.beforeCaption} loading="lazy" />
-                <span class="zoom-pill">Zoom ⤢</span>
-              </button>
-              <figcaption>{project.beforeAfter.beforeCaption}</figcaption>
-            </figure>
+      article.chapters.map((ch) => (
+        <section class="blog-chapter" id={ch.id}>
+          {ch.kicker && <span class="section-kicker">{ch.kicker}</span>}
+          <h2 class="blog-h2">{ch.heading}</h2>
 
-            <figure class="ba-card ba-card-after">
-              <div class="ba-head">
-                <span class="ba-pill ba-pill-after">{project.beforeAfter.afterLabel}</span>
-              </div>
-              <button
-                type="button"
-                class="lightbox-trigger ba-media"
-                data-lightbox-src={project.beforeAfter.afterImg}
-                data-lightbox-caption={project.beforeAfter.afterCaption}
-                aria-label="Zoom after image"
-              >
-                <img src={project.beforeAfter.afterImg} alt={project.beforeAfter.afterCaption} loading="lazy" />
-                <span class="zoom-pill">Zoom ⤢</span>
-              </button>
-              <figcaption>{project.beforeAfter.afterCaption}</figcaption>
-            </figure>
-          </div>
-        </section>
-      )
-    }
-
-    {
-      project.specTable && (
-        <section class="work-section">
-          <span class="section-kicker">Quantitative Benchmarks</span>
-          <h2 class="section-title">{project.specTable.title}</h2>
-          <div class="spec-table-wrap">
-            <table class="spec-table">
-              <thead>
-                <tr>
-                  {project.specTable.headers.map((h) => <th>{h}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {project.specTable.rows.map((row) => (
-                  <tr>
-                    {row.map((cell, idx) => (
-                      <td class:list={[{ 'spec-first': idx === 0 }]}>{cell}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )
-    }
-
-    <section class="work-section">
-      <span class="section-kicker">Workstream Breakdown</span>
-      <h2 class="section-title">Engineering &amp; Technical Ownership</h2>
-      <div class="workstream-grid">
-        {
-          project.workstreams.map((w) => (
-            <div class="workstream-card">
-              <span class="arc-step">{w.step}</span>
-              <h3>{w.title}</h3>
-              <ul class="workstream-points">
-                {w.points.map((pt) => (
-                  <li>
-                    <span class="ws-point-label">{pt.label}</span>
-                    <span>{pt.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    {
-      project.gallery.length > 0 && (
-        <section class="work-section">
-          <span class="section-kicker">Visual Evidence</span>
-          <h2 class="section-title">Demos, Benchmarks &amp; Figures</h2>
-          <div class="gallery-grid">
-            {project.gallery.map((item) => (
-              <figure class="gallery-card">
-                <div class:list={['gallery-media', { contain: item.contain }]}>
-                  {item.type === 'video' ? (
-                    <video src={item.src} controls autoplay loop muted playsinline preload="metadata" />
-                  ) : (
-                    <button
-                      type="button"
-                      class="lightbox-trigger"
-                      data-lightbox-src={item.src}
-                      data-lightbox-caption={item.caption}
-                      aria-label={`Zoom figure: ${item.caption}`}
-                    >
-                      <img src={item.src} alt={item.caption} loading="lazy" />
-                      <span class="zoom-pill">Zoom ⤢</span>
-                    </button>
-                  )}
-                </div>
-                <figcaption>{item.caption}</figcaption>
-              </figure>
+          <div class="blog-prose">
+            {ch.paragraphs.map((p) => (
+              <p set:html={formatInline(p)} />
             ))}
           </div>
+
+          {ch.callout && (
+            <aside class:list={['blog-callout', `callout-${ch.callout.tone || 'teal'}`]}>
+              <div class="blog-callout-title">{ch.callout.title}</div>
+              <p set:html={formatInline(ch.callout.body)} />
+            </aside>
+          )}
+
+          {ch.bullets && ch.bullets.length > 0 && (
+            <ul class="blog-bullets">
+              {ch.bullets.map((b) => (
+                <li>
+                  <strong set:html={formatInline(b.lead)} />{' '}
+                  <span set:html={formatInline(b.text)} />
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {ch.media &&
+            ch.media.map((group) => (
+              <div class="blog-media-block">
+                <div class:list={['blog-media-grid', `layout-${group.layout}`]}>
+                  {group.items.map((item) => (
+                    <figure class="blog-fig-card">
+                      {item.label && <div class="blog-fig-label">{item.label}</div>}
+                      <div class:list={['blog-fig-frame', { contain: item.contain, single: group.layout === 'single' }]}>
+                        {item.type === 'video' ? (
+                          <video
+                            src={item.src}
+                            poster={item.poster}
+                            controls
+                            autoplay
+                            loop
+                            muted
+                            playsinline
+                            preload="metadata"
+                          />
+                        ) : (
+                          <button
+                            type="button"
+                            class="lightbox-trigger"
+                            data-lightbox-src={item.src}
+                            data-lightbox-caption={item.caption}
+                            aria-label={`Zoom figure: ${item.caption}`}
+                          >
+                            <img src={item.src} alt={item.caption} loading="lazy" />
+                            <span class="zoom-pill">Zoom ⤢</span>
+                          </button>
+                        )}
+                      </div>
+                      <figcaption>{item.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+                {group.groupCaption && <p class="blog-group-caption">{group.groupCaption}</p>}
+              </div>
+            ))}
+
+          {ch.table && (
+            <div class="blog-table-block">
+              {ch.table.title && <h3 class="blog-table-title">{ch.table.title}</h3>}
+              <div class="spec-table-wrap">
+                <table class="spec-table">
+                  <thead>
+                    <tr>
+                      {ch.table.headers.map((h) => <th>{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ch.table.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, idx) => (
+                          <td class:list={[{ 'spec-first': idx === 0 }]}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </section>
-      )
+      ))
     }
 
-    <section class="work-section">
-      <span class="section-kicker">Stack</span>
-      <div class="tags-row" style="margin-top: 8px;">
+    <section class="blog-chapter blog-stack-section">
+      <span class="section-kicker">Technical Stack</span>
+      <div class="tags-row" style="margin-top: 10px;">
         {project.tags.map((t) => <span class="tag">{t}</span>)}
       </div>
     </section>

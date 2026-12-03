@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 265" width="980" height="265" font-family="Inter, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="265" rx="16" fill="#FAF9F5" stroke="#E2E0D8" stroke-width="1.5"/>
+  <text x="28" y="34" font-size="11" font-weight="700" letter-spacing="1.4" fill="#0F766E">TRAINING-FREE DDIM PALM-NORMAL + YAW GUIDANCE (ZERO RETRAINING · 20 STEPS)</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="54" width="208" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="78" font-size="10" font-weight="700" fill="#64748B">01 · DECODE CLEAN POSE</text>
+  <text x="44" y="100" font-size="14" font-weight="700" fill="#0F172A">Predict Clean x̂₀</text>
+  <text x="44" y="124" font-size="11.5" fill="#475569">At DDIM step i / M (p = i/M),</text>
+  <text x="44" y="141" font-size="11.5" fill="#475569">recover denoised link rotations</text>
+  <rect x="44" y="156" width="176" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="132" y="176" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#0F172A">x̂₀ = (xₜ − √(1−ᾱₜ) εθ) / √ᾱₜ</text>
+  <text x="44" y="211" font-size="10.5" fill="#64748B">Map via exp(·) onto SO(3)</text>
+
+  <!-- Step 2 -->
+  <rect x="266" y="54" width="208" height="176" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="282" y="78" font-size="10" font-weight="700" fill="#B45309">02 · TARGET PALM FRAME</text>
+  <text x="282" y="100" font-size="14" font-weight="700" fill="#0F172A">Build R_target(n, yaw)</text>
+  <text x="282" y="124" font-size="11.5" fill="#475569">Construct canonical frame with</text>
+  <text x="282" y="141" font-size="11.5" fill="#475569">z-axis = palm normal n and</text>
+  <text x="282" y="158" font-size="11.5" fill="#475569">singularity-safe +Z/+Y basis</text>
+  <text x="282" y="175" font-size="11.5" fill="#475569">rotated in-plane by ψ_yaw.</text>
+  <text x="282" y="211" font-size="10.5" fill="#B45309">Compute geodesic error r_err</text>
+
+  <!-- Step 3 -->
+  <rect x="504" y="54" width="212" height="176" rx="12" fill="#ECFDF5" stroke="#0F766E" stroke-width="2"/>
+  <text x="520" y="78" font-size="10" font-weight="700" fill="#0F766E">03 · SINE PROGRESS RAMP</text>
+  <text x="520" y="100" font-size="14" font-weight="700" fill="#0F172A">Rigidly Steer All Links</text>
+  <text x="520" y="124" font-size="11.5" fill="#334155">Early steps keep diversity;</text>
+  <text x="520" y="141" font-size="11.5" fill="#334155">late steps lock approach cone:</text>
+  <rect x="520" y="154" width="180" height="36" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-opacity="0.4"/>
+  <text x="610" y="170" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#0F766E">δ(p) = η · sin(π/2 · p)</text>
+  <text x="610" y="184" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#0F172A">R'⁽ˡ⁾ = exp(δ(p)·r_err) R⁽ˡ⁾</text>
+  <text x="520" y="211" font-size="10.5" fill="#0F766E">Preserves inter-link geometry</text>
+
+  <!-- Step 4 -->
+  <rect x="746" y="54" width="206" height="176" rx="12" fill="#0F172A"/>
+  <text x="762" y="78" font-size="10" font-weight="700" fill="#2DD4BF">04 · MANIFOLD CONSISTENCY</text>
+  <text x="762" y="100" font-size="14" font-weight="700" fill="#FFFFFF">Re-Derive Noise ε̃ₜ</text>
+  <text x="762" y="124" font-size="11.5" fill="#CBD5E1">Map R' back via log(·) and</text>
+  <text x="762" y="141" font-size="11.5" fill="#CBD5E1">recompute implied noise:</text>
+  <rect x="762" y="156" width="174" height="32" rx="6" fill="#1E293B" stroke="#334155"/>
+  <text x="849" y="176" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#2DD4BF">ε̃ₜ = (xₜ − √ᾱₜ x̂₀') / √(1−ᾱₜ)</text>
+  <text x="762" y="211" font-size="10.5" fill="#94A3B8">Next DDIM step + recompute edges</text>
+
+  <!-- Arrows -->
+  <line x1="236" y1="142" x2="262" y2="142" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+  <line x1="474" y1="142" x2="500" y2="142" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+  <line x1="716" y1="142" x2="742" y2="142" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+</svg>
