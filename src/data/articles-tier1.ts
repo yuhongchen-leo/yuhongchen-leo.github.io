@@ -141,9 +141,10 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
               },
               {
                 type: 'image',
-                src: '/images/fw-after-tb.jpg',
-                label: 'Revised Curves (~0.35–0.45 @ ~2M Steps)',
-                caption: 'Post-redesign power runs converge 3×+ faster (bottom flat lines were pre-fix precision tokens).',
+                src: '/images/fw-after-tb-wuji-prec.png',
+                label: 'Revised Wuji Precision Curves (6/6 Shards @ 3.5M Steps)',
+                caption:
+                  'Six parallel Wuji Hand precision shards (1,024 envs/worker) climbing cleanly to 0.17 to 0.36 strict antipodal success by 3.5M steps with zero flatlined runs.',
                 contain: true,
               },
             ],
@@ -362,11 +363,11 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
       'Building on D(R,O) Grasp (ICRA 2025 Best Paper) and T(R,O) / T(R,O)++ graph diffusion, I owned production scaling, diagnostics, and real-robot transfer for a unified 200M-parameter heterogeneous Graph Transformer across 12 embodiments (89% mean real-world success, >90% on XHand Pro across 60 real objects). To steer one frozen checkpoint on physical workcells without retraining, I implemented training-free DDIM palm-normal and yaw guidance for top, oblique, and side grasps at test time.',
     heroMedia: {
       type: 'video',
-      src: '/videos/tro-real-hardware-grasp.mp4',
-      poster: '/images/tro-real-hardware-poster.jpg',
-      label: 'Real-Hardware Grasps (Clutter & Precision)',
+      src: '/videos/tro-real-strip-4x.mp4',
+      poster: '/images/tro-real-strip-4x-poster.jpg',
+      label: 'Real-Hardware Cross-Embodiment Rollouts (Wuji · XHand · xArm Gripper)',
       caption:
-        'Physical execution from the deployed unified 200M cross-embodiment diffusion policy. The left panel shows a dexterous enveloping lift of a green beverage can in tabletop clutter, and the right panel shows a five-finger precision pinch lifting a small cap off the tabletop.',
+        'Four physical tabletop rollouts executed by the deployed unified 200M cross-embodiment diffusion policy across three embodiments: Wuji Hand enveloping a beverage can in clutter, XHand pinching a small cap, XHand enveloping a round bowl, and an xArm parallel gripper pinching a thin object.',
     },
     chapters: [
       {
@@ -406,20 +407,20 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
               {
                 type: 'image',
                 src: '/images/tro-denoise-early.png',
-                label: 'Early DDIM Step',
-                caption: 'Scattered link SE(3) meshes early in reverse denoising.',
+                label: 'Early DDIM Step (5 / 20)',
+                caption: 'Scattered XHand SE(3) link meshes around a real single-view bottle point cloud early in denoising.',
               },
               {
                 type: 'image',
                 src: '/images/tro-denoise-mid.png',
-                label: 'Mid DDIM Step',
-                caption: 'Links self-assemble into an articulated hand around the object.',
+                label: 'Mid DDIM Step (13 / 20)',
+                caption: 'Same XHand links coalescing toward an enveloping grasp from the identical locked camera view.',
               },
               {
                 type: 'image',
-                src: '/images/tro-raw-vs-ik-power.png',
+                src: '/images/tro-denoise-converged.png',
                 label: 'Converged: Raw (Tan) vs. IK (Blue)',
-                caption: 'Final diffused links and PyRoKi IK mesh coincide tightly on an irregular object.',
+                caption: 'Final diffused links and PyRoKi IK mesh coincide tightly (2.54 mm / 1.91° gap) on the same real capture.',
               },
             ],
           },
@@ -582,10 +583,10 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
       },
       {
         id: 'epilogue-closed-loop',
-        kicker: 'EPILOGUE · BEYOND OPEN-LOOP GRASP POSES',
+        kicker: 'EPILOGUE · NEXT DIRECTION',
         heading: 'From Single-Snapshot Grasping Toward Closed-Loop Execution',
         paragraphs: [
-          'Even an 89% accurate grasp pose is still **open-loop**: computed once from a single snapshot, the approach runs blind while the approaching hand occludes the object. As a first bridge toward closed-loop execution atop frozen `T(R,O)` scene tokens, I prototyped recurrent GRU and stateless 768-D graph action decoders trained on **435 real execution logs** (321 xHand / 117,687 frames; 114 Wuji / 13,681 frames). Truly closing the final millimeter of contact requires in-hand vision and tactile feedback—directly motivating my ongoing SharpaWave Real2Sim & tactile research.',
+          'Even an 89% accurate grasp pose is still **open-loop**: predicted once from a single snapshot, the approach runs blind while the hand moves toward and occludes the object. A natural next step is moving from single-snapshot pose prediction toward **closed-loop grasping** that adapts continuously through approach and contact.',
         ],
         media: [
           {
@@ -595,27 +596,9 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
                 type: 'video',
                 src: '/videos/tro-sim-closed-loop.mp4',
                 poster: '/images/tro-sim-closed-loop-poster.jpg',
-                label: 'Closed-Loop Sim Teacher Rollout (xArm 7 + XHand)',
+                label: 'Closed-Loop Simulation Preview',
                 caption:
-                  'Three-panel Isaac simulation rollout of the privileged-state closed-loop PPO teacher (xArm 7 plus XHand, 65 steps over 4.27 s, distinct from the open-loop snapshot pose predictor). The rollout achieves grasp-phase success with zero arm contact and zero support penetration before episode termination (0.34 m lift vs. 0.52 m full-episode threshold), shown beside a synchronized single-view depth point cloud (top right) and rendered wrist mask view (bottom right).',
-              },
-            ],
-          },
-          {
-            layout: 'pair',
-            items: [
-              {
-                type: 'video',
-                src: '/videos/tro-graph-decoder.mp4',
-                poster: '/images/tro-real-lift.jpg',
-                label: 'Stateless Graph Action Decoder',
-                caption: 'Open-loop trajectory replay decoded from frozen T(R,O) scene tokens over real point clouds.',
-              },
-              {
-                type: 'image',
-                src: '/images/tro-real-lift.jpg',
-                label: 'Physical Table Clearing',
-                caption: 'xArm + XHand lifting real tabletop objects using the unified production checkpoint.',
+                  'Preview of ongoing closed-loop grasping work in simulation. Technical details are omitted prior to publication.',
               },
             ],
           },

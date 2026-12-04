@@ -308,8 +308,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'manipulation',
     badge: 'Technical Report · 12 Hands',
     ctaLabel: 'Read technical report →',
-    videoCover: '/videos/tro-real-hardware-grasp.mp4',
-    image: '/images/tro-real-hardware-poster.jpg',
+    videoCover: '/videos/tro-real-quad-cover.mp4',
+    image: '/images/tro-real-quad-poster.jpg',
     summary:
       'Scaled a unified 200M SE(3) graph diffusion policy across 12 robotic hands (89% mean real-world success) and added training-free DDIM palm-normal and yaw guidance for physical workcell deployment.',
     metrics: ['12 Hands · 200M', '89% Mean Real-World', '72.6 mm → 6.2 mm Gap', 'Training-Free DDIM'],
