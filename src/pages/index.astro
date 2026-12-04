@@ -15,6 +15,8 @@ const counts = {
   perception: PROJECTS.filter((p) => p.category === 'perception').length,
   systems: PROJECTS.filter((p) => p.category === 'systems').length,
 };
+
+const PROJECT_MAP = new Map(PROJECTS.map((p) => [p.slug, p]));
 ---
 
 <BaseLayout active="home">
@@ -74,38 +76,134 @@ const counts = {
         </div>
       </div>
 
-      <div class="signal-grid" aria-label="Core technical capabilities">
-        {
-          CORE_SIGNALS.map((sig) => (
-            <a href={sig.href} class="signal-card">
-              <div class="signal-top">
-                <span class="signal-icon" aria-hidden="true">
-                  {sig.icon === 'flywheel' && (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                  )}
-                  {sig.icon === 'hand' && (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-                  )}
-                  {sig.icon === 'vla' && (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
-                  )}
-                  {sig.icon === 'edge' && (
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-                  )}
-                </span>
-                <span class="signal-kicker">{sig.kicker}</span>
-                <span class="signal-metric">{sig.metric}</span>
-              </div>
-              <div class="signal-body-row">
-                <div>
-                  <h3>{sig.title}</h3>
-                  <p>{sig.desc}</p>
+      <div class="signal-hub" aria-label="Core technical capabilities">
+        <div class="signal-hub-head">
+          <span class="signal-hub-label">What I Build · Click any pillar to inspect linked projects &amp; proof</span>
+        </div>
+        <div class="signal-grid">
+          {
+            CORE_SIGNALS.map((sig, idx) => (
+              <button
+                type="button"
+                class:list={['signal-card', idx < 3 ? 'signal-span-2' : 'signal-span-3']}
+                data-signal-trigger={sig.id}
+                aria-expanded="false"
+                aria-controls={`signal-panel-${sig.id}`}
+              >
+                <div class="signal-top">
+                  <span class="signal-icon" aria-hidden="true">
+                    {sig.icon === 'flywheel' && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                    )}
+                    {sig.icon === 'hand' && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                    )}
+                    {sig.icon === 'vla' && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+                    )}
+                    {sig.icon === 'edge' && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                    )}
+                    {sig.icon === 'software' && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+                    )}
+                  </span>
+                  <span class="signal-kicker">{sig.kicker}</span>
+                  <span class="signal-metric">{sig.metric}</span>
                 </div>
-                <span class="signal-arrow" aria-hidden="true">→</span>
+                <div class="signal-body-row">
+                  <div>
+                    <h3>{sig.title}</h3>
+                    <p>{sig.desc}</p>
+                  </div>
+                </div>
+                <div class="signal-foot">
+                  <div class="signal-orgs">
+                    {sig.orgs.map((org) => <span class="signal-org-pill">{org}</span>)}
+                  </div>
+                  <span class="signal-toggle-hint">
+                    <span>{sig.projects.length} projects</span>
+                    <span class="signal-chevron" aria-hidden="true">▾</span>
+                  </span>
+                </div>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="signal-drawer" id="signal-drawer" hidden>
+          {
+            CORE_SIGNALS.map((sig) => (
+              <div
+                class="signal-panel"
+                id={`signal-panel-${sig.id}`}
+                data-signal-panel={sig.id}
+                hidden
+              >
+                <div class="signal-panel-head">
+                  <div class="signal-panel-title-group">
+                    <span class="signal-kicker">{sig.kicker}</span>
+                    <h4>{sig.title}</h4>
+                    <div class="signal-orgs">
+                      {sig.orgs.map((org) => <span class="signal-org-pill">{org}</span>)}
+                    </div>
+                  </div>
+                  <div class="signal-panel-actions">
+                    <button
+                      type="button"
+                      class="signal-jump-btn"
+                      data-jump-filter={sig.filterCategory}
+                    >
+                      Filter in Projects ↓
+                    </button>
+                    <button
+                      type="button"
+                      class="signal-close-btn"
+                      data-signal-close
+                      aria-label="Collapse capability panel"
+                    >
+                      Close ✕
+                    </button>
+                  </div>
+                </div>
+
+                <div class:list={['signal-project-grid', { 'cols-3': sig.projects.length >= 3 }]}>
+                  {sig.projects.map((ref) => {
+                    const target = PROJECT_MAP.get(ref.slug);
+                    const href = `/work/${ref.slug}`;
+                    return (
+                      <div class="signal-project-card">
+                        <div class="signal-project-top">
+                          <span class="signal-org-pill accent">{ref.org}</span>
+                          <span class="signal-metric">{ref.metric}</span>
+                        </div>
+                        <h5>
+                          <a href={href}>{target ? target.shortTitle : ref.slug}</a>
+                        </h5>
+                        <p>{ref.outcome}</p>
+                        <div class="signal-project-links">
+                          <a href={href} class="signal-project-cta">
+                            {target ? target.ctaLabel : 'Read details →'}
+                          </a>
+                          {ref.externalUrl && ref.externalLabel && (
+                            <a
+                              href={ref.externalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="signal-project-ext"
+                            >
+                              {ref.externalLabel}
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-            </a>
-          ))
-        }
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
@@ -118,7 +216,7 @@ const counts = {
           <button type="button" class="filter-btn active" data-filter="all">All ({counts.all})</button>
           <button type="button" class="filter-btn" data-filter="manipulation">Manipulation &amp; Embodied ({counts.manipulation})</button>
           <button type="button" class="filter-btn" data-filter="perception">Perception &amp; Edge ({counts.perception})</button>
-          <button type="button" class="filter-btn" data-filter="systems">Hardware &amp; Systems ({counts.systems})</button>
+          <button type="button" class="filter-btn" data-filter="systems">Software &amp; Hardware Systems ({counts.systems})</button>
         </div>
       </div>
       <div class="projects-grid" id="projects-grid">
@@ -204,49 +302,6 @@ const counts = {
                   {item.bullets.map((b) => <li>{b}</li>)}
                 </ul>
 
-                {item.featuredProof && (
-                  <div class="ntu-proof-spotlight">
-                    <a
-                      href={item.featuredProof.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="ntu-proof-thumb"
-                      title="Open live NTU-Planner app"
-                    >
-                      <img
-                        src={item.featuredProof.image}
-                        alt={item.featuredProof.title}
-                        loading="lazy"
-                      />
-                    </a>
-                    <div class="ntu-proof-body">
-                      <div class="ntu-proof-top">
-                        <strong>{item.featuredProof.title}</strong>
-                        <span class="ntu-proof-badge">{item.featuredProof.tag}</span>
-                      </div>
-                      <p>{item.featuredProof.detail}</p>
-                      <div class="ntu-proof-actions">
-                        <a
-                          href={item.featuredProof.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="ntu-proof-link"
-                        >
-                          {item.featuredProof.liveLabel}
-                        </a>
-                        <a
-                          href={item.featuredProof.proofHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="org-proof-pill org-proof-pill-sm"
-                        >
-                          {item.featuredProof.proofLabel}
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
                 {item.communityProofs && item.communityProofs.length > 0 && (
                   <div class="ntu-community-list" aria-label="NTU community contributions and proof">
                     <div class="ntu-community-label">Community Contributions &amp; Proof</div>
@@ -283,15 +338,63 @@ const counts = {
     (function () {
       const buttons = document.querySelectorAll('.filter-btn');
       const cards = document.querySelectorAll('#projects-grid .project-card');
+
+      function applyProjectFilter(filter) {
+        buttons.forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-filter') === filter);
+        });
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.style.display = filter === 'all' || cat === filter ? '' : 'none';
+        });
+      }
+
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-          buttons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          cards.forEach((card) => {
-            const cat = card.getAttribute('data-category');
-            card.style.display = filter === 'all' || cat === filter ? '' : 'none';
-          });
+          applyProjectFilter(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      const triggers = document.querySelectorAll('[data-signal-trigger]');
+      const drawer = document.getElementById('signal-drawer');
+      const panels = document.querySelectorAll('[data-signal-panel]');
+      const closeButtons = document.querySelectorAll('[data-signal-close]');
+      const jumpButtons = document.querySelectorAll('[data-jump-filter]');
+      let activeSignalId = null;
+
+      function setActiveSignal(id) {
+        const nextId = activeSignalId === id ? null : id;
+        activeSignalId = nextId;
+        triggers.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-signal-trigger') === nextId;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-signal-panel') !== nextId;
+        });
+        if (drawer) {
+          drawer.hidden = !nextId;
+        }
+      }
+
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-signal-trigger');
+          if (id) setActiveSignal(id);
+        });
+      });
+
+      closeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setActiveSignal(null));
+      });
+
+      jumpButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-jump-filter') || 'all';
+          applyProjectFilter(filter);
+          const section = document.getElementById('projects');
+          if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
     })();

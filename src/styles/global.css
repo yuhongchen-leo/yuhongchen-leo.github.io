@@ -423,29 +423,65 @@ img {
   opacity: 0.92;
 }
 
-/* Clickable Core Signal Tiles — Compact & Visual */
+/* Interactive Core Capability Pillars & Expandable Project Drawer */
+.signal-hub {
+  margin-top: 34px;
+}
+
+.signal-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.signal-hub-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
 .signal-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 38px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .signal-card {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 18px 20px;
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  padding: 16px 18px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.signal-card.signal-span-2 {
+  grid-column: span 2;
+}
+
+.signal-card.signal-span-3 {
+  grid-column: span 3;
 }
 
 .signal-card:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
   box-shadow: var(--shadow-md);
+}
+
+.signal-card.is-active {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-md);
 }
 
 .signal-top {
@@ -469,7 +505,7 @@ img {
 
 .signal-kicker {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
@@ -478,46 +514,229 @@ img {
 .signal-metric {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--accent-warm-soft);
   color: var(--accent-warm);
+  white-space: nowrap;
 }
 
 .signal-body-row {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
+  flex: 1;
 }
 
 .signal-body-row h3 {
-  margin: 0 0 4px;
-  font-size: 1.02rem;
+  margin: 0 0 5px;
+  font-size: 0.98rem;
   font-weight: 700;
+  line-height: 1.3;
   color: var(--ink);
 }
 
 .signal-body-row p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   line-height: 1.5;
   color: var(--ink-secondary);
 }
 
-.signal-arrow {
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--accent);
-  transition: transform 0.15s ease;
-  flex-shrink: 0;
+.signal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  margin-top: auto;
 }
 
-.signal-card:hover .signal-arrow {
-  transform: translateX(4px);
+.signal-orgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.signal-org-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.signal-org-pill.accent {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.signal-toggle-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.signal-chevron {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.signal-card.is-active .signal-chevron {
+  transform: rotate(180deg);
+}
+
+.signal-drawer {
+  margin-top: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  padding: 18px 20px;
+}
+
+.signal-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.signal-panel-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.signal-panel-title-group h4 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.signal-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.signal-jump-btn,
+.signal-close-btn {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.signal-jump-btn:hover,
+.signal-close-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.signal-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.signal-project-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.signal-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.signal-project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.signal-project-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.signal-project-card h5 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.signal-project-card h5 a:hover {
+  color: var(--accent);
+}
+
+.signal-project-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.signal-project-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.signal-project-cta {
+  color: var(--accent);
+}
+
+.signal-project-ext {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-secondary);
+}
+
+.signal-project-cta:hover,
+.signal-project-ext:hover {
+  text-decoration: underline;
+  color: var(--accent);
 }
 
 /* Collapsible Experience & Affiliations List */
@@ -2405,9 +2624,15 @@ img {
     width: fit-content;
   }
   .signal-grid,
+  .signal-project-grid,
+  .signal-project-grid.cols-3,
   .workstream-grid,
   .gallery-grid {
     grid-template-columns: 1fr;
+  }
+  .signal-card.signal-span-2,
+  .signal-card.signal-span-3 {
+    grid-column: span 1;
   }
   .arc-grid {
     grid-template-columns: repeat(2, 1fr);

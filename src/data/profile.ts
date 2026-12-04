@@ -34,38 +34,161 @@ export const BACKGROUND_TAGS = [
   { label: 'Embodied AI & Robotics', accent: false },
 ];
 
-export const CORE_SIGNALS = [
+export interface SignalProjectRef {
+  slug: string;
+  org: string;
+  outcome: string;
+  metric: string;
+  externalUrl?: string;
+  externalLabel?: string;
+}
+
+export interface CoreSignalItem {
+  id: string;
+  icon: 'flywheel' | 'hand' | 'vla' | 'edge' | 'software';
+  kicker: string;
+  title: string;
+  metric: string;
+  desc: string;
+  orgs: string[];
+  filterCategory: 'manipulation' | 'perception' | 'systems';
+  projects: SignalProjectRef[];
+}
+
+export const CORE_SIGNALS: CoreSignalItem[] = [
   {
+    id: 'data-training',
     icon: 'flywheel',
-    kicker: 'ROBOSCIENCE · DATA INFRASTRUCTURE',
-    title: 'Data Flywheel & Distributed Systems',
+    kicker: '01 · DATA & TRAINING INFRA',
+    title: 'Data Flywheels & Distributed Training',
     metric: '280 GPUs · 250.2M+',
-    desc: 'Reward-shaped Isaac PPO (3× faster) + 0-to-1 antipodal/cuRobo tiny-object engine (1 cm³) on a 35-node scheduler.',
-    href: '/work/data-flywheel',
+    desc: 'Closed-loop synthetic data engines, reward-shaped Isaac RL, analytical tactile pipelines, and multi-node GPU training infrastructure.',
+    orgs: ['RoboScience', 'NTU PINE Lab'],
+    filterCategory: 'manipulation',
+    projects: [
+      {
+        slug: 'data-flywheel',
+        org: 'RoboScience',
+        metric: '250.2M+ · 280 GPUs',
+        outcome: 'Upgraded Isaac PPO (3× faster) and built a 0-to-1 antipodal + cuRobo tiny-object engine (≥1 cm³) on a 35-node scheduler.',
+      },
+      {
+        slug: 'sharpa-real2sim',
+        org: 'NTU PINE Lab',
+        metric: '612 CUDA Envs · 240 Hz',
+        outcome: 'Built a Real2Sim USD workcell, 612-env CUDA analytical Tacmap perturbation pipeline, and dual-RL + cuRobo synthetic demo engine.',
+      },
+    ],
   },
   {
+    id: 'dexterous-manipulation',
     icon: 'hand',
-    kicker: 'ROBOSCIENCE · FOUNDATION POLICY',
-    title: 'Cross-Embodiment Graph Diffusion',
+    kicker: '02 · MANIPULATION ALGORITHMS',
+    title: 'Cross-Embodiment Dexterous Manipulation',
     metric: '12 Hands · 89% Real',
-    desc: 'Unified 200M SE(3) graph diffusion policy with training-free DDIM palm-normal/yaw guidance on real hands.',
-    href: '/work/cross-embodiment-diffusion',
+    desc: 'Unified SE(3) graph diffusion across diverse hand morphologies, training-free test-time conditioning, and sim-to-real contact control.',
+    orgs: ['RoboScience', 'NTU PINE Lab'],
+    filterCategory: 'manipulation',
+    projects: [
+      {
+        slug: 'cross-embodiment-diffusion',
+        org: 'RoboScience',
+        metric: '200M · 89% Real',
+        outcome: 'Scaled unified SE(3) graph diffusion across 12 hands with training-free DDIM palm-normal + yaw guidance and single-view alignment.',
+      },
+      {
+        slug: 'sharpa-real2sim',
+        org: 'NTU PINE Lab',
+        metric: '22-DoF · 7/10 Rand',
+        outcome: 'Modeled UR5e + 22-DoF SharpaWave contact dynamics and verified randomized test-tube pick-to-plug insertion in Isaac Lab.',
+      },
+    ],
   },
   {
+    id: 'vla-world-models',
     icon: 'vla',
-    kicker: 'LINGBOT CHALLENGE · EMBODIO-NTU',
-    title: 'PrismLingBot Competition Systems',
-    metric: '80.8% · +17 pp Rand',
-    desc: '12-day competition sprint fusing LingBot VLA 2 with PrismWAM-Star (+17 pp randomized), paired eval & real-robot pilot.',
-    href: '/work/prism-lingbot',
+    kicker: '03 · FOUNDATION POLICIES',
+    title: 'Vision-Language-Action & World Models',
+    metric: '6B VLA · World Models',
+    desc: 'Full 6B VLA fine-tuning on real hardware, depth-aware world-model fusion, FSDP2 training, and frozen video-model latent retrieval.',
+    orgs: ['Embodio-NTU', 'Open Source'],
+    filterCategory: 'manipulation',
+    projects: [
+      {
+        slug: 'prism-lingbot',
+        org: 'Embodio-NTU',
+        metric: '+17 pp Rand · Real 6B',
+        outcome: 'Fused LingBot VLA 2 with a depth-aware world model (80.8% overall) and fine-tuned 6B VLA policies on bimanual and SO-101 hardware.',
+      },
+      {
+        slug: 'recap-cosmos',
+        org: 'Open Source · Cosmos',
+        metric: '37.6K-D VAE · 48 Tests',
+        outcome: 'Built process-isolated Qwen3-VL and native Wan2.1 VAE latent retrieval upstream of frozen NVIDIA Cosmos-Predict2.5.',
+      },
+    ],
   },
   {
+    id: 'edge-perception',
     icon: 'edge',
-    kicker: 'DELTA–NTU LAB · EDGE ROBOTICS',
-    title: 'On-Device VLM & ROS 2 on Jetson Orin',
-    metric: '~97% Det · 100% Edge',
-    desc: 'Zero-shot OWLv2 + RGB-D + Nav2 + local Gemma 3 patrol stack validated across ~70 campus field trials.',
-    href: '/work/delta-inspection',
+    kicker: '04 · ON-DEVICE ROBOTICS',
+    title: 'Edge Deployment & Perception Systems',
+    metric: '100% Edge · Jetson Orin',
+    desc: 'Resource-budgeted on-device VLM + RGB-D + ROS 2 stacks on Jetson Orin, open-set multispectral OOD detection, and sparse-view perception.',
+    orgs: ['Delta–NTU Lab', 'NTU Forest Recovery'],
+    filterCategory: 'perception',
+    projects: [
+      {
+        slug: 'delta-inspection',
+        org: 'Delta–NTU Lab',
+        metric: '~97% Det · 27.6% RAM',
+        outcome: 'Shipped a 100% local OWLv2 + Orbbec RGB-D + Nav2 + Gemma 3 patrol stack on Jetson Orin validated across ~70 campus trials.',
+      },
+      {
+        slug: 'ureca-ood',
+        org: 'NTU Forest Recovery',
+        metric: '84% OOD · 0.9271 AUC',
+        outcome: 'Built a Wasserstein-regularized 9-stat CLIP + ProtoNet ensemble cutting ID/OOD overlap 20–25% on 8-band Singapore UAV imagery.',
+      },
+      {
+        slug: 'coil20-sparse-view',
+        org: 'Technical Study',
+        metric: '95.43% @ 8 Views',
+        outcome: 'Diagnosed 1,500× within-class eigenspectrum collapse and verified PCA-subspace ERE parity to 5×10⁻¹⁵ from scratch in NumPy/SciPy.',
+      },
+    ],
+  },
+  {
+    id: 'software-agentic',
+    icon: 'software',
+    kicker: '05 · SOFTWARE & AGENTIC SYSTEMS',
+    title: 'Full-Stack Software & Agentic Workflows',
+    metric: 'Shipped Apps · VLM Agents',
+    desc: 'Live web tools, LAN streaming FastAPI backends, agentic VLM routing pipelines, and cryptographically auditable evaluation frameworks.',
+    orgs: ['UIUC ECE', 'NTU Community', 'Open Source'],
+    filterCategory: 'systems',
+    projects: [
+      {
+        slug: 'ntu-planner',
+        org: 'Live Web App · NTU',
+        metric: 'ntu-planner.com',
+        outcome: 'Built and shipped a constraint-based NTU STARS timetable scheduler with live course-vacancy monitoring that skips full indexes.',
+        externalUrl: 'https://ntu-planner.com/',
+        externalLabel: 'Live app ↗',
+      },
+      {
+        slug: 'portable-film-digitizer',
+        org: 'UIUC ECE · Open Source',
+        metric: 'FastAPI · 29 Agent Tests',
+        outcome: 'Engineered a LAN streaming FastAPI + agentic VLM router backend paired with a 10-stage 12-bit Bayer RAW model and STM32/Pi hardware.',
+      },
+      {
+        slug: 'recap-cosmos',
+        org: 'Open Source',
+        metric: 'SHA-256 · 38/38 Parity',
+        outcome: 'Designed process-isolated JSON-lines VLM workers, SHA-256 index provenance, and 48 automated pytest checks.',
+      },
+    ],
   },
 ];
 
@@ -86,16 +209,6 @@ export interface ExperienceItem {
   orgUrl: string;
   orgUrlLabel: string;
   bullets: string[];
-  featuredProof?: {
-    title: string;
-    tag: string;
-    detail: string;
-    image: string;
-    liveUrl: string;
-    liveLabel: string;
-    proofHref: string;
-    proofLabel: string;
-  };
   communityProofs?: CommunityProofItem[];
 }
 
@@ -137,17 +250,6 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     bullets: [
       'Undergraduate researcher across NTU robotics & perception groups (PINE Lab, URECA, Embodio-NTU) and active builder in student-led engineering communities.',
     ],
-    featuredProof: {
-      title: 'NTU-Planner (ntu-planner.com)',
-      tag: 'Live · Student Tool',
-      detail:
-        'Built & launched a constraint-based NTU STARS timetable scheduler with live course-vacancy monitoring that skips full indexes automatically.',
-      image: '/images/ntu-planner-proof.jpg',
-      liveUrl: 'https://ntu-planner.com/',
-      liveLabel: 'Visit ntu-planner.com ↗',
-      proofHref: '/images/ntu-planner-proof.jpg',
-      proofLabel: 'Launch card ↗',
-    },
     communityProofs: [
       {
         org: 'MLDA@EEE',
@@ -271,6 +373,25 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Computational Imaging', '12-Bit Bayer RAW', 'FastAPI Streaming', 'VLM Agents', 'STM32 + Raspberry Pi'],
     links: [
       { label: 'GitHub Repository ↗', url: 'https://github.com/ForthgoerGa/Portable-film-digitizer' },
+    ],
+  },
+  {
+    slug: 'ntu-planner',
+    title: 'NTU-Planner: Constraint-Based STARS Timetable Scheduler & Vacancy Tracker',
+    shortTitle: 'NTU-Planner (Live Web App)',
+    org: 'Independent · Full-Stack Web Product',
+    year: '2025 – 2026',
+    category: 'systems',
+    badge: 'Live Web App · Software',
+    ctaLabel: 'Read product note →',
+    image: '/images/ntu-planner-proof.jpg',
+    imageContain: true,
+    summary:
+      'Live NTU STARS timetable planner combining constraint-based schedule generation (free days, no early classes, index locking) with real-time vacancy checks that skip full indexes automatically.',
+    metrics: ['Live · ntu-planner.com', 'Constraint Scheduler', 'Live Vacancy Filter', 'Multi-Plan Manager'],
+    tags: ['Full-Stack Web', 'Constraint Solving', 'Live Vacancy Sync', 'Timetable UX', 'NTU STARS'],
+    links: [
+      { label: 'Visit ntu-planner.com ↗', url: 'https://ntu-planner.com/' },
     ],
   },
   {

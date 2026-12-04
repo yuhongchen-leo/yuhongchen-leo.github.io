@@ -655,4 +655,43 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
       },
     ],
   },
+
+  'ntu-planner': {
+    subtitle:
+      'A constraint-based NTU STARS timetable scheduler with live course-vacancy filtering, built and deployed as a student-facing web product at ntu-planner.com.',
+    tldr:
+      'Course registration on NTU STARS forces students to juggle manual clash checking across lecture, tutorial, and lab indexes while popular slots fill in real time. I built and launched ntu-planner.com to automate timetable generation under personal constraints (free days, avoiding early classes, locking specific indexes, and saving multiple plans) while pulling live vacancy status to skip full indexes automatically.',
+    heroMedia: {
+      type: 'image',
+      src: '/images/ntu-planner-proof.jpg',
+      caption:
+        'NTU-Planner launch card and live interface (ntu-planner.com): course selection sidebar, multi-plan manager, conflict-free timetable view, and automatic full-index vacancy filtering.',
+      contain: true,
+    },
+    chapters: [
+      {
+        id: 'scheduling-and-vacancy',
+        kicker: 'CHAPTER 01 · PRODUCT DESIGN & CONSTRAINT SCHEDULING',
+        heading: 'Solving timetable clashes and stale vacancy lists in one workflow',
+        paragraphs: [
+          'Standard timetable builders generate combinations against static course tables, leaving students with plans built around indexes that are already full when STARS opens. NTU-Planner couples constraint-based schedule generation with live vacancy checking so unavailable indexes are filtered out before the student locks a plan.',
+          'The web interface supports adding courses by code, pinning required indexes, setting schedule preferences such as free days or later start times, and saving or reloading multiple candidate plans inside a single responsive weekly grid.',
+        ],
+        bullets: [
+          {
+            lead: 'Constraint-aware timetable generation.',
+            text: 'Searches clash-free combinations across lectures, tutorials, and labs while respecting locked indexes, free-day preferences, and start-time bounds.',
+          },
+          {
+            lead: 'Live vacancy filtering.',
+            text: 'Checks current index availability and skips full slots automatically so generated schedules stay actionable during registration windows.',
+          },
+          {
+            lead: 'Multi-plan workflow.',
+            text: 'Lets students save, load, and compare backup timetable plans directly in the browser.',
+          },
+        ],
+      },
+    ],
+  },
 };
