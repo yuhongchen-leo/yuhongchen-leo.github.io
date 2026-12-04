@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://yuhongchen-leo.github.io/sitemap-pages.xml
 Sitemap: https://yuhongchen-leo.github.io/sitemap.xml
