@@ -45,148 +45,142 @@ export interface SignalProjectRef {
 
 export interface CoreSignalItem {
   id: string;
+  tone: 'teal' | 'orange' | 'indigo' | 'blue' | 'rose';
   icon: 'flywheel' | 'hand' | 'vla' | 'edge' | 'software';
-  kicker: string;
   title: string;
   metric: string;
   desc: string;
   orgs: string[];
-  filterCategory: 'manipulation' | 'perception' | 'systems';
   projects: SignalProjectRef[];
 }
 
 export const CORE_SIGNALS: CoreSignalItem[] = [
   {
     id: 'data-training',
+    tone: 'teal',
     icon: 'flywheel',
-    kicker: '01 · DATA & TRAINING INFRA',
     title: 'Data Flywheels & Distributed Training',
     metric: '280 GPUs · 250.2M+',
-    desc: 'Closed-loop synthetic data engines, reward-shaped Isaac RL, analytical tactile pipelines, and multi-node GPU training infrastructure.',
+    desc: 'Closed-loop RL & analytic grasp engines, tactile sim pipelines, and multi-node GPU training.',
     orgs: ['RoboScience', 'NTU PINE Lab'],
-    filterCategory: 'manipulation',
     projects: [
       {
         slug: 'data-flywheel',
         org: 'RoboScience',
         metric: '250.2M+ · 280 GPUs',
-        outcome: 'Upgraded Isaac PPO (3× faster) and built a 0-to-1 antipodal + cuRobo tiny-object engine (≥1 cm³) on a 35-node scheduler.',
+        outcome: '3× faster reward-shaped Isaac PPO and a 1 cm³ antipodal/cuRobo engine across 35 nodes.',
       },
       {
         slug: 'sharpa-real2sim',
         org: 'NTU PINE Lab',
-        metric: '612 CUDA Envs · 240 Hz',
-        outcome: 'Built a Real2Sim USD workcell, 612-env CUDA analytical Tacmap perturbation pipeline, and dual-RL + cuRobo synthetic demo engine.',
+        metric: '612 CUDA Envs',
+        outcome: 'Real2Sim USD workcell with a 612-env CUDA analytical Tacmap and dual-RL demo pipeline.',
       },
     ],
   },
   {
     id: 'dexterous-manipulation',
+    tone: 'orange',
     icon: 'hand',
-    kicker: '02 · MANIPULATION ALGORITHMS',
     title: 'Cross-Embodiment Dexterous Manipulation',
     metric: '12 Hands · 89% Real',
-    desc: 'Unified SE(3) graph diffusion across diverse hand morphologies, training-free test-time conditioning, and sim-to-real contact control.',
+    desc: 'Unified SE(3) graph diffusion across 12 hands, test-time conditioning, and sim-to-real control.',
     orgs: ['RoboScience', 'NTU PINE Lab'],
-    filterCategory: 'manipulation',
     projects: [
       {
         slug: 'cross-embodiment-diffusion',
         org: 'RoboScience',
         metric: '200M · 89% Real',
-        outcome: 'Scaled unified SE(3) graph diffusion across 12 hands with training-free DDIM palm-normal + yaw guidance and single-view alignment.',
+        outcome: 'Unified 12-hand SE(3) graph diffusion with training-free DDIM palm-normal and yaw guidance.',
       },
       {
         slug: 'sharpa-real2sim',
         org: 'NTU PINE Lab',
         metric: '22-DoF · 7/10 Rand',
-        outcome: 'Modeled UR5e + 22-DoF SharpaWave contact dynamics and verified randomized test-tube pick-to-plug insertion in Isaac Lab.',
+        outcome: 'UR5e + 22-DoF SharpaWave digital twin verified on randomized test-tube pick-and-plug.',
       },
     ],
   },
   {
     id: 'vla-world-models',
+    tone: 'indigo',
     icon: 'vla',
-    kicker: '03 · FOUNDATION POLICIES',
     title: 'Vision-Language-Action & World Models',
     metric: '6B VLA · World Models',
-    desc: 'Full 6B VLA fine-tuning on real hardware, depth-aware world-model fusion, FSDP2 training, and frozen video-model latent retrieval.',
+    desc: '6B VLA real-robot fine-tuning, depth-aware world-model fusion, and video latent retrieval.',
     orgs: ['Embodio-NTU', 'Open Source'],
-    filterCategory: 'manipulation',
     projects: [
       {
         slug: 'prism-lingbot',
         org: 'Embodio-NTU',
-        metric: '+17 pp Rand · Real 6B',
-        outcome: 'Fused LingBot VLA 2 with a depth-aware world model (80.8% overall) and fine-tuned 6B VLA policies on bimanual and SO-101 hardware.',
+        metric: '6B VLA · +17 pp Rand',
+        outcome: 'LingBot-VLA-2.0 real-hardware fine-tuning alongside depth-aware world-model fusion.',
       },
       {
         slug: 'recap-cosmos',
-        org: 'Open Source · Cosmos',
+        org: 'NVIDIA Cosmos',
         metric: '37.6K-D VAE · 48 Tests',
-        outcome: 'Built process-isolated Qwen3-VL and native Wan2.1 VAE latent retrieval upstream of frozen NVIDIA Cosmos-Predict2.5.',
+        outcome: 'Process-isolated Qwen3-VL and frozen Wan2.1 VAE latent retrieval for Cosmos-Predict2.5.',
       },
     ],
   },
   {
     id: 'edge-perception',
+    tone: 'blue',
     icon: 'edge',
-    kicker: '04 · ON-DEVICE ROBOTICS',
     title: 'Edge Deployment & Perception Systems',
     metric: '100% Edge · Jetson Orin',
-    desc: 'Resource-budgeted on-device VLM + RGB-D + ROS 2 stacks on Jetson Orin, open-set multispectral OOD detection, and sparse-view perception.',
+    desc: 'On-device VLM + RGB-D + ROS 2 patrol autonomy, multispectral OOD, and sparse-view recognition.',
     orgs: ['Delta–NTU Lab', 'NTU Forest Recovery'],
-    filterCategory: 'perception',
     projects: [
       {
         slug: 'delta-inspection',
         org: 'Delta–NTU Lab',
         metric: '~97% Det · 27.6% RAM',
-        outcome: 'Shipped a 100% local OWLv2 + Orbbec RGB-D + Nav2 + Gemma 3 patrol stack on Jetson Orin validated across ~70 campus trials.',
+        outcome: '100% on-device OWLv2 + RGB-D + Nav2 + Gemma 3 stack validated across ~70 campus trials.',
       },
       {
         slug: 'ureca-ood',
         org: 'NTU Forest Recovery',
-        metric: '84% OOD · 0.9271 AUC',
-        outcome: 'Built a Wasserstein-regularized 9-stat CLIP + ProtoNet ensemble cutting ID/OOD overlap 20–25% on 8-band Singapore UAV imagery.',
+        metric: '84% OOD · 0.927 AUC',
+        outcome: 'Wasserstein-regularized CLIP + ProtoNet ensemble on 8-band Singapore rainforest UAV imagery.',
       },
       {
         slug: 'coil20-sparse-view',
         org: 'Technical Study',
         metric: '95.43% @ 8 Views',
-        outcome: 'Diagnosed 1,500× within-class eigenspectrum collapse and verified PCA-subspace ERE parity to 5×10⁻¹⁵ from scratch in NumPy/SciPy.',
+        outcome: 'From-scratch NumPy/SciPy analysis of Fisherface singularity and subspace ERE parity.',
       },
     ],
   },
   {
     id: 'software-agentic',
+    tone: 'rose',
     icon: 'software',
-    kicker: '05 · SOFTWARE & AGENTIC SYSTEMS',
     title: 'Full-Stack Software & Agentic Workflows',
-    metric: 'Shipped Apps · VLM Agents',
-    desc: 'Live web tools, LAN streaming FastAPI backends, agentic VLM routing pipelines, and cryptographically auditable evaluation frameworks.',
+    metric: 'Live App · VLM Agents',
+    desc: 'Production web products, LAN streaming FastAPI + VLM routing agents, and auditable ML tooling.',
     orgs: ['UIUC ECE', 'NTU Community', 'Open Source'],
-    filterCategory: 'systems',
     projects: [
       {
         slug: 'ntu-planner',
-        org: 'Live Web App · NTU',
+        org: 'Live Product',
         metric: 'ntu-planner.com',
-        outcome: 'Built and shipped a constraint-based NTU STARS timetable scheduler with live course-vacancy monitoring that skips full indexes.',
+        outcome: 'Constraint-based NTU STARS timetable scheduler with live full-index vacancy filtering.',
         externalUrl: 'https://ntu-planner.com/',
-        externalLabel: 'Live app ↗',
+        externalLabel: 'Live ↗',
       },
       {
         slug: 'portable-film-digitizer',
-        org: 'UIUC ECE · Open Source',
+        org: 'UIUC ECE',
         metric: 'FastAPI · 29 Agent Tests',
-        outcome: 'Engineered a LAN streaming FastAPI + agentic VLM router backend paired with a 10-stage 12-bit Bayer RAW model and STM32/Pi hardware.',
+        outcome: 'LAN streaming FastAPI + VLM routing backend paired with 12-bit RAW and STM32/Pi control.',
       },
       {
         slug: 'recap-cosmos',
         org: 'Open Source',
         metric: 'SHA-256 · 38/38 Parity',
-        outcome: 'Designed process-isolated JSON-lines VLM workers, SHA-256 index provenance, and 48 automated pytest checks.',
+        outcome: 'Isolated JSON-lines VLM workers, SHA-256 index provenance, and 48 automated pytest checks.',
       },
     ],
   },
