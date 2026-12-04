@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="552" viewBox="0 0 1240 552" role="img" aria-labelledby="title desc">
+<title id="title">ReCAP retrieval on PushT</title>
+<desc id="desc">Every eight steps, the PushT observation queries one of four retrieval backends against the indexed demonstration pool. The best match provides eight frames, reference actions and starting proprioception. The frozen Cosmos-Predict2.5 world model predicts residual actions, and the executed chunk advances the simulation.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="m2 1 6 4-6 4" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="return" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="m2 1 6 4-6 4" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <g id="frame"><rect width="59" height="59" rx="9" fill="#fff" stroke="#99c3bd" stroke-width="1.5"/><path d="M15 17h30v9H34v19h-8V26H15z" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/><circle cx="43" cy="42" r="4" fill="#c2410c"/></g>
+  <style>
+    text{font-family:"DejaVu Sans",sans-serif;fill:#0f172a}
+    .heading{font-size:35px;font-weight:700;letter-spacing:-.9px}
+    .subtitle{font-size:17px;fill:#475569}
+    .label{font-size:20px;font-weight:700}
+    .small{font-size:14px;fill:#475569}
+    .row{font-size:15px;font-weight:600}
+    .connector{fill:none;stroke:#64748b;stroke-width:1.8;marker-end:url(#arrow)}
+    .feedback{fill:none;stroke:#c2410c;stroke-width:1.8}
+    .warm{fill:#9a3412}
+  </style>
+</defs>
+<rect width="1240" height="552" rx="24" fill="#f8fafc"/>
+<text x="34" y="59" class="heading">ReCAP retrieval on PushT</text>
+<text x="35" y="91" class="subtitle">Retrieve a reference every eight steps, then refine its actions with a frozen world model.</text>
+<path d="M35 113H1206" stroke="#cbd5e1"/>
+<g class="connector"><path d="M219 266h30"/><path d="M490 266h30"/><path d="M688 266h30"/><path d="M903 266h30"/><path d="M1070 359v61"/></g>
+
+<rect x="34" y="173" width="185" height="186" rx="16" fill="#fff" stroke="#cbd5e1"/>
+<g transform="translate(85 195)"><rect x="15" y="0" width="59" height="59" rx="9" fill="#f0fdfa" stroke="#99c3bd"/><rect x="8" y="7" width="59" height="59" rx="9" fill="#f0fdfa" stroke="#99c3bd"/><use href="#frame" y="14"/></g>
+<text x="126.5" y="302" text-anchor="middle" class="label">PushT query</text>
+<text x="126.5" y="329" text-anchor="middle" class="small">RGB / 8-frame / state</text>
+
+<rect x="251" y="135" width="239" height="263" rx="16" fill="#eef8f7" stroke="#8abdb6"/>
+<text x="270" y="172" class="label">Retrieval methods</text>
+<g fill="#fff" stroke="#d1e7e4"><rect x="270" y="191" width="201" height="39" rx="8"/><rect x="270" y="240" width="201" height="39" rx="8"/><rect x="270" y="289" width="201" height="39" rx="8"/><rect x="270" y="338" width="201" height="39" rx="8"/></g>
+<g fill="none" stroke="#0f766e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M285 215h17m-15 0v-8m6 8v-12m6 12v-6"/>
+  <rect x="285" y="252" width="16" height="14" rx="2"/><path d="m287 263 4-4 3 3 3-5 3 4"/>
+  <path d="m285 301 6 6h10m-16 6 6-6m7-3 3 3-3 3"/>
+  <path d="m293 349 8 4v9l-8 4-8-4v-9z m-8 4 8 4 8-4m-8 4v9"/>
+</g>
+<text x="314" y="216" class="row">State baseline</text>
+<text x="314" y="265" class="row">Qwen3-VL</text>
+<text x="314" y="314" class="row">Visual + state</text>
+<text x="314" y="363" class="row">Wan2.1 VAE</text>
+
+<rect x="522" y="173" width="166" height="186" rx="16" fill="#fff" stroke="#cbd5e1"/>
+<g transform="translate(568 203)" stroke="#0f766e" stroke-width="1.65">
+  <path d="M5 10v42c0 5 13 9 32 9s32-4 32-9V10" fill="#ecfdf5"/><path d="M5 24c0 5 13 9 32 9s32-4 32-9M5 38c0 5 13 9 32 9s32-4 32-9" fill="none"/><ellipse cx="37" cy="10" rx="32" ry="9" fill="#ccfbf1"/>
+</g>
+<text x="605" y="302" text-anchor="middle" class="label">Demo index</text>
+<text x="605" y="329" text-anchor="middle" class="small">Cosine or L2</text>
+
+<rect x="720" y="173" width="183" height="186" rx="16" fill="#eef8f7" stroke="#8abdb6"/>
+<g transform="translate(766 205)" stroke="#0f766e" stroke-width="1.45">
+  <rect width="92" height="61" rx="8" fill="#fff"/>
+  <g fill="#ccfbf1" stroke="none"><rect x="8" y="9" width="15" height="43" rx="3"/><rect x="29" y="9" width="15" height="43" rx="3"/><rect x="50" y="9" width="15" height="43" rx="3"/><rect x="71" y="9" width="13" height="43" rx="3"/></g>
+  <path d="M15 37l21-5 21-9 21 4" fill="none"/><g fill="#c2410c" stroke="none"><circle cx="15" cy="37" r="2.4"/><circle cx="36" cy="32" r="2.4"/><circle cx="57" cy="23" r="2.4"/><circle cx="78" cy="27" r="2.4"/></g>
+</g>
+<text x="811.5" y="302" text-anchor="middle" class="label">Top-1 demo</text>
+<text x="811.5" y="329" text-anchor="middle" class="small">8-step reference</text>
+
+<rect x="935" y="173" width="271" height="186" rx="16" fill="#1e293b"/>
+<g transform="translate(1038 199)" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="5" y="5" width="54" height="64" rx="12" stroke="#64748b"/>
+  <path d="M32 20v34M17 28l30 18m0-18L17 46m11-23 4 4 4-4m-8 28 4-4 4 4M18 34l6-2-1-6m18 22-1-6 6-2m-28 0 6 2-1 6m18-22-1 6 6 2"/>
+</g>
+<text x="1070.5" y="301" text-anchor="middle" class="label" fill="#fff" style="fill:#fff">Cosmos-Predict2.5</text>
+<text x="1070.5" y="329" text-anchor="middle" class="small" style="fill:#cbd5e1">Frozen world model</text>
+<text x="1086" y="397" class="small">Residual actions</text>
+
+<path d="M935 469H589" class="feedback"/>
+<path d="M383 469H142Q126 469 126 453V361" class="feedback" marker-end="url(#return)"/>
+<text x="486" y="474" text-anchor="middle" class="small warm">Advance 8 steps</text>
+<rect x="935" y="422" width="271" height="94" rx="16" fill="#fff4eb" stroke="#e7a57f"/>
+<g transform="translate(954 449)" fill="none" stroke="#c2410c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m0 30 9-13 9 5 12-19 9 7"/><circle cx="0" cy="30" r="2.2" fill="#fff4eb"/><circle cx="39" cy="10" r="2.2" fill="#fff4eb"/>
+</g>
+<text x="1007" y="461" class="label">Action chunk</text>
+<text x="1007" y="487" class="small warm">Reference + residual</text>
+</svg>

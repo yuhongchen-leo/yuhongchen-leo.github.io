@@ -241,15 +241,16 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
 
   'recap-cosmos': {
     subtitle:
-      'Engineering a cryptographically auditable, process-isolated visual & Wan2.1 VAE latent retrieval harness upstream of NVIDIA Cosmos-Predict2.5—without touching policy weights.',
+      'Engineering a SHA-256-audited, process-isolated visual and Wan2.1 VAE latent retrieval suite upstream of NVIDIA Cosmos-Predict2.5 without modifying policy weights.',
     tldr:
-      'Upstream ReCAP (Cosmos-Predict2.5-2B) relies on privileged 10D simulator object state to retrieve 8-step demonstration chunks. Without altering policy checkpoints or residual statistics, I engineered an isolated retrieval and 50-seed ablation harness spanning 10+ strategies across Qwen3-VL (2B/8B) subprocess workers and Cosmos’s native frozen Wan2.1 VAE—backed by SHA-256 index provenance, 38/38 byte-exact K=1 parity, and 48 automated pytest checks.',
+      'Upstream ReCAP (Cosmos-Predict2.5-2B) relies on privileged 10D simulator object state to retrieve 8-step demonstration chunks. Without altering policy checkpoints or residual statistics, I built a process-isolated retrieval and 50-seed evaluation suite spanning 10+ strategies across Qwen3-VL (2B and 8B) subprocess workers and Cosmos’s native frozen Wan2.1 VAE, verified by SHA-256 index checksums, 38/38 byte-exact K=1 parity, and 48 automated pytest checks.',
     heroMedia: {
-      type: 'image',
-      src: '/images/recap-architecture.png',
+      type: 'video',
+      src: '/videos/recap-pusht-retrieval-demo.mp4',
+      poster: '/images/recap-pusht-poster.jpg',
+      label: 'PushT Live Retrieval-Augmented Rollout (Seed 45)',
       caption:
-        'Zero-touch modular retrieval architecture routing process-isolated Qwen3-VL workers and native Wan2.1 VAE latent search upstream of frozen Cosmos-Predict2.5.',
-      contain: true,
+        'Logged Seed 45 PushT rollout using Qwen3-VL-2B reranking (K=32) with frozen Cosmos-Predict2.5 policy weights, reaching 85.4% coverage and success across 189 steps (24 eight-step chunks) where the State GT baseline failed at 78.0% (one favorable seed from the 4-seed smoke run that regressed seeds 42 and 43 to 2/4 overall, diagnosed in Chapter 02). The left panel tracks live rollout coverage against the 85% threshold, and the right panel displays the Top-1 retrieved 8-step demonstration chunk with cosine similarity and State-rank-to-Top-1 jump telemetry.',
     },
     chapters: [
       {
@@ -258,6 +259,21 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
         heading: 'Process Isolation, SHA-256 Provenance, and 38/38 Byte-Exact Parity',
         paragraphs: [
           'Replacing privileged 10D object state inside a world-model policy fails silently if dependency conflicts, silent NULL fallbacks, or stale embedding caches creep into rollouts. I kept Cosmos-Predict2.5 weights and residual stats strictly frozen, isolated Qwen3-VL 2B/8B encoders and rerankers into persistent **JSON-lines PNG subprocess workers**, bound every embedding index with **SHA-256 provenance checksums**, and verified **48 pytest unit tests** plus **38/38 byte-exact `K=1` parity** against upstream ReCAP before running a single visual ablation.',
+        ],
+        media: [
+          {
+            layout: 'single',
+            items: [
+              {
+                type: 'image',
+                src: '/images/recap-architecture-graph.svg',
+                label: 'Zero-Touch 8-Step Retrieval Architecture',
+                caption:
+                  'Every eight steps, a PushT query routes through pluggable retrieval backends (State baseline, process-isolated Qwen3-VL workers, visual-plus-state fusion, or native Wan2.1 VAE latent indexes verified by SHA-256 checksums) to fetch a Top-1 reference chunk for frozen Cosmos-Predict2.5 residual prediction.',
+                contain: true,
+              },
+            ],
+          },
         ],
       },
       {
@@ -471,15 +487,14 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
 
   'ureca-ood': {
     subtitle:
-      'Reducing in-distribution vs. out-of-distribution cosine overlap on 8-band Singapore rainforest UAV orthomosaics via Wasserstein-regularized 9-statistic CLIP ensembling.',
+      'Separating known and unfamiliar tree species on 8-band Singapore rainforest UAV orthomosaics with a Wasserstein-regularized 9-statistic CLIP ensemble.',
     tldr:
-      'Open-set ecological canopy monitoring fails when unfamiliar species overlap with known prototypes in frozen ViT space. Using real 8-band multispectral UAV orthomosaics from two Singapore nature parks (152 canopy polygons, 19 species), I built a CLIP ViT-B/32 + Prototypical Network ensemble regularized with a Wasserstein-inspired loss that cuts ID/OOD overlap by 20–25% over naive multi-view averaging and lifts OOD detection accuracy from 66% to 84% (ROC AUC 0.9271).',
+      'Open-set canopy monitoring fails when unfamiliar tree species overlap with known prototypes in frozen ViT space. Using real 8-band multispectral UAV orthomosaics from Chestnut and Casuarina Nature Parks in Singapore (152 canopy polygons across 19 species), I built a CLIP ViT-B/32 and Prototypical Network ensemble regularized with a Wasserstein-inspired loss. It reduces ID/OOD similarity overlap by 20 to 25% compared with naive multi-view averaging and lifts OOD detection accuracy from 66% to 84% (ROC AUC 0.9271).',
     heroMedia: {
       type: 'image',
-      src: '/images/ureca-ensemble-summary.png',
+      src: '/images/ureca-cover-canopy.png',
       caption:
-        '4-split ID/OOD similarity overlap comparison (Direct CLIP vs. Sampled-Mean vs. Wasserstein 9-Statistic Ensemble) alongside learned secondary feature weights complementing the +0.8348 Direct anchor.',
-      contain: true,
+        'Left: top-down 8-band UAV orthomosaics from Chestnut Nature Park (34 crowns) and Casuarina Nature Park (118 crowns) mapped from Red, Green, and Red-Edge bands into 224×224 pseudo-RGB crops. Right: real rainforest canopy crops scored against 20-shot CLIP ViT-B/32 prototypes using Youden’s J calibration (ROC AUC 0.9271) and multi-view Wasserstein 9-statistic weighting.',
     },
     chapters: [
       {
@@ -520,6 +535,19 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
         ],
         media: [
           {
+            layout: 'single',
+            items: [
+              {
+                type: 'image',
+                src: '/images/ureca-ensemble-summary.png',
+                label: 'Four-Split Overlap & Learned Feature Weights',
+                caption:
+                  'ID/OOD similarity overlap across four evaluation splits comparing Direct CLIP, multi-view Sampled-Mean, and the Wasserstein 9-statistic ensemble, paired with learned secondary weights supporting the +0.8348 Direct anchor.',
+                contain: true,
+              },
+            ],
+          },
+          {
             layout: 'pair',
             items: [
               {
@@ -554,15 +582,14 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
 
   'coil20-sparse-view': {
     subtitle:
-      'A from-scratch NumPy/SciPy numerical linear algebra study explaining why textbook Fisherface collapses by 31 pp under sparse views—and mapping the exact CV-LDA vs. ERE regime boundary.',
+      'A from-scratch NumPy and SciPy study explaining why textbook Fisherface drops 31 percentage points under sparse views, and mapping the exact CV-LDA vs. ERE boundary.',
     tldr:
-      'When a robot stores only 3–8 viewpoints per object, textbook Fisherface (p = n − c) underperforms raw pixel matching by up to 31 percentage points. Implemented from scratch in ~200 lines of NumPy/SciPy across 20 seeded splits with zero-leakage leave-one-view-out CV, this Distill-style study diagnoses a 1,500× within-class eigenspectrum singularity, reveals an invariant p = 15–17 CV-LDA plateau (95.43% @ 8 views), verifies subspace ERE equivalence to 5×10⁻¹⁵ (87.74% @ 3 views), and explains a counterintuitive 3-vs-4 view symmetry paradox (r = −0.69).',
+      'When a vision system stores only 3 to 8 viewpoints per object, textbook Fisherface (p = n − c) underperforms raw pixel matching by up to 31 percentage points. Implemented from scratch in about 200 lines of NumPy and SciPy across 20 seeded splits with zero-leakage leave-one-view-out cross-validation, this study isolates a 1,500× within-class eigenspectrum drop, shows an invariant p = 15 to 17 CV-LDA peak (95.43% at 8 views), verifies PCA-subspace ERE parity to 5e-15 (87.74% at 3 views), and explains the 3-vs-4 view half-turn symmetry paradox (r = −0.69).',
     heroMedia: {
       type: 'image',
-      src: '/images/coil20-acc-vs-dim.png',
+      src: '/images/coil20-cover-multiview-features.png',
       caption:
-        'Recognition accuracy vs. feature dimension across raw pixels, PCA, textbook Fisherface (p = n − c), CV-truncated PCA+LDA, and Eigenfeature Regularisation (ERE).',
-      contain: true,
+        'Left: six COIL-20 objects and a 4-view sparse training split (blue frames at 90° steps, gray frames at unseen test angles). Right: leading pixel-weight eigen-bases for PCA (global variance), CV-LDA (sharp object silhouettes, 95.43% at 8 views), and ERE (regularized spectral detail, 87.74% at 3 views).',
     },
     chapters: [
       {
@@ -574,6 +601,19 @@ export const TIER2_ARTICLES: Record<string, ProjectArticle> = {
           'Replacing `p = n − c` with zero-leakage leave-one-view-out CV uncovers a striking invariance: optimal pre-LDA truncation stays tightly anchored at **`p = 15–17`** from `n = 60` all the way to `n = 720`, lifting 8-view accuracy to **`95.43%`**. In the extreme **3-view (`120°`) regime**, however, **Eigenfeature Regularisation (ERE)**—which replaces noisy spectral tails with a smooth hyperbolic floor—wins outright at **`87.74%`** (`87.08%` CV-`k`).',
         ],
         media: [
+          {
+            layout: 'single',
+            items: [
+              {
+                type: 'image',
+                src: '/images/coil20-acc-vs-dim.png',
+                label: 'Test Accuracy vs. Retained Feature Dimension',
+                caption:
+                  'Test accuracy against retained feature dimension across 4, 8, and 18 training views for PCA, Mahalanobis, textbook Fisherface (p = n − c), CV-truncated PCA+LDA, and ERE.',
+                contain: true,
+              },
+            ],
+          },
           {
             layout: 'pair',
             items: [

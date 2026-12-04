@@ -3,15 +3,15 @@ import type { ProjectArticle } from './articles';
 export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
   'data-flywheel': {
     subtitle:
-      'Why data quality beat parameter count in dexterous manipulation—and the two engines (reward-shaped PPO + 0-to-1 antipodal/cuRobo) we scaled across 280 GPUs.',
+      'Why training data quality beat parameter count in dexterous manipulation, and the two engines (reward-shaped PPO and antipodal plus batched cuRobo) scaled across 280 GPUs.',
     tldr:
-      'Under behavior cloning for cross-embodiment manipulation, making the model bigger barely moved real-world success; fixing what the training data actually teaches did. I inherited and upgraded our Isaac Gym PPO grasp pipeline via friction-cone reward shaping (cutting convergence from >10M to ~3M steps and lifting hard pairs from <0.2 to >0.5), built a 0-to-1 analytic antipodal/tripod + batched cuRobo pipeline for cm-scale tiny objects (10.63M+ Isaac SimFilter grasps down to 1 cm³), and orchestrated both across a fault-tolerant 35-node / 280-GPU cluster (250.2M+ samples).',
+      'Under behavior cloning for cross-embodiment manipulation, scaling model size barely moved real-world success. Fixing what the training data teaches did. I upgraded our Isaac Gym PPO pipeline with friction-cone reward shaping (cutting convergence from >10M to ~3M steps and lifting hard pairs from <0.2 to >0.5), built a 0-to-1 analytic antipodal and batched cuRobo pipeline for cm-scale objects (10.63M+ Isaac SimFilter grasps down to 1 cm³), and ran both across 35 nodes and 280 GPUs (250.2M+ samples).',
     heroMedia: {
       type: 'video',
       src: '/videos/roboscience-production-flywheel-reel.mp4',
-      poster: '/images/roboscience-production-grid.png',
+      poster: '/images/roboscience-production-grid.jpg',
       caption:
-        'Production grasp reel rendered directly from six migrated Zarr datasets across five embodiments (Wuji Hand tall 266 mm object, XHand tiny 15 mm object, XHand Pro challenging full-view, xHand-3Eye tiny single-view, xArm Gripper single-view, and Wuji single-view; 0.05 to 0.66 mm min mesh-to-cloud separation), followed by close-ups and six distinct Wuji grasps on one tall object.',
+        'Production grasp reel rendered from six migrated Zarr datasets across five embodiments. The opening grid shows Wuji Hand on a 266 mm tall object (0.66 mm minimum mesh-to-cloud gap), XHand on a 15 mm tiny object (0.05 mm), XHand Pro full-view (0.409 mm), xHand-3Eye tiny single-view (0.133 mm), xArm Gripper single-view (0.124 mm), and Wuji Hand enveloping a 228 mm tall object (0.202 mm, all five fingertips within 13.95 mm, minimum finger curl 95.4°). Close-ups and Act 3 show six distinct wrapped Wuji poses on one 228 mm tall object (0.202 to 0.700 mm minimum gap, 39.91 to 121.09 mm pairwise vertex RMS).',
     },
     pipelineFlow: {
       title: 'Five-Stage Closed-Loop Data Flywheel',
@@ -178,10 +178,11 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
               },
               {
                 type: 'video',
-                src: '/videos/flywheel-isaac-ppo.mp4',
-                poster: '/images/fw-ppo-montage.jpg',
-                label: 'Parallel Isaac Gym PPO',
-                caption: '2,048 parallel GPU environments synthesizing dexterous grasps.',
+                src: '/videos/fw-ppo-exploration.mp4',
+                poster: '/images/fw-ppo-exploration-poster.jpg',
+                label: 'Parallel Isaac Gym PPO Exploration (3×3 Grid)',
+                caption:
+                  'Nine parallel Isaac Gym floating-hand environments exploring grasps around tall orange cylinders and rectangular prisms during reward-shaped PPO training.',
               },
             ],
           },
@@ -260,16 +261,17 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
                 type: 'video',
                 src: '/videos/flywheel-tripod-tiny.mp4',
                 poster: '/images/fw-ik-after-0mm.jpg',
-                label: '3-Finger Tripod Acceptance (1 cm³)',
+                label: 'Batched cuRobo IK · Viser Preview (1 cm³)',
                 caption:
                   'Batched cuRobo IK with pruned fingertip spheres solving a cm-scale tripod grasp at 0.00 mm tip error and 1.000 palm alignment.',
               },
               {
                 type: 'video',
-                src: '/videos/flywheel-ring-pc.mp4',
-                poster: '/images/fw-pruned-export.png',
-                label: 'Point-Cloud Export (Ring)',
-                caption: 'Exported 3-finger tripod grasp on a cm-scale ring ready for diffusion training.',
+                src: '/videos/fw-simfilter-lift.mp4',
+                poster: '/images/fw-simfilter-lift-poster.jpg',
+                label: 'Isaac SimFilter Physics Lift (51.4 g)',
+                caption:
+                  'Physics-simulated pinch-and-hold lift of a 51.4 g tiny orange object in Isaac Gym (58.03 mm vertical lift, 0.46 mm maximum disturbance displacement under hold), verifying real contact stability beyond kinematic Viser IK checks.',
               },
             ],
           },
@@ -355,15 +357,16 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
 
   'cross-embodiment-diffusion': {
     subtitle:
-      'Productionizing cross-embodiment SE(3) graph diffusion across 11 dexterous hands and 1 parallel gripper—from public representation lineage to closed-loop scaling and training-free approach control.',
+      'Scaling cross-embodiment SE(3) graph diffusion across 11 dexterous hands and 1 parallel gripper, from public representation lineage to real-robot transfer and training-free approach control.',
     tldr:
-      'Building on the interaction-centric lineage of D(R,O) Grasp (ICRA 2025 Best Paper) and T(R,O) / T(R,O)++ graph diffusion, I owned company-side scaling, diagnostics, and real-robot transfer for a unified 200M-parameter heterogeneous Graph Transformer checkpoint covering 12 embodiments (89% mean real-world success; >90% XHand Pro across 60 real objects). To make one generative policy controllable on physical workcells without retraining, I implemented training-free DDIM palm-normal + yaw guidance steering top, oblique, and side grasps directly at test time.',
+      'Building on D(R,O) Grasp (ICRA 2025 Best Paper) and T(R,O) / T(R,O)++ graph diffusion, I owned production scaling, diagnostics, and real-robot transfer for a unified 200M-parameter heterogeneous Graph Transformer across 12 embodiments (89% mean real-world success, >90% on XHand Pro across 60 real objects). To steer one frozen checkpoint on physical workcells without retraining, I implemented training-free DDIM palm-normal and yaw guidance for top, oblique, and side grasps at test time.',
     heroMedia: {
       type: 'video',
-      src: '/videos/tro-clutter-grasp.mp4',
-      poster: '/images/tro-real-lift.jpg',
+      src: '/videos/tro-real-hardware-grasp.mp4',
+      poster: '/images/tro-real-hardware-poster.jpg',
+      label: 'Real-Hardware Grasps (Clutter & Precision)',
       caption:
-        'Real-world tabletop execution with XHand executing grasps predicted by the unified 200M cross-embodiment SE(3) graph diffusion policy.',
+        'Physical execution from the deployed unified 200M cross-embodiment diffusion policy. The left panel shows a dexterous enveloping lift of a green beverage can in tabletop clutter, and the right panel shows a five-finger precision pinch lifting a small cap off the tabletop.',
     },
     chapters: [
       {
@@ -586,6 +589,19 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
         ],
         media: [
           {
+            layout: 'single',
+            items: [
+              {
+                type: 'video',
+                src: '/videos/tro-sim-closed-loop.mp4',
+                poster: '/images/tro-sim-closed-loop-poster.jpg',
+                label: 'Closed-Loop Sim Teacher Rollout (xArm 7 + XHand)',
+                caption:
+                  'Three-panel Isaac simulation rollout of the privileged-state closed-loop PPO teacher (xArm 7 plus XHand, 65 steps over 4.27 s, distinct from the open-loop snapshot pose predictor). The rollout achieves grasp-phase success with zero arm contact and zero support penetration before episode termination (0.34 m lift vs. 0.52 m full-episode threshold), shown beside a synchronized single-view depth point cloud (top right) and rendered wrist mask view (bottom right).',
+              },
+            ],
+          },
+          {
             layout: 'pair',
             items: [
               {
@@ -616,7 +632,7 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
     heroMedia: {
       type: 'video',
       src: '/videos/lingbot-real-hardware-demo.mp4',
-      poster: '/images/lingbot-real-demo-poster.png',
+      poster: '/images/lingbot-real-demo-poster.jpg',
       caption:
         'LingBot VLA 2 real-hardware demonstration on dual UR5e arms with metallic 22-DoF Sharpa dexterous hands above a test-tube rack (real-robot showcase footage from our Embodio-NTU sprint, distinct from the RoboTwin 2 simulator evaluation below).',
     },
