@@ -373,7 +373,7 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
       {
         id: 'model-principle',
         kicker: 'CHAPTER 01 · MODEL PRINCIPLE (PUBLIC LINEAGE)',
-        heading: 'Why Heterogeneous Link–Patch SE(3) Diffusion Transfers Across Twelve Hands',
+        heading: 'Why Heterogeneous Link–Patch SE(3) Diffusion Transfers Across Twelve Embodiments',
         paragraphs: [
           'A 22-DoF Shadow Hand, a 12-DoF XHand, a 20-DoF Wuji hand, and a 1-DoF parallel xArm gripper share neither joint indices nor kinematic trees. **Robot-centric** policies tied to joint vectors cannot transfer across morphologies; **object-centric** contact heatmaps generalize across shapes but need slow per-hand optimization.',
           'The interaction-centric lineage from Prof. Lin Shao’s group places robot and object geometry in one shared representation: **D(R,O) Grasp** (Wei et al., ICRA 2025 Best Paper) proved dense hand–object distance matrices transfer across 3–5 finger hands; **T(R,O) Grasp** (Fei et al., ICRA 2026) replaced dense matrices with a sparse heterogeneous link–patch graph diffusing link-level SE(3) transforms (`0.21 s` inference, `94.83%` sim); and **T(R,O) Grasp++** (Fei et al., CoRL 2026) added environment patch nodes and kinematic link footprints for cluttered scenes.',
@@ -577,7 +577,7 @@ export const TIER1_ARTICLES: Record<string, ProjectArticle> = {
               },
             ],
             groupCaption:
-              'One frozen 200M checkpoint steered across top, oblique (45°), and side approaches without retraining—powering 89% mean real-world success across 12 hands, >90% XHand Pro across 60 real objects, and live WAIC open-set tests.',
+              'One frozen 200M checkpoint steered across top, oblique (45°), and side approaches without retraining—powering 89% mean real-world success across 12 embodiments, >90% XHand Pro across 60 real objects, and live WAIC open-set tests.',
           },
         ],
       },
