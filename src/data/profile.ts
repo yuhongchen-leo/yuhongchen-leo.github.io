@@ -186,6 +186,105 @@ export const CORE_SIGNALS: CoreSignalItem[] = [
   },
 ];
 
+export interface PublicationAuthor {
+  name: string;
+  marker?: '*' | '†';
+}
+
+export type PublicationMediaItem = {
+  label: string;
+  caption: string;
+  shortCaption?: string;
+  contain?: boolean;
+} & (
+  | { type: 'image'; src: `/images/${string}`; poster?: never }
+  | { type: 'video'; src: `/videos/${string}`; poster?: `/images/${string}` }
+);
+
+export interface PublicationItem {
+  title: string;
+  venue: string;
+  date: string;
+  subject: string;
+  authors: PublicationAuthor[];
+  media?: PublicationMediaItem[];
+  summary: string;
+  metrics: string[];
+  links: { label: string; url: `https://${string}` }[];
+}
+
+export const PUBLICATIONS: PublicationItem[] = [
+  {
+    title: 'AgenDexGrasp: Universal Cross-Embodiment Dexterous Grasping with Agent-Learned Skills',
+    venue: 'arXiv:2612.37328 · Preprint',
+    date: 'Dec 2026',
+    subject: 'cs.RO',
+    media: [
+      {
+        type: 'image',
+        label: 'Teaser',
+        src: '/images/agendexgrasp-teaser.jpg',
+        contain: true,
+        shortCaption: 'From skill acquisition to grasping across 10 tasks',
+        caption: 'Overview: agentic skill acquisition, one-time geometric calibration for zero-shot transfer, and grasping across 10 tasks and environments.',
+      },
+      {
+        type: 'video',
+        label: 'Zero-Shot Sim',
+        src: '/videos/agendexgrasp-embodiments.mp4',
+        poster: '/images/agendexgrasp-embodiments-poster.jpg',
+        shortCaption: 'Zero-shot transfer across 56 robot configurations',
+        caption: 'Single geometry-conditioned code policy transferring zero-shot across unseen robot arms, hands, and mounts.',
+      },
+      {
+        type: 'video',
+        label: 'Real Robot',
+        src: '/videos/agendexgrasp-clutter.mp4',
+        poster: '/images/agendexgrasp-clutter-poster.jpg',
+        shortCaption: 'Real robots grasp objects in dense clutter',
+        caption: 'Physical tabletop rollouts of agent-learned dexterous grasping in dense clutter.',
+      },
+      {
+        type: 'image',
+        label: 'Pipeline',
+        src: '/images/agendexgrasp-pipeline.jpg',
+        contain: true,
+        shortCaption: 'How the agent builds one reusable policy per task',
+        caption: 'Coding-agent loop (diagnose → edit → paired simulation → verify) synthesizing one reusable code policy per task.',
+      },
+    ],
+    authors: [
+      { name: 'Xin Fei', marker: '*' },
+      { name: SITE.name, marker: '*' },
+      { name: 'Siheng Wang' },
+      { name: 'Jiawei Li' },
+      { name: 'Yijie Liao' },
+      { name: 'Jiajin Wu' },
+      { name: 'Zhuowei Liang' },
+      { name: 'Rui Yang' },
+      { name: 'Yijie Gu' },
+      { name: 'Zhaoyu Mu' },
+      { name: 'Zixuan Liu' },
+      { name: 'Lin Shao', marker: '†' },
+    ],
+    summary:
+      'A coding agent writes and refines a library of closed-loop grasping policies using simulation feedback. The policies use object geometry to handle 10 tasks, including general, conditional, functional and dynamic grasps, tiny or flat objects, multiple objects, dense clutter, confined spaces and bimanual grasping. They transfer zero-shot to unseen hands, arms and mounting configurations, with optional lightweight few-shot adaptation.',
+    metrics: [
+      'Co-First Author',
+      '10 Grasping Tasks',
+      '87.1% Unseen Objects',
+      '84.2% Zero-Shot (56 Configs)',
+      '91.7% Few-Shot (≤30 min)',
+    ],
+    links: [
+      { label: 'Project Page ↗', url: 'https://nus-lins-lab.github.io/AgenDexGraspWeb/' },
+      { label: 'arXiv ↗', url: 'https://arxiv.org/abs/2612.37328' },
+      { label: 'PDF ↗', url: 'https://arxiv.org/pdf/2612.37328' },
+      { label: 'Code ↗', url: 'https://github.com/ForthgoerGa/AgenDexGrasp' },
+    ],
+  },
+];
+
 export interface CommunityProofItem {
   org: string;
   role: string;

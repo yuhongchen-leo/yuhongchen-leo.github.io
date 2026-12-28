@@ -5,6 +5,7 @@ import {
   SITE,
   BACKGROUND_TAGS,
   CORE_SIGNALS,
+  PUBLICATIONS,
   EXPERIENCE_LIST,
   PROJECTS,
 } from '../data/profile';
@@ -164,6 +165,89 @@ const PROJECT_MAP = new Map(PROJECTS.map((p) => [p.slug, p]));
     </div>
   </section>
 
+  <section class="section" id="publications">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Publications</h2>
+      </div>
+      <div class="list-stack">
+        {PUBLICATIONS.map((paper, paperIndex) => {
+          const media = paper.media ?? [];
+          const id = `pub-${paperIndex}`;
+          const notes = [
+            paper.authors.some((a) => a.marker === '*') && '* Equal contribution',
+            paper.authors.some((a) => a.marker === '†') && '† Corresponding author',
+          ].filter(Boolean);
+          return (
+            <article class:list={['list-card', { 'has-media': media.length > 0 }]}>
+              {media.length > 0 && (
+                <div class="pub-media">
+                  <div class="pub-tabs" role="tablist" aria-label={`Figures and demos for ${paper.title}`}>
+                    {media.map((item, i) => (
+                      <button
+                        type="button"
+                        role="tab"
+                        id={`${id}-tab-${i}`}
+                        aria-selected={i === 0}
+                        aria-controls={`${id}-panel-${i}`}
+                        tabindex={i === 0 ? 0 : -1}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                  {media.map((item, i) => (
+                    <div role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={i !== 0}>
+                      <figure>
+                        <div class:list={['pub-stage', { contain: item.contain }]}>
+                          {item.type === 'image' ? (
+                            <button type="button" class="lightbox-trigger" aria-haspopup="dialog" aria-label={`Zoom: ${item.label}`}>
+                              <img src={item.src} alt={item.caption} loading="lazy" />
+                              <span class="zoom-pill">Zoom ⤢</span>
+                            </button>
+                          ) : (
+                            <>
+                              <video src={item.src} poster={item.poster} loop muted playsinline preload="metadata" controls aria-label={item.caption}></video>
+                              <span class="video-pill">● DEMO</span>
+                            </>
+                          )}
+                        </div>
+                        <figcaption title={item.caption}>{item.shortCaption ?? item.caption}</figcaption>
+                      </figure>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div class="pub-details">
+                <div class="post-meta">
+                  <span class="pub-venue">{paper.venue}</span>
+                  <span>{paper.date} · {paper.subject}</span>
+                </div>
+                <h3>{paper.title}</h3>
+                <div class="pub-authors">
+                  {paper.authors.map(({ name, marker }, index) => {
+                    const Author = name === SITE.name ? 'strong' : 'span';
+                    return <>{index > 0 && ', '}<Author>{name}{marker}</Author></>;
+                  })}
+                  {notes.length > 0 && <small>{notes.join(' · ')}</small>}
+                </div>
+                <p>{paper.summary}</p>
+                <div class="metrics-row">
+                  {paper.metrics.map((metric) => <span class="metric-chip">{metric}</span>)}
+                </div>
+                <div class="project-links">
+                  {paper.links.map((link) => (
+                    <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="projects">
     <div class="container">
       <div class="section-head projects-hub-head">
@@ -290,8 +374,66 @@ const PROJECT_MAP = new Map(PROJECTS.map((p) => [p.slug, p]));
     </div>
   </section>
 
+  <dialog id="pub-lightbox" class="lightbox-overlay" aria-label="Publication figure" aria-describedby="pub-lightbox-caption">
+    <form method="dialog" class="lightbox-inner">
+      <button type="submit" class="lightbox-close" aria-label="Close preview">✕</button>
+      <img alt="" />
+      <p id="pub-lightbox-caption"></p>
+    </form>
+  </dialog>
+
   <script is:inline>
     (function () {
+      document.querySelectorAll('.pub-media').forEach((gallery) => {
+        const tabs = gallery.querySelectorAll('[role="tab"]');
+        const panels = gallery.querySelectorAll('[role="tabpanel"]');
+
+        function activate(index) {
+          tabs.forEach((tab, i) => {
+            const selected = i === index;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            panels[i].hidden = !selected;
+            const video = panels[i].querySelector('video');
+            if (!video) return;
+            if (selected) video.play().catch(() => {});
+            else video.pause();
+          });
+        }
+
+        tabs.forEach((tab, i) => {
+          tab.addEventListener('click', () => activate(i));
+          tab.addEventListener('keydown', (event) => {
+            const next = {
+              ArrowRight: (i + 1) % tabs.length,
+              ArrowLeft: (i + tabs.length - 1) % tabs.length,
+              Home: 0,
+              End: tabs.length - 1,
+            }[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            tabs[next].focus();
+            activate(next);
+          });
+        });
+      });
+
+      // Native dialogs handle Escape, focus trapping and focus restoration.
+      const lightbox = document.getElementById('pub-lightbox');
+      const image = lightbox.querySelector('img');
+      document.querySelectorAll('.pub-media .lightbox-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const source = trigger.querySelector('img');
+          image.src = source.src;
+          image.alt = source.alt;
+          lightbox.querySelector('p').textContent = source.alt;
+          lightbox.showModal();
+        });
+      });
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+
       const buttons = document.querySelectorAll('.filter-btn');
       const cards = document.querySelectorAll('#projects-grid .project-card');
       buttons.forEach((btn) => {

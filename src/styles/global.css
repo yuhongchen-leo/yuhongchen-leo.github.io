@@ -2013,6 +2013,7 @@ img {
 
 /* Section headers */
 .section {
+  scroll-margin-top: 64px;
   padding: 40px 0;
   border-top: 1px solid var(--border);
 }
@@ -2342,6 +2343,9 @@ img {
 }
 
 .list-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -2351,6 +2355,116 @@ img {
 
 .list-card:hover {
   border-color: var(--border-strong);
+}
+
+.pub-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 860px) {
+  .list-card.has-media {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+.pub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.pub-tabs button {
+  flex: 1 0 auto;
+  padding: 7px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font: 600 0.75rem/1.35 var(--font-sans);
+  cursor: pointer;
+}
+
+.pub-tabs button:hover {
+  border-color: var(--accent);
+}
+
+.pub-tabs button[aria-selected='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 440px) {
+  .pub-tabs button {
+    flex-basis: 45%;
+  }
+}
+
+.pub-media figure {
+  margin: 0;
+}
+
+.pub-stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+
+.pub-stage.contain {
+  background: #fff;
+  padding: 6px;
+}
+
+.pub-stage video,
+.pub-stage .lightbox-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pub-stage .lightbox-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.pub-stage .video-pill {
+  top: 8px;
+  bottom: auto;
+  pointer-events: none;
+}
+
+.pub-media figcaption {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--ink-secondary);
+  text-wrap: balance;
+}
+
+#pub-lightbox[open] {
+  display: flex;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+#pub-lightbox .lightbox-inner {
+  max-width: min(1180px, 100%);
+}
+
+body:has(#pub-lightbox[open]) {
+  overflow: hidden;
 }
 
 .pub-venue {
@@ -2365,10 +2479,38 @@ img {
   margin-bottom: 8px;
 }
 
+.post-meta .pub-venue {
+  margin-bottom: 0;
+}
+
 .list-card h3 {
-  margin: 0 0 6px;
-  font-size: 1.06rem;
-  font-weight: 700;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.pub-authors {
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
+.pub-authors span,
+.pub-authors strong {
+  white-space: nowrap;
+}
+
+.pub-authors strong {
+  color: var(--accent);
+}
+
+.pub-authors small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
 }
 
 .list-card p {
@@ -2385,7 +2527,6 @@ img {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--ink-muted);
-  margin-bottom: 8px;
 }
 
 /* Article / Prose */
@@ -2588,6 +2729,11 @@ img {
 
 /* Responsive */
 @media (max-width: 900px) {
+  .nav-social-text,
+  .nav-divider,
+  .brand-handle {
+    display: none;
+  }
   .hero-split {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -2656,10 +2802,28 @@ img {
   }
 }
 
+@media (max-width: 660px) {
+  .nav-inner {
+    flex-direction: column;
+    gap: 2px;
+    height: auto;
+    padding: 6px 12px;
+  }
+  .nav-links {
+    gap: 2px;
+  }
+  .nav-link {
+    padding: 6px;
+    font-size: 0.82rem;
+  }
+  .section {
+    scroll-margin-top: 80px;
+  }
+}
+
 @media (max-width: 600px) {
-  .nav-social-text,
-  .nav-divider {
-    display: none;
+  .list-card {
+    padding: 16px;
   }
   .trust-strip {
     grid-template-columns: 1fr;
@@ -2676,14 +2840,17 @@ img {
   .arc-grid.arc-grid-3 {
     grid-template-columns: 1fr;
   }
-  .brand-handle {
-    display: none;
-  }
   .cv-sheet {
     padding: 24px 18px;
   }
   .cv-header {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 440px) {
+  .nav-social {
+    display: none;
   }
 }
 
