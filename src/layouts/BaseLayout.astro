@@ -15,7 +15,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
-const ogImage = new URL('/images/avatar.jpg', SITE.url).toString();
+const ogImage = new URL('/images/avatar.png', SITE.url).toString();
 
 const personJsonLd = {
   '@context': 'https://schema.org',
