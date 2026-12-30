@@ -24,6 +24,21 @@ const PROJECT_MAP = new Map(PROJECTS.map((p) => [p.slug, p]));
   <section class="hero">
     <div class="container">
       <div class="hero-split">
+        <figure class="hero-portrait-stage">
+          <div class="portrait-card">
+            <img
+              src="/images/avatar.jpg"
+              alt={`${SITE.name} (${SITE.handle})`}
+              width="224"
+              height="224"
+            />
+          </div>
+          <figcaption class="portrait-caption">
+            <span class="portrait-dot" aria-hidden="true"></span>
+            <span>Singapore · NTU / RoboScience</span>
+          </figcaption>
+        </figure>
+
         <div class="hero-copy">
           <div class="hero-name-row">
             <h1>{SITE.name}</h1>
@@ -55,24 +70,6 @@ const PROJECT_MAP = new Map(PROJECTS.map((p) => [p.slug, p]));
               <span>LinkedIn · in/leoyuhong</span>
             </a>
             <a href={`mailto:${SITE.email}`} class="btn">{SITE.email}</a>
-          </div>
-        </div>
-
-        <div class="hero-portrait-stage">
-          <div class="portrait-glow" aria-hidden="true"></div>
-          <div class="portrait-frame-offset" aria-hidden="true"></div>
-          <div class="portrait-dots" aria-hidden="true"></div>
-          <div class="portrait-card">
-            <img
-              src="/images/avatar.png"
-              alt={`${SITE.name} (${SITE.handle})`}
-              width="240"
-              height="270"
-            />
-            <div class="portrait-pill">
-              <span class="portrait-dot"></span>
-              <span>Singapore · NTU / RoboScience</span>
-            </div>
           </div>
         </div>
       </div>
